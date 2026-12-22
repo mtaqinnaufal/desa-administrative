@@ -1,9 +1,11 @@
 # Status Track B
-- Task terakhir: B2 — UI shared, workflow, dan lib, branch `b/02-ui-shared`
-- Selesai: komponen UI §8.3; workflow §8.4 (`ApprovalPanel`, `Timeline`, badge, state, header, statistik)
-- Selesai: `AuthProvider`/`useAuth`, format/status/SLA/errors/query §8.1; 9 unit test fungsi murni
-- Berikutnya: B3 — auth shell & router
-- Blocker: PR B1 masih pending; perubahan lokal existing di `package.json`/lockfile dipertahankan
+- Task terakhir: B3 — autentikasi, shell & router; branch `b/03-auth-shell-router` (belum PR/merge)
+- Selesai lokal: `withShell`, `withPublic`, guard role/env, router otomatis, navigasi peran, RoleShell/PublicLayout, login + 4 masuk cepat
+- Selesai lokal: placeholder `/app` & `/admin`; `/pusat` sengaja 404 sampai A5; fitur B4–B6 belum dikerjakan
+- Siap integrasi Track A: `ApprovalPanel`, workflow §8.4, `useAuth()`, `withShell`, `withPublic` tersedia di branch ini
+- Cek lokal: lint (0 error, 5 warning Fast Refresh pada export routes/guards), typecheck, test 9/9, build lulus; smoke Playwright `/masuk` 360/1440, tidak overflow, `/pusat` 404, guard `/app` ke `/masuk`
+- Perbaikan runtime dari smoke test: `Input` forwardRef untuk RHF; menu mobile inert saat tertutup; console `/masuk` bersih
+- Catatan build: peringatan vendor Zod dan ukuran chunk >500 KB; tidak menggagalkan build
+- Basis branch sudah direbase ke `origin/main` (PR B1 #1 dan B2 #2 merged); perubahan lokal sebelumnya di `package.json`/lockfile dipertahankan
+- MCP Auth blocker: proyek Supabase aktif belum memiliki migrasi/tabel domain atau 4 user demo; login cepat dites dan gagal 400 sampai A1 + seed
 - Kontrak berubah: tidak
-- Catatan integrasi: komponen dan `useAuth()` siap dipakai Track A; `aset` memanggil RPC `aksi_peminjaman`
-- Cek lokal: lint, typecheck, test (9/9), build lulus di Windows
