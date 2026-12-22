@@ -1,8 +1,9 @@
 # Status Track B
-- Task terakhir: B1 — scaffold & toolchain, branch `b/01-scaffold` (PR pending)
-- Selesai: Vite/React/TS/Tailwind, dependency + scripts, domain types, env/Supabase, CI, Vercel SPA
-- Berikutnya: B2 — UI shared, workflow, dan lib
-- Blocker: —
+- Task terakhir: B2 — UI shared, workflow, dan lib, branch `b/02-ui-shared`
+- Selesai: komponen UI §8.3; workflow §8.4 (`ApprovalPanel`, `Timeline`, badge, state, header, statistik)
+- Selesai: `AuthProvider`/`useAuth`, format/status/SLA/errors/query §8.1; 9 unit test fungsi murni
+- Berikutnya: B3 — auth shell & router
+- Blocker: PR B1 masih pending; perubahan lokal existing di `package.json`/lockfile dipertahankan
 - Kontrak berubah: tidak
-- Catatan integrasi: **unblocker Track A** — `npm install`, seed/RLS scripts, dan `.env.example` tersedia; A1 dapat lanjut setelah B1 merge
-- Cek lokal: `npm install`, `npm ci`, lint, typecheck, test, build lulus di Windows; test belum memiliki file test (passWithNoTests)
+- Catatan integrasi: komponen dan `useAuth()` siap dipakai Track A; `aset` memanggil RPC `aksi_peminjaman`
+- Cek lokal: lint, typecheck, test (9/9), build lulus di Windows
