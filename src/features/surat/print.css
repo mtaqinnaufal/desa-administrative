@@ -1,0 +1,39 @@
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  body.surat-cetak-mode {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body.surat-cetak-mode aside,
+  body.surat-cetak-mode header,
+  body.surat-cetak-mode nav,
+  body.surat-cetak-mode .skip-link,
+  body.surat-cetak-mode .no-print {
+    display: none !important;
+  }
+
+  body.surat-cetak-mode main#konten {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  body.surat-cetak-mode .lg\:grid {
+    display: block !important;
+  }
+
+  body.surat-cetak-mode .print-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+}
