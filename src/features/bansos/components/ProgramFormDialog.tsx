@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 import { Alert, Button, Dialog, Field, Input, Select, Textarea } from '@/components/ui'
 import { extractErrorMessage } from '@/lib/errors'
@@ -33,6 +33,7 @@ export function ProgramFormDialog({
   const today = todayWIB()
 
   const {
+    control,
     register,
     handleSubmit,
     reset,
@@ -175,12 +176,20 @@ export function ProgramFormDialog({
             required
             error={errors.kategori?.message}
           >
-            <Select
-              id="program-kategori"
-              disabled={mutation.isPending}
-              invalid={Boolean(errors.kategori)}
-              options={BANSOS_KATEGORI_OPTIONS.map((k) => ({ value: k, label: k }))}
-              {...register('kategori')}
+            <Controller
+              name="kategori"
+              control={control}
+              render={({ field }) => (
+                <Select
+                  id="program-kategori"
+                  disabled={mutation.isPending}
+                  invalid={Boolean(errors.kategori)}
+                  options={BANSOS_KATEGORI_OPTIONS.map((k) => ({ value: k, label: k }))}
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                />
+              )}
             />
           </Field>
 
@@ -235,14 +244,22 @@ export function ProgramFormDialog({
           required
           error={errors.deskripsi?.message}
         >
-          <Textarea
-            id="program-deskripsi"
-            rows={3}
-            maxLength={1000}
-            disabled={mutation.isPending}
-            invalid={Boolean(errors.deskripsi)}
-            placeholder="Jelaskan tujuan, sasaran, dan bentuk bantuan program…"
-            {...register('deskripsi')}
+          <Controller
+            name="deskripsi"
+            control={control}
+            render={({ field }) => (
+              <Textarea
+                id="program-deskripsi"
+                rows={3}
+                maxLength={1000}
+                disabled={mutation.isPending}
+                invalid={Boolean(errors.deskripsi)}
+                placeholder="Jelaskan tujuan, sasaran, dan bentuk bantuan program…"
+                value={field.value ?? ''}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+              />
+            )}
           />
         </Field>
 
@@ -252,13 +269,21 @@ export function ProgramFormDialog({
           error={errors.syaratText?.message}
           hint="Pisahkan setiap syarat dengan baris baru (Enter)"
         >
-          <Textarea
-            id="program-syarat"
-            rows={3}
-            disabled={mutation.isPending}
-            invalid={Boolean(errors.syaratText)}
-            placeholder={'Fotokopi KTP\nFotokopi Kartu Keluarga\nSurat pengantar RT'}
-            {...register('syaratText')}
+          <Controller
+            name="syaratText"
+            control={control}
+            render={({ field }) => (
+              <Textarea
+                id="program-syarat"
+                rows={3}
+                disabled={mutation.isPending}
+                invalid={Boolean(errors.syaratText)}
+                placeholder={'Fotokopi KTP\nFotokopi Kartu Keluarga\nSurat pengantar RT'}
+                value={field.value ?? ''}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+              />
+            )}
           />
         </Field>
       </form>

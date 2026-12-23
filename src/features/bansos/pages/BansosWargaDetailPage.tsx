@@ -53,6 +53,7 @@ export function BansosWargaDetailPage() {
   const item = detailQuery.data
 
   const {
+    control,
     register,
     handleSubmit,
     reset,
@@ -221,6 +222,7 @@ export function BansosWargaDetailPage() {
                 noValidate
               >
                 <BansosPendaftaranFields
+                  control={control}
                   register={register}
                   errors={errors}
                   watch={watch}
