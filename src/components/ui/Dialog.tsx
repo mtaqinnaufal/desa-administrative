@@ -18,8 +18,13 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 export function Dialog({ open, onOpenChange, title, description, children, footer, className }: DialogProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const previouslyFocused = useRef<HTMLElement | null>(null)
+  const onOpenChangeRef = useRef(onOpenChange)
   const titleId = useId()
   const descriptionId = useId()
+
+  useEffect(() => {
+    onOpenChangeRef.current = onOpenChange
+  }, [onOpenChange])
 
   useEffect(() => {
     if (!open) return
@@ -31,7 +36,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault()
-        onOpenChange(false)
+        onOpenChangeRef.current(false)
       }
       if (event.key !== 'Tab' || !dialog) return
       const candidates = [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((element) => element.offsetParent !== null)
@@ -53,9 +58,12 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
     document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.removeEventListener('keydown', handleKeyDown)
-      previouslyFocused.current?.focus()
+      const target = previouslyFocused.current
+      requestAnimationFrame(() => {
+        if (target?.isConnected) target.focus()
+      })
     }
-  }, [open, onOpenChange])
+  }, [open])
 
   if (!open) return null
 
