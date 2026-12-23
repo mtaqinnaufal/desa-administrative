@@ -118,7 +118,7 @@ export function PengaduanNewPage() {
     <PageHeader title="Buat pengaduan" description="Ceritakan masalah yang perlu ditindaklanjuti oleh perangkat desa." backTo="/app/pengaduan" />
     <Card className="p-5 sm:p-7">
       <form className="grid gap-5" noValidate onSubmit={(event) => { event.preventDefault(); mutation.mutate() }}>
-        {formErrorsLive && Object.keys(errors).length > 0 && <Alert aria-live="assertive" tone="error" title="Periksa isian berikut">{Object.entries(errors).map(([field, message]) => <span key={field} className="block">{message}</span>)}</Alert>}
+        {formErrorsLive && Object.keys(errors).length > 0 && <Alert role="alert" aria-live="assertive" tone="error" title="Periksa isian berikut">{Object.entries(errors).map(([field, message]) => <span key={field} className="block">{message}</span>)}</Alert>}
         <Field label="Kategori" required error={errors.kategori}><Select value={values.kategori} options={PENGADUAN_KATEGORI.map((value) => ({ value, label: value }))} onChange={(event) => setValue('kategori', event.target.value as PengaduanKategori)} /></Field>
         <Field label="Judul" required error={errors.judul} hint={`${values.judul.length}/100 karakter`}><Input value={values.judul} maxLength={100} onChange={(event) => setValue('judul', event.target.value)} /></Field>
         <Field label="Deskripsi" required error={errors.deskripsi} hint={`${values.deskripsi.length}/2.000 karakter`}><Textarea value={values.deskripsi} rows={6} maxLength={2000} onChange={(event) => setValue('deskripsi', event.target.value)} /></Field>
@@ -235,7 +235,7 @@ function RevisiForm({ item, onSuccess }: { item: Pengaduan; onSuccess: () => Pro
     }
   }, onSuccess: async () => { toast.success('Revisi berhasil dikirim.'); setErrorMessage(''); await onSuccess(); await queryClient.invalidateQueries({ queryKey: ['pengaduan', 'warga'] }) }, onError: (error) => { const message = extractErrorMessage(error); setErrorMessage(message); toast.error(message) } })
   return <Card className="p-5 sm:p-7"><h2 className="text-lg font-bold">Kirim revisi</h2><p className="mt-1 text-sm text-slate-600">Perbaiki informasi sesuai tanggapan petugas. Foto yang ada akan dipertahankan jika tidak diganti atau dihapus.</p><form className="mt-5 grid gap-5" onSubmit={(event) => { event.preventDefault(); mutation.mutate() }}>
-    {formErrorsLive && Object.keys(formErrors).length > 0 && <Alert tone="error" title="Periksa isian berikut">{Object.entries(formErrors).map(([field, message]) => <span key={field} className="block">{message}</span>)}</Alert>}
+    {formErrorsLive && Object.keys(formErrors).length > 0 && <Alert role="alert" aria-live="assertive" tone="error" title="Periksa isian berikut">{Object.entries(formErrors).map(([field, message]) => <span key={field} className="block">{message}</span>)}</Alert>}
     <Field label="Kategori" required error={formErrors.kategori}><Select value={kategori} options={PENGADUAN_KATEGORI.map((value) => ({ value, label: value }))} onChange={(event) => setKategori(event.target.value as PengaduanKategori)} /></Field>
     <Field label="Judul" required error={formErrors.judul}><Input value={judul} maxLength={100} onChange={(event) => setJudul(event.target.value)} /></Field>
     <Field label="Deskripsi" required error={formErrors.deskripsi}><Textarea value={deskripsi} rows={5} maxLength={2000} onChange={(event) => setDeskripsi(event.target.value)} /></Field>
