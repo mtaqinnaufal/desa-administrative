@@ -1,6 +1,6 @@
-# Bukti Validasi Lokal — Task A1 (Fondasi DB, RLS, Storage, Seed)
+# Bukti Validasi — Task A1 (Fondasi DB, RLS, Storage, Seeds)
 
-## Sudah dijalankan
+## Hasil cek
 
 | Cek | Hasil |
 | --- | --- |
@@ -8,21 +8,24 @@
 | `npm run typecheck` | lulus |
 | `npm run build` | lulus |
 | `npm run test` | lulus 9/9 |
-| Parser PostgreSQL (`pgsql-parser`) untuk 10 file migrasi | 10/10 OK |
-| PGlite (Postgres WASM) menerapkan 10/10 migrasi dengan stub skema Supabase | 10/10 APPLIED; master `rw=2`, `rt=4`, `jenis_surat=6`, bucket `pengaduan-foto=1` |
-| Pengecekan RLS di PGlite (scope warga/RT/RW/Pusat, tolak tulis langsung, audit log, update profil) | 18/18 PASS |
+| `supabase db push` ke proyek hosted `prgnobrmwhsqkkhkison` | 11/11 migrasi APPLIED |
+| `npm run seed` | lulus; dijalankan 2x berturut-turut (idempoten) |
+| `npm run test:rls` terhadap DB hosted ter-seed | **132 PASS, 0 FAIL** |
+| Parser PostgreSQL (`pgsql-parser`) | 10/10 file awal OK |
+| PGlite (Postgres WASM) — migrasi awal + cek RLS sanitasi | 10/10 APPLIED; 18/18 PASS |
 
-## Belum dijalankan (blocker lingkungan)
+Komposisi seed hasil verifikasi: `rw=2`, `rt=4`, `profiles=17`, `jenis_surat=6`, `surat_pengajuan=14`, `pengaduan=9`, `bansos_program=2`, `bansos_pendaftaran=10`, `aset=7`, `peminjaman_aset=10`, `audit_log=119`, `nomor_surat_counter=2`.
 
-- `.env.local` belum ada; kredensial Supabase (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `DEMO_PASSWORD`) belum tersedia.
-- `npm run db:push` belum dijalankan ke proyek Supabase hosted (Docker daemon lokal tidak aktif).
-- `npm run seed` dan `npm run test:rls` terhadap DB hosted belum dijalankan.
+## Catatan penerapan
 
-## Langkah setelah kredensial tersedia
+- Migrasi 11 (`20261223000011_service_role_grants.sql`) ditambahkan setelah `db push` pertama karena proyek hosted menolak akses `service_role` ke tabel hasil `revoke` (seed sempat gagal `permission denied for table rw`). Migrasi memberi grant ke `service_role` untuk tabel, sequence, dan fungsi.
+- `test:rls` mencakup: anon ditolak baca semua tabel domain & storage; isolasi Warga 1/2, RT 001/003, RW 01/02, serta akses penuh Pusat; profiling grid; tolak INSERT/UPDATE/DELETE langsung pada 4 tabel pengajuan + `audit_log`; `nomor_surat_counter` tidak terbaca langsung; policy Storage foto (pemilik, RT/RW sesuai wilayah, Pusat, anon ditolak).
+- Fixture storage & baris uji dibersihkan di akhir; seed dijalankan ulang setelah test untuk meninggalkan DB dalam keadaan bersih.
+- Kredensial ada di `.env.local` (git-ignored) dan tidak di-commit; `SUPABASE_DB_URL` hanya dipakai lokal untuk `db push`.
 
-1. Salin `.env.example` menjadi `.env.local` lalu isi kredensial proyek Supabase.
-2. Tautkan proyek sekali: `npx supabase link --project-ref <project-ref>`.
-3. Terapkan migrasi berurutan: `npm run db:push` (alternatif: tempel 10 file di `supabase/migrations/` berurutan di SQL Editor).
-4. Jalankan `npm run seed`.
-5. Jalankan `npm run test:rls` dan tempel ringkasan PASS/FAIL di PR.
-6. Regenerasi tipe bila perlu: `npm run db:types`.
+## Perintah ulang
+
+```powershell
+npm run seed
+npm run test:rls
+```
