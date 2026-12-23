@@ -1,11 +1,8 @@
 # Status Track A
-- Task terakhir: A1 — Fondasi DB, RLS, Storage, seed, uji RLS dasar; branch `a/01-fondasi-db` sudah di-push (belum PR/merge)
-- Selesai: 11 migrasi `supabase/migrations/` (termasuk grant `service_role`), `scripts/seed.ts`, `scripts/test-rls.ts`, `src/types/database.types.ts` manual, `supabase/config.toml`
-- Terpasang di DB hosted: 11/11 migrasi lewat `db push`; `npm run seed` lulus dan idempoten (dijalankan 2x)
-- Hasil: `npm run test:rls` 132 PASS / 0 FAIL; lint (0 error, 5 warning lama B), typecheck, build, test 9/9 lulus
-- Berikutnya: A2 — RPC domain, publik, statistik + perluasan uji RLS
-- Blocker: tidak ada untuk A1; PR tinggal dibuka manual karena `gh` CLI belum login (link ada di percakapan)
+- Task terakhir: A5 — Dasbor Analitik Admin Pusat (`/pusat`, branch `a/05-dasbor-pusat`)
+- Selesai: `src/features/dasbor-pusat/**` (KPI, ringkasan modul, tren 30 hari, distribusi status, beban kerja RT/RW, terlambat aktif, aktivitas terbaru, pintasan) + unit test
+- Cek: `npm run lint` (0 error, 5 warning lama B), `npm run typecheck`, `npm run test` (20/20), `npm run build` lulus; verifikasi browser `/pusat` 1440px & 360px cocok data seed (`total=44`, `menunggu_pusat=6`, `terlambat_aktif=7`, `selesai=13`)
+- Berikutnya: Selesai semua task Track A (A1–A5); siap integrasi B4–B6
+- Blocker: tidak ada
 - Kontrak berubah: tidak
-- Catatan integrasi: `jenis_surat.field_schema` berbentuk `{ fields: [{ key, label, type, required, minLength?, maxLength?, min?, max?, integer?, options?, pattern?, maxToday?, defaultFromProfile? }] }`; `template_body` memakai placeholder `{{key}}`, `{{nama_lengkap}}`, `{{nik}}`, `{{alamat}}`
-- Catatan integrasi: seed mengisi 17 profil (12 warga + 5 admin; 10 warga tanpa akun auth), 14 surat, 9 pengaduan, 2 program/10 pendaftaran bansos, 7 aset/10 peminjaman, 119 audit; foto contoh hanya `foto_path` tanpa objek fisik
-- Catatan: Admin RT 002/004 tidak punya akun demo, audit seed wilayah itu memakai `actor_id=null` + `actor_nama` placeholder; migrasi 11 memberi privilege eksplisit ke `service_role` (wajib untuk seed/uji)
+- Catatan integrasi: `/pusat` memakai `statistik_dasbor()` & `withShell(['admin_pusat'], ...)`; pintasan ke `/pusat/antrean`, `/pusat/pengaduan`, `/pusat/aset` siap saat B4–B6 aktif

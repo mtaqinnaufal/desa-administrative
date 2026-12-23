@@ -560,7 +560,102 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      ajukan_peminjaman: {
+        Args: { p_aset_id: string; p_data: Json }
+        Returns: Json
+      }
+      ajukan_pengaduan: {
+        Args: { p_data: Json }
+        Returns: Json
+      }
+      ajukan_surat: {
+        Args: { p_data: Json; p_jenis_kode: string }
+        Returns: Json
+      }
+      aksi_bansos: {
+        Args: { p_aksi: string; p_catatan?: string; p_id: string }
+        Returns: Json
+      }
+      aksi_peminjaman: {
+        Args: { p_aksi: string; p_catatan?: string; p_id: string }
+        Returns: Json
+      }
+      aksi_pengaduan: {
+        Args: { p_aksi: string; p_catatan?: string; p_id: string }
+        Returns: Json
+      }
+      aksi_surat: {
+        Args: { p_aksi: string; p_catatan?: string; p_id: string }
+        Returns: Json
+      }
+      aset_publik: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      batalkan_pengajuan: {
+        Args: { p_id: string; p_jenis: string }
+        Returns: Json
+      }
+      catat_penyaluran_bansos: {
+        Args: { p_catatan?: string; p_id: string; p_tanggal: string }
+        Returns: Json
+      }
+      daftar_bansos: {
+        Args: { p_data: Json; p_program_id: string }
+        Returns: Json
+      }
+      kelola_aset: {
+        Args: { p_data?: Json; p_id?: string; p_mode: string }
+        Returns: Json
+      }
+      kelola_program_bansos: {
+        Args: { p_data?: Json; p_id?: string; p_mode: string }
+        Returns: Json
+      }
+      ketersediaan_aset: {
+        Args: { p_aset_id: string; p_tanggal_mulai: string; p_tanggal_selesai: string }
+        Returns: Json
+      }
+      kirim_revisi: {
+        Args: { p_data: Json; p_id: string; p_jenis: string }
+        Returns: Json
+      }
+      lacak_pengajuan: {
+        Args: { p_kode: string }
+        Returns: Json
+      }
+      layanan_publik: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      program_bansos_publik: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      statistik_dasbor: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      statistik_publik: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      statistik_wilayah: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      tandai_dikembalikan: {
+        Args: { p_catatan: string; p_id: string }
+        Returns: Json
+      }
+      tandai_dipinjam: {
+        Args: { p_id: string }
+        Returns: Json
+      }
+      verifikasi_surat: {
+        Args: { p_kode: string }
+        Returns: Json
+      }
     }
     Enums: {
       aset_kategori:
