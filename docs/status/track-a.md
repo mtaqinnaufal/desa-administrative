@@ -1,7 +1,11 @@
 # Status Track A
-- Task terakhir: belum mulai
-- Selesai: —
-- Berikutnya: A1 — Fondasi DB, seed, uji RLS dasar (`prompts/track-a.md`)
-- Blocker: menunggu B1 (scaffold/`package.json`/`.env.example`) untuk menjalankan seed
+- Task terakhir: A1 — Fondasi DB, RLS, Storage, seed, uji RLS dasar; branch `a/01-fondasi-db` sudah di-push (belum PR/merge)
+- Selesai: 11 migrasi `supabase/migrations/` (termasuk grant `service_role`), `scripts/seed.ts`, `scripts/test-rls.ts`, `src/types/database.types.ts` manual, `supabase/config.toml`
+- Terpasang di DB hosted: 11/11 migrasi lewat `db push`; `npm run seed` lulus dan idempoten (dijalankan 2x)
+- Hasil: `npm run test:rls` 132 PASS / 0 FAIL; lint (0 error, 5 warning lama B), typecheck, build, test 9/9 lulus
+- Berikutnya: A2 — RPC domain, publik, statistik + perluasan uji RLS
+- Blocker: tidak ada untuk A1; PR tinggal dibuka manual karena `gh` CLI belum login (link ada di percakapan)
 - Kontrak berubah: tidak
-- Catatan integrasi: —
+- Catatan integrasi: `jenis_surat.field_schema` berbentuk `{ fields: [{ key, label, type, required, minLength?, maxLength?, min?, max?, integer?, options?, pattern?, maxToday?, defaultFromProfile? }] }`; `template_body` memakai placeholder `{{key}}`, `{{nama_lengkap}}`, `{{nik}}`, `{{alamat}}`
+- Catatan integrasi: seed mengisi 17 profil (12 warga + 5 admin; 10 warga tanpa akun auth), 14 surat, 9 pengaduan, 2 program/10 pendaftaran bansos, 7 aset/10 peminjaman, 119 audit; foto contoh hanya `foto_path` tanpa objek fisik
+- Catatan: Admin RT 002/004 tidak punya akun demo, audit seed wilayah itu memakai `actor_id=null` + `actor_nama` placeholder; migrasi 11 memberi privilege eksplisit ke `service_role` (wajib untuk seed/uji)
