@@ -1,11 +1,11 @@
 # Status Track A
-- Task terakhir: A1 — Fondasi DB, RLS, Storage, seed, uji RLS dasar; branch `a/01-fondasi-db` sudah di-push (belum PR/merge)
-- Selesai: 11 migrasi `supabase/migrations/` (termasuk grant `service_role`), `scripts/seed.ts`, `scripts/test-rls.ts`, `src/types/database.types.ts` manual, `supabase/config.toml`
-- Terpasang di DB hosted: 11/11 migrasi lewat `db push`; `npm run seed` lulus dan idempoten (dijalankan 2x)
-- Hasil: `npm run test:rls` 132 PASS / 0 FAIL; lint (0 error, 5 warning lama B), typecheck, build, test 9/9 lulus
-- Berikutnya: A2 — RPC domain, publik, statistik + perluasan uji RLS
-- Blocker: tidak ada untuk A1; PR tinggal dibuka manual karena `gh` CLI belum login (link ada di percakapan)
+- Task terakhir: A2 — RPC domain, publik, statistik + perluasan uji RLS; PR #8 (open)
+- Selesai: migrasi 12–18 (helper internal, RPC warga/admin/master/publik/statistik, fix cast & urutan); `scripts/test-rls.ts` diperluas; `src/types/database.types.ts` diperbarui
+- RPC siap: ajukan_surat, ajukan_pengaduan, daftar_bansos, ajukan_peminjaman, kirim_revisi, batalkan_pengajuan, aksi_surat, aksi_pengaduan, aksi_bansos, aksi_peminjaman, kelola_program_bansos, catat_penyaluran_bansos, kelola_aset, tandai_dipinjam, tandai_dikembalikan, ketersediaan_aset, verifikasi_surat, lacak_pengajuan, layanan_publik, program_bansos_publik, aset_publik, statistik_publik, statistik_wilayah, statistik_dasbor
+- Terpasang di DB hosted: 18/18 migrasi; `npm run seed` lulus; `npm run test:rls` 318 PASS / 0 FAIL; lint (0 error, 5 warning lama B), typecheck, build, test 9/9 lulus
+- Berikutnya: A3 — Modul Surat end-to-end + halaman verifikasi publik
+- Blocker: tidak ada
 - Kontrak berubah: tidak
-- Catatan integrasi: `jenis_surat.field_schema` berbentuk `{ fields: [{ key, label, type, required, minLength?, maxLength?, min?, max?, integer?, options?, pattern?, maxToday?, defaultFromProfile? }] }`; `template_body` memakai placeholder `{{key}}`, `{{nama_lengkap}}`, `{{nik}}`, `{{alamat}}`
-- Catatan integrasi: seed mengisi 17 profil (12 warga + 5 admin; 10 warga tanpa akun auth), 14 surat, 9 pengaduan, 2 program/10 pendaftaran bansos, 7 aset/10 peminjaman, 119 audit; foto contoh hanya `foto_path` tanpa objek fisik
-- Catatan: Admin RT 002/004 tidak punya akun demo, audit seed wilayah itu memakai `actor_id=null` + `actor_nama` placeholder; migrasi 11 memberi privilege eksplisit ke `service_role` (wajib untuk seed/uji)
+- Catatan integrasi: semua RPC mengembalikan `jsonb` dan error `KODE|Pesan`; RPC aksi hanya `authenticated`, RPC publik ke `anon, authenticated`; helper internal `_rpc_*` dicabut dari public/anon/authenticated
+- Catatan integrasi: mode `buat` program menghasilkan `dibuka=false` (panggil mode `buka`); aset baru `aktif=true`; `ubah` program ditolak `PROGRAM_TERKUNCI` bila sudah ada pendaftaran
+- Catatan: `statistik_wilayah` lingkup pusat memakai `{tipe:'pusat', kode:'DESA', nama:'Desa Sumbermakmur'}`; `layanan_publik.desa.penandatangan` diambil dari profil `admin_pusat` (Suryadi)
