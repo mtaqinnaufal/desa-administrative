@@ -1,0 +1,171 @@
+import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { CheckCircle2, Search, ShieldAlert, ShieldCheck } from 'lucide-react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { Alert, Button, Card, Field, Input, Skeleton } from '@/components/ui'
+import { ErrorState, PageHeader } from '@/components/workflow'
+import type { VerifikasiSuratResult } from '@/features/surat/types'
+import { extractErrorMessage } from '@/lib/errors'
+import { formatTanggal } from '@/lib/format'
+import { supabase } from '@/lib/supabase'
+
+const KODE_VERIFIKASI_REGEX = /^VRF-[A-Z0-9]{4}-[A-Z0-9]{4}$/
+
+async function verifySuratCode(kode: string): Promise<VerifikasiSuratResult> {
+  const { data, error } = await supabase.rpc('verifikasi_surat', { p_kode: kode })
+  if (error) throw error
+  return (data ?? { ditemukan: false }) as VerifikasiSuratResult
+}
+
+export function VerifikasiPage() {
+  const { kode = '' } = useParams()
+  const navigate = useNavigate()
+  const normalizedParam = kode.trim().toUpperCase()
+
+  const [draftKode, setDraftKode] = useState<string | null>(null)
+  const [inputError, setInputError] = useState('')
+  const inputKode = draftKode ?? normalizedParam
+
+  const query = useQuery({
+    queryKey: ['verifikasi_surat', normalizedParam],
+    queryFn: () => verifySuratCode(normalizedParam),
+    enabled: Boolean(normalizedParam),
+  })
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    const cleaned = inputKode.trim().toUpperCase()
+    if (!cleaned) {
+      setInputError('Masukkan kode verifikasi terlebih dahulu.')
+      document.getElementById('verifikasi-kode-input')?.focus()
+      return
+    }
+    if (!KODE_VERIFIKASI_REGEX.test(cleaned)) {
+      setInputError('Format kode harus VRF-XXXX-XXXX (huruf kapital dan angka).')
+      document.getElementById('verifikasi-kode-input')?.focus()
+      return
+    }
+    setInputError('')
+    setDraftKode(null)
+    navigate(`/verifikasi/${encodeURIComponent(cleaned)}`)
+  }
+
+  return (
+    <div className="mx-auto grid max-w-2xl gap-6">
+      <PageHeader
+        title="Verifikasi Keabsahan Surat"
+        description="Masukkan kode verifikasi pada dokumen surat atau pindai QR code untuk memastikan keabsahan dokumen simulasi LADESA."
+      />
+
+      <Card className="p-5 sm:p-6">
+        <form onSubmit={handleSubmit} noValidate className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
+          <Field
+            label="Kode Verifikasi"
+            htmlFor="verifikasi-kode-input"
+            error={inputError}
+            hint="Contoh format: VRF-ABCD-1234"
+          >
+            <Input
+              id="verifikasi-kode-input"
+              value={inputKode}
+              invalid={Boolean(inputError)}
+              placeholder="VRF-XXXX-XXXX"
+              autoCapitalize="characters"
+              spellCheck={false}
+              onChange={(e) => {
+                setDraftKode(e.target.value.toUpperCase())
+                if (inputError) setInputError('')
+              }}
+            />
+          </Field>
+          <Button type="submit" className="sm:mb-6">
+            <Search aria-hidden="true" className="size-4" />
+            Periksa Kode
+          </Button>
+        </form>
+      </Card>
+
+      {normalizedParam && (
+        <>
+          {query.isLoading ? (
+            <Skeleton className="h-56 w-full rounded-2xl" />
+          ) : query.isError ? (
+            <ErrorState
+              message={extractErrorMessage(query.error)}
+              onRetry={() => void query.refetch()}
+            />
+          ) : query.data?.ditemukan ? (
+            <Card className="border-teal-200 bg-white p-6">
+              <div className="flex items-start gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-800">
+                  <ShieldCheck aria-hidden="true" className="size-5" />
+                </span>
+                <div>
+                  <p className="inline-flex items-center gap-1.5 text-sm font-bold text-teal-900">
+                    <CheckCircle2 aria-hidden="true" className="size-4" />
+                    Surat terverifikasi sebagai dokumen simulasi LADESA
+                  </p>
+                  <p className="mt-1 text-xs text-slate-600">
+                    Data sensitif seperti NIK dan alamat tidak ditampilkan untuk menjaga privasi warga.
+                  </p>
+                </div>
+              </div>
+
+              <dl className="mt-6 grid gap-4 border-t border-slate-200 pt-5 sm:grid-cols-2">
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Jenis Surat
+                  </dt>
+                  <dd className="mt-1 text-sm font-semibold text-slate-950">
+                    {query.data.jenis_nama} ({query.data.jenis_kode})
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Nomor Surat
+                  </dt>
+                  <dd className="mt-1 font-mono text-sm font-semibold text-slate-950">
+                    {query.data.nomor_surat}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Tanggal Terbit
+                  </dt>
+                  <dd className="mt-1 text-sm text-slate-900">
+                    {query.data.tanggal_terbit ? formatTanggal(query.data.tanggal_terbit) : '—'}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Penerbit
+                  </dt>
+                  <dd className="mt-1 text-sm text-slate-900">{query.data.desa ?? '—'}</dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Nama Pemohon (Disamarkan)
+                  </dt>
+                  <dd className="mt-1 font-mono text-sm font-semibold text-slate-950">
+                    {query.data.nama_disamarkan ?? '—'}
+                  </dd>
+                </div>
+              </dl>
+            </Card>
+          ) : (
+            <Alert tone="warning" title="Kode verifikasi tidak ditemukan">
+              <div className="flex items-start gap-2">
+                <ShieldAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                <span>
+                  Kode <span className="font-mono font-semibold">{normalizedParam}</span> tidak
+                  terdaftar pada sistem atau surat belum diterbitkan. Periksa kembali kode pada
+                  dokumen Anda.
+                </span>
+              </div>
+            </Alert>
+          )}
+        </>
+      )}
+    </div>
+  )
+}
