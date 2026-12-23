@@ -101,9 +101,9 @@ const CLEAR_STEPS = [
   ['bansos_pendaftaran', 'id'],
   ['pengaduan', 'id'],
   ['surat_pengajuan', 'id'],
-  ['nomor_surat_counter', 'jenis_surat_kode'],
   ['aset', 'id'],
   ['bansos_program', 'id'],
+  ['nomor_surat_counter', 'jenis_surat_kode'],
   ['profiles', 'id'],
 ] as const
 
