@@ -1239,6 +1239,83 @@ async function main() {
       !verifikasiSalah.error && verifikasiSalah.data?.ditemukan === false,
       verifikasiSalah.error?.message ?? JSON.stringify(verifikasiSalah.data),
     )
+    const verifikasiLower = await rpcCall<VerifikasiResult>(anonClient, 'verifikasi_surat', {
+      p_kode: `  ${kodeVerifikasiA.toLowerCase()}  `,
+    })
+    record(
+      'verifikasi_surat menormalisasi spasi dan huruf kecil',
+      !verifikasiLower.error && verifikasiLower.data?.ditemukan === true && verifikasiLower.data.nomor_surat === nomorSuratA,
+      verifikasiLower.error?.message ?? JSON.stringify(verifikasiLower.data),
+    )
+    const weirdPublicInputs: { label: string; value: string | null }[] = [
+      { label: 'string kosong', value: '' },
+      { label: 'hanya spasi', value: '   ' },
+      { label: 'null', value: null },
+      { label: 'string sangat panjang', value: 'X'.repeat(500) },
+      { label: 'pola injeksi SQL', value: "'; DROP TABLE surat_pengajuan; --" },
+      { label: 'pola HTML/XSS', value: '<script>alert(1)</script>' },
+    ]
+    for (const input of weirdPublicInputs) {
+      const res = await rpcCall<VerifikasiResult>(anonClient, 'verifikasi_surat', { p_kode: input.value })
+      record(
+        `verifikasi_surat input ${input.label} aman mengembalikan ditemukan=false`,
+        !res.error && res.data?.ditemukan === false,
+        res.error?.message ?? JSON.stringify(res.data),
+      )
+    }
+
+    const pendingSuratInsert = await service
+      .from('surat_pengajuan')
+      .insert([
+        {
+          kode_resi: makeResi('SRT'),
+          warga_id: budiId,
+          jenis_surat_kode: 'SKD',
+          status: 'menunggu_pusat',
+          data: skdData,
+          stage_entered_at: nowIso,
+          submitted_at: nowIso,
+        },
+        {
+          kode_resi: makeResi('SRT'),
+          warga_id: sitiId,
+          jenis_surat_kode: 'SKD',
+          status: 'menunggu_pusat',
+          data: skdData,
+          stage_entered_at: nowIso,
+          submitted_at: nowIso,
+        },
+      ])
+      .select('id')
+    const pendingSuratIds = ((pendingSuratInsert.data ?? []) as { id: string }[]).map((row) => row.id)
+    for (const id of pendingSuratIds) state.createdIds.surat.push(id)
+    if (pendingSuratInsert.error || pendingSuratIds.length !== 2) {
+      record('persiapan fixture konkurensi surat', false, pendingSuratInsert.error?.message ?? 'jumlah tidak 2')
+    } else {
+      const [cs1, cs2] = await Promise.all([
+        rpcCall<RpcTransition>(cPusat, 'aksi_surat', { p_id: pendingSuratIds[0], p_aksi: 'setujui', p_catatan: null }),
+        rpcCall<RpcTransition>(cPusat, 'aksi_surat', { p_id: pendingSuratIds[1], p_aksi: 'setujui', p_catatan: null }),
+      ])
+      const bothOk = !cs1.error && !cs2.error && cs1.data?.status === 'disetujui' && cs2.data?.status === 'disetujui'
+      record(
+        'Dua approval Pusat bersamaan untuk surat SKD keduanya berhasil',
+        bothOk,
+        `cs1=${cs1.error?.message ?? cs1.data?.status} cs2=${cs2.error?.message ?? cs2.data?.status}`,
+      )
+      const concurrentSuratRows = await service
+        .from('surat_pengajuan')
+        .select('id, nomor_surat, kode_verifikasi')
+        .in('id', pendingSuratIds)
+      const rows = (concurrentSuratRows.data ?? []) as { id: string; nomor_surat: string | null; kode_verifikasi: string | null }[]
+      const nomorSet = new Set(rows.map((r) => r.nomor_surat).filter(Boolean))
+      const kodeSet = new Set(rows.map((r) => r.kode_verifikasi).filter(Boolean))
+      const nomorValid = rows.every((r) => /^DS-SM\/SKD\/[0-9]{4}\/[0-9]{4}$/.test(String(r.nomor_surat ?? '')))
+      record(
+        'Dua approval Pusat bersamaan menghasilkan nomor surat dan kode verifikasi unik',
+        rows.length === 2 && nomorSet.size === 2 && kodeSet.size === 2 && nomorValid,
+        rows.map((r) => `${r.nomor_surat}:${r.kode_verifikasi}`).join(', '),
+      )
+    }
 
     const pengaduanPayloadA = {
       kategori: 'Infrastruktur',
@@ -1902,6 +1979,22 @@ async function main() {
       !lacakSalah.error && lacakSalah.data?.ditemukan === false,
       lacakSalah.error?.message ?? JSON.stringify(lacakSalah.data),
     )
+    const lacakLower = await rpcCall<LacakResult>(anonClient, 'lacak_pengajuan', {
+      p_kode: `  ${suratAKode.toLowerCase()}  `,
+    })
+    record(
+      'lacak_pengajuan menormalisasi spasi dan huruf kecil',
+      !lacakLower.error && lacakLower.data?.ditemukan === true && lacakLower.data.kode_resi === suratAKode,
+      lacakLower.error?.message ?? JSON.stringify(lacakLower.data),
+    )
+    for (const input of weirdPublicInputs) {
+      const res = await rpcCall<LacakResult>(anonClient, 'lacak_pengajuan', { p_kode: input.value })
+      record(
+        `lacak_pengajuan input ${input.label} aman mengembalikan ditemukan=false`,
+        !res.error && res.data?.ditemukan === false,
+        res.error?.message ?? JSON.stringify(res.data),
+      )
+    }
 
     const programPublikAfter = await rpcCall<ProgramPublikItem[]>(anonClient, 'program_bansos_publik', {})
     const programPublikMap = new Map((programPublikAfter.data ?? []).map((item) => [item.id, item]))
@@ -2371,6 +2464,66 @@ async function main() {
     const anonAjukan = await rpcCall(anonClient, 'ajukan_surat', { p_jenis_kode: 'SKD', p_data: skdData })
     record('anon ditolak memanggil RPC pengajuan', Boolean(anonAjukan.error), 'tidak ada error')
 
+    const escalateRole = await cBudi.from('profiles').update({ role: 'admin_pusat' }).eq('id', budiId)
+    const budiAfterEscalate = await service.from('profiles').select('role').eq('id', budiId).single()
+    record(
+      'Warga 1 ditolak eskalasi kolom role pada profiles',
+      Boolean(escalateRole.error) && budiAfterEscalate.data?.role === 'warga',
+      escalateRole.error?.message ?? `role=${budiAfterEscalate.data?.role}`,
+    )
+
+    const escalateRegion = await cBudi
+      .from('profiles')
+      .update({ rt_id: sessionFor('admin.rt003@ladesa.demo').profile.rt_id })
+      .eq('id', budiId)
+    record(
+      'Warga 1 ditolak mengubah kolom rt_id pada profiles',
+      Boolean(escalateRegion.error),
+      escalateRegion.error?.message ?? 'update berhasil',
+    )
+
+    expectRpcError(
+      'Warga ditolak memanggil aksi_pengaduan',
+      await rpcCall(cBudi, 'aksi_pengaduan', { p_id: pengaduanAId, p_aksi: 'setujui', p_catatan: 'Catatan eskalasi warga.' }),
+      'AKSES_DITOLAK',
+    )
+    expectRpcError(
+      'Warga ditolak memanggil aksi_bansos',
+      await rpcCall(cBudi, 'aksi_bansos', { p_id: regAId, p_aksi: 'setujui', p_catatan: null }),
+      'AKSES_DITOLAK',
+    )
+    expectRpcError(
+      'Warga ditolak memanggil aksi_peminjaman',
+      await rpcCall(cBudi, 'aksi_peminjaman', { p_id: pinjamAId, p_aksi: 'setujui', p_catatan: null }),
+      'AKSES_DITOLAK',
+    )
+    expectRpcError(
+      'Admin RT ditolak memanggil kelola_program_bansos',
+      await rpcCall(cRt1, 'kelola_program_bansos', { p_mode: 'buka', p_id: program1Id, p_data: {} }),
+      'AKSES_DITOLAK',
+    )
+    expectRpcError(
+      'Admin RW ditolak memanggil kelola_aset',
+      await rpcCall(cRw1, 'kelola_aset', { p_mode: 'nonaktif', p_id: asetTestId, p_data: {} }),
+      'AKSES_DITOLAK',
+    )
+    const eskalasiSurat = await rpcCall<RpcCreate>(cBudi, 'ajukan_surat', { p_jenis_kode: 'SKD', p_data: skdData })
+    const eskalasiSuratId = eskalasiSurat.data?.id ?? ''
+    if (eskalasiSuratId) state.createdIds.surat.push(eskalasiSuratId)
+    if (eskalasiSuratId) {
+      expectRpcError(
+        'Admin Pusat ditolak memproses surat yang masih menunggu_rt',
+        await rpcCall(cPusat, 'aksi_surat', { p_id: eskalasiSuratId, p_aksi: 'setujui', p_catatan: null }),
+        'AKSES_DITOLAK',
+      )
+      await rpcCall(cRt1, 'aksi_surat', { p_id: eskalasiSuratId, p_aksi: 'setujui', p_catatan: null })
+      expectRpcError(
+        'Admin RT 001 ditolak memproses surat yang sudah menunggu_rw',
+        await rpcCall(cRt1, 'aksi_surat', { p_id: eskalasiSuratId, p_aksi: 'setujui', p_catatan: null }),
+        'AKSES_DITOLAK',
+      )
+    }
+
     const piiProfiles = await fetchAll<{ id: string; nama_lengkap: string; nik: string; alamat: string }>(
       'profiles',
       'id, nama_lengkap, nik, alamat',
@@ -2463,6 +2616,30 @@ async function main() {
         const ok = check.allowed ? res.ok : !res.ok
         record(check.label, ok, res.error ?? (res.ok ? 'signed URL berhasil' : 'signed URL gagal'))
       }
+
+      const anonList = await anonClient.storage.from('pengaduan-foto').list(budiId)
+      record(
+        'anon ditolak list objek storage pengaduan',
+        Boolean(anonList.error) || (anonList.data ?? []).length === 0,
+        anonList.error?.message ?? `items=${(anonList.data ?? []).length}`,
+      )
+      const anonUpload = await anonClient.storage
+        .from('pengaduan-foto')
+        .upload(`${budiId}/anon-upload-${Date.now()}.jpg`, new Uint8Array([0xff, 0xd8, 0xff, 0xd9]), {
+          contentType: 'image/jpeg',
+        })
+      record(
+        'anon ditolak upload ke storage pengaduan',
+        Boolean(anonUpload.error),
+        anonUpload.error?.message ?? 'upload berhasil tanpa error',
+      )
+      await anonClient.storage.from('pengaduan-foto').remove([fixturePath])
+      const serviceSignAfterAnonRemove = await sign(service)
+      record(
+        'anon ditolak menghapus objek storage pengaduan',
+        serviceSignAfterAnonRemove.ok,
+        serviceSignAfterAnonRemove.error ?? 'objek terhapus',
+      )
     }
   } finally {
     await cleanup()
