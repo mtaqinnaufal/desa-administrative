@@ -17,6 +17,10 @@
     display: none !important;
   }
 
+  body.surat-cetak-mode .print-sheet header {
+    display: block !important;
+  }
+
   body.surat-cetak-mode main#konten {
     margin: 0 !important;
     padding: 0 !important;
