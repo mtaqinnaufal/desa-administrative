@@ -7,5 +7,6 @@
 - Perbaikan runtime dari smoke test: `Input` forwardRef untuk RHF; menu mobile inert saat tertutup; console `/masuk` bersih
 - Catatan build: peringatan vendor Zod dan ukuran chunk >500 KB; tidak menggagalkan build
 - Basis branch sudah direbase ke `origin/main` (PR B1 #1 dan B2 #2 merged); perubahan lokal sebelumnya di `package.json`/lockfile dipertahankan
+- Catatan lokal: perubahan `package.json`/lockfile belum terkomit menghalangi `git checkout main`; simpan dengan commit/stash sebelum pindah branch, jangan dibuang
 - MCP Auth blocker: proyek Supabase aktif belum memiliki migrasi/tabel domain atau 4 user demo; login cepat dites dan gagal 400 sampai A1 + seed
 - Kontrak berubah: tidak
