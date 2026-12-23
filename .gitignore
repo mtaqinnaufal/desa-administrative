@@ -1,9 +1,10 @@
+.vite/
+.playwright-mcp/
+artifacts/
 node_modules/
 .vite/
 dist/
 coverage/
-.playwright-mcp/
-artifacts/
 .env
 .env.local
 .env.*.local
