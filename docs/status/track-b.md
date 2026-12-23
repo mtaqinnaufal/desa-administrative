@@ -1,5 +1,5 @@
 # Status Track B
-- Task terakhir: B6 — Portal publik + antrean wilayah/Pusat; branch `b/06-publik-antrean` (belum PR)
+- Task terakhir: B6 — Portal publik + antrean wilayah/Pusat; PR #15 (open)
 - Selesai lokal: `/`, `/layanan`, `/bansos`, `/aset`, `/lacak` dan `/lacak/:kode` dengan RPC publik
 - Selesai lokal: dasbor wilayah dan antrean RT/RW/Pusat; filter, pencarian, urut SLA, tautan detail modul; QA seed
 - Cek: typecheck, test 20/20, build lulus; lint 0 error, 4 warning Fast Refresh lama
