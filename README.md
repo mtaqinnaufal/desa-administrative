@@ -2,64 +2,67 @@
 
 > AXIS 2026 | Frontend Development Competition | GALAKSI 2026
 
-**Kategori:** B — Organizational Management & Governance
-
-**Tim:** [Isi nama tim dan anggota sebelum pengumpulan]
-
-**Perguruan Tinggi:** [Isi nama perguruan tinggi]
-
-**Status proyek:** Dalam pengembangan
+**Kategori:** B — Organizational Management & Governance<br>
+**Tim:** [isi nama tim dan anggota]<br>
+**Perguruan Tinggi:** [isi nama perguruan tinggi]<br>
+**Status proyek:** Implementasi dan verifikasi rilis
 
 ## 1. Ringkasan Proyek
 
-LADESA membantu warga Desa Sumbermakmur (desa simulasi) mengajukan layanan administrasi secara daring dan memantau prosesnya. Pengajuan diproses berjenjang oleh Admin RT, Admin RW, lalu Admin Pusat, dengan status, linimasa, catatan, dan indikator tenggat yang jelas.
-
-Aplikasi menyediakan empat layanan: permohonan surat, pengaduan warga, pendaftaran bantuan sosial, dan peminjaman aset desa. Portal publik juga menyediakan informasi layanan, pelacakan kode resi, verifikasi surat, serta statistik agregat. Seluruh data penduduk dan wilayah dalam aplikasi ini adalah data fiktif untuk demonstrasi.
+LADESA adalah portal layanan administrasi untuk Desa Sumbermakmur, sebuah desa simulasi. Warga dapat mengajukan layanan secara daring, mengikuti status dan linimasa, serta menerima catatan petugas. Admin memproses permohonan berjenjang sesuai peran dan wilayah. Data yang digunakan seluruhnya fiktif.
 
 ## 2. Kategori Studi Kasus
 
-Pilih **satu** kategori yang sesuai:
-
-- **A. Business & Enterprise Digitalization:** digitalisasi proses bisnis, produk, transaksi, dan persediaan.
-- **B. Organizational Management & Governance:** pengajuan layanan, persetujuan, dan pemantauan administrasi organisasi.
-- **C. Collaborative Digital Enterprise Platform:** manajemen proyek, kolaborasi, pembagian tugas, dan ringkasan aktivitas.
-
-**Kategori terpilih:** B - Organizational Management & Governance. LADESA mendigitalisasi pengajuan layanan, persetujuan berjenjang, serta pemantauan administrasi organisasi desa.
+**B. Organizational Management & Governance.** LADESA mendigitalisasi pengajuan layanan, persetujuan berjenjang, dan pemantauan administrasi desa.
 
 ## 3. Fitur Utama
 
-| No. | Fitur | Peran pengguna | Keterangan |
-| --- | --- | --- | --- |
-| 1 | Permohonan surat | Warga, Admin RT/RW, Admin Pusat | Enam jenis surat; persetujuan berjenjang; surat terbit bernomor, QR, dan cetak A4. |
-| 2 | Pengaduan warga | Warga, Admin RT/RW, Admin Pusat | Pengaduan dengan foto opsional, tanggapan wajib di setiap tahap, dan linimasa. |
-| 3 | Bantuan sosial | Warga, Admin RT/RW, Admin Pusat | Program dan pendaftaran dengan verifikasi, kuota, dan pencatatan penyaluran. |
-| 4 | Peminjaman aset | Warga, Admin RT/RW, Admin Pusat | Katalog, cek ketersediaan, persetujuan, serta pencatatan pinjam-kembali. |
-| 5 | Transparansi & dasbor | Publik, Admin wilayah, Admin Pusat | Lacak kode resi, statistik agregat, SLA, dan ringkasan beban kerja. |
+| Fitur | Peran | Ringkasan |
+| --- | --- | --- |
+| Permohonan surat | Warga, Admin RT/RW/Pusat | Enam jenis surat, persetujuan berjenjang, nomor surat, QR verifikasi, dan cetak A4. |
+| Pengaduan warga | Warga, Admin RT/RW/Pusat | Pengaduan dengan foto opsional, tanggapan pada setiap aksi, dan linimasa. |
+| Bantuan sosial | Warga, Admin RT/RW/Pusat | Informasi program, pendaftaran, pemeriksaan kuota, dan pencatatan penyaluran. |
+| Peminjaman aset | Warga, Admin RT/RW/Pusat | Katalog, pemeriksaan ketersediaan, persetujuan, dan siklus pinjam-kembali. |
+| Portal dan dasbor | Publik, Admin wilayah/Pusat | Lacak resi, verifikasi surat, statistik agregat, SLA, dan antrean kerja. |
 
 ## 4. Teknologi yang Digunakan
 
-- Frontend: React, Vite, TypeScript, Tailwind CSS.
-- Backend dan sumber data: Supabase Auth, PostgreSQL, Row Level Security (RLS), RPC, dan Storage privat.
-- Hosting: Vercel (URL produksi ditambahkan setelah deployment).
+- React, Vite, TypeScript, Tailwind CSS, React Router.
+- TanStack Query, React Hook Form, Zod, lucide-react, Recharts, qrcode, Sonner.
+- Supabase Auth, PostgreSQL, Row Level Security (RLS), RPC, dan Storage privat.
+- Vercel untuk hosting SPA; `vercel.json` mengarahkan rute SPA ke `index.html`.
 
 ## 5. Alur Pengguna
 
-1. Warga masuk dengan akun demo, memilih layanan, mengisi formulir, lalu mengirim pengajuan.
-2. Admin RT memeriksa pengajuan sesuai wilayah. Admin dapat menyetujui, meminta revisi dengan catatan, atau menolak dengan alasan.
-3. Pengajuan yang disetujui RT diteruskan ke Admin RW, lalu Admin Pusat untuk keputusan akhir.
-4. Warga melihat status, linimasa, catatan, dan kode resi. Jika diminta revisi, warga memperbaiki data dan mengirim ulang.
-5. Untuk surat yang terbit, warga mencetak dokumen A4 dan memindai QR atau memasukkan kode verifikasi pada portal publik.
-6. Admin Pusat mengelola program bansos dan aset; dasbor menampilkan ringkasan data serta SLA.
+1. Warga masuk, memilih layanan, mengisi formulir, lalu mengirim pengajuan.
+2. Admin RT memeriksa pengajuan sesuai wilayah dan menyetujui, meminta revisi, atau menolak dengan catatan sesuai aturan layanan.
+3. Pengajuan yang disetujui diteruskan ke Admin RW, lalu Admin Pusat untuk keputusan akhir.
+4. Warga memantau status, linimasa, tanggapan, dan kode resi; warga dapat memperbaiki pengajuan yang diminta revisi.
+5. Surat yang terbit dapat dicetak ukuran A4 dan diverifikasi melalui QR atau kode verifikasi publik.
+6. Admin Pusat mengelola program bansos dan aset serta memantau ringkasan operasional.
 
 ## 6. Menjalankan Karya
 
-Prasyarat: Node.js 20 atau 22 LTS, npm, Git, dan proyek Supabase.
+Prasyarat: Node.js 20 atau 22 LTS, npm, Git, dan proyek Supabase yang telah ditautkan.
 
 ```bash
 npm install
 ```
 
-Salin `.env.example` menjadi `.env.local`, lalu isi variabel Supabase dan kata sandi akun demo. Jangan membagikan atau meng-commit `.env.local`.
+Salin `.env.example` ke `.env.local`. Isi konfigurasi lokal berikut sesuai proyek; jangan commit atau membagikan `.env.local`:
+
+```dotenv
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+VITE_DEMO_PASSWORD=
+VITE_PUBLIC_BASE_URL=http://localhost:5173
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+DEMO_PASSWORD=
+```
+
+`SUPABASE_SERVICE_ROLE_KEY` hanya untuk skrip lokal/CI dan tidak boleh memakai awalan `VITE_` atau masuk ke bundle browser. `DEMO_PASSWORD` harus sama dengan `VITE_DEMO_PASSWORD` untuk seed dan tombol masuk cepat.
 
 ```bash
 npx supabase login
@@ -69,38 +72,65 @@ npm run seed
 npm run dev
 ```
 
-Untuk pemeriksaan: `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, dan `npm run test:rls`.
+Perintah pemeriksaan: `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, dan `npm run test:rls` (yang terakhir memerlukan database demo ter-seed dan env skrip). Migrasi dapat diterapkan dengan `npm run db:push`; seed dapat dijalankan ulang untuk mengisi data demo.
 
 ## 7. Pengujian Fungsional
 
-| Skenario | Hasil yang diharapkan | Hasil aktual | Status |
-| --- | --- | --- | --- |
-| Login dan guard peran | Akun demo menuju halaman perannya; rute terlindungi meminta login | Belum dijalankan | Dalam pengembangan |
-| Alur persetujuan layanan | RT -> RW -> Admin Pusat; status dan linimasa sesuai | Belum dijalankan | Dalam pengembangan |
-| Isolasi data RLS | Data hanya dapat diakses sesuai hak dan wilayah | Belum dijalankan | Dalam pengembangan |
-| Navigasi papan ketik | Fokus terlihat dan kontrol utama dapat digunakan tanpa mouse | Belum dijalankan | Dalam pengembangan |
-| Tampilan mobile | Halaman responsif pada lebar 360 px | Belum dijalankan | Dalam pengembangan |
+Hasil backend/RLS terperinci ada di [`docs/testing/RLS-REPORT.md`](docs/testing/RLS-REPORT.md). Laporan itu mencatat seed PASS, uji RLS **346 PASS / 0 FAIL**, seluruh pemeriksaan statis PASS, dan skenario T-02…T-13. Status di bawah membedakan uji otomatis/backend dari uji frontend manual; skenario yang tidak tercatat belum diklaim lulus.
+
+| ID | Ringkasan | Hasil yang tercatat |
+| --- | --- | --- |
+| T-01 | Login akun demo, tombol cepat, logout, guard dan sesi | Belum ada bukti regresi rilis lengkap; verifikasi manual diperlukan. |
+| T-02–T-05 | Isolasi data antar-akun/wilayah dan akses anon | PASS — laporan RLS, 346 pemeriksaan keseluruhan. |
+| T-06–T-07 | Verifikasi surat dan lacak resi tanpa PII | PASS — laporan RLS. |
+| T-08–T-11 | Alur surat, pengaduan, bansos, aset, dan konkurensi | PASS — laporan RLS. Catatan: uji upload batas ukuran/format antarmuka tetap perlu smoke test browser. |
+| T-12–T-13 | SLA dan rekonsiliasi statistik | PASS — laporan RLS. |
+| T-14 | Validasi formulir semua modul, ringkasan error dan fokus error pertama | Belum ada bukti uji manual lintas-modul pada rilis ini. |
+| T-15 | Keyboard-only dan viewport 360/768/1440, dialog Esc | PASS parsial — skip-link, nav publik/RT, dialog logout Tab trap/Escape/fokus kembali; beranda + antrean RT tanpa overflow pada 360×800, 768×1024, 1440×900; belum semua alur. |
+| T-16 | Lighthouse Accessibility ≥ 90 | PASS parsial — Lighthouse mobile `/` = 100 dan `/masuk` = 100. `/app` belum diuji; audit `/admin` headless diarahkan ke login sehingga tidak valid. |
+| T-17 | Cetak A4 dan pindai QR | Perlu smoke test perangkat/browser final; lihat juga laporan Track A untuk bukti print terkait. |
+| T-18 | Preview/live, tautan, dan deep-link setelah refresh | Rewrite SPA ada; belum diverifikasi pada URL preview/live karena URL tidak tersedia. |
+
+Pemeriksaan kode pada task QA: tidak ditemukan pemanggilan `alert()` atau `confirm()` pada `src/`. Preview lokal dipakai untuk smoke test, bukan URL Vercel; `/verifikasi/VRF-AAAA-BBBB` dan `/lacak/LDS-ADU-2612-ABC234` merespons HTTP 200 saat dibuka langsung. Hasil lint/typecheck/test/build terbaru dicatat di status Track B.
 
 ## 8. Tautan Karya
 
-- **Website yang sudah di-deploy:** Akan ditambahkan setelah deployment produksi.
-- **Repository source code:** https://github.com/mtaqinnaufal/desa-administrative
-- **Video demo (maksimal 3 menit):** Akan ditambahkan setelah rekaman selesai.
-- **Dokumen ringkasan PDF (3 sampai 5 halaman):** Akan ditambahkan setelah dokumen ringkasan selesai.
+- **Website live:** [isi URL]
+- **Repository:** [isi URL]
+- **Video demo (maksimal 3 menit):** [isi URL]
+- **Dokumen ringkasan PDF (3–5 halaman):** [isi URL]
 
-Pastikan seluruh tautan dapat diakses oleh dewan juri selama penjurian.
+Ganti placeholder setelah tautan final tersedia dan pastikan seluruh tautan dapat dibuka oleh juri.
 
 ## 9. Akun Demonstrasi untuk Juri
 
-Jika aplikasi memerlukan login, sediakan akun demonstrasi. **Kirimkan kredensial melalui kanal pengumpulan resmi atau jalur privat panitia, bukan di README publik.**
+Akun demonstrasi fiktif:
+
+| Peran | Email | Wilayah |
+| --- | --- | --- |
+| Warga — Budi Santoso | `warga1@ladesa.demo` | RT 001 / RW 01 |
+| Warga — Siti Aminah | `warga2@ladesa.demo` | RT 003 / RW 02 |
+| Admin RT — Andi Pratama | `admin.rt001@ladesa.demo` | RT 001 |
+| Admin RT — Dewi Lestari | `admin.rt003@ladesa.demo` | RT 003 |
+| Admin RW — Rina Wulandari | `admin.rw01@ladesa.demo` | RW 01 |
+| Admin RW — Agus Salim | `admin.rw02@ladesa.demo` | RW 02 |
+| Admin Pusat — Suryadi | `admin.pusat@ladesa.demo` | Seluruh desa |
+
+**Kata sandi tidak dicantumkan di README dan dikirim melalui kanal resmi pengumpulan.** Semua nama, akun, serta data di aplikasi merupakan data simulasi.
 
 ## 10. Tim Pengembang
 
-Tuliskan nama anggota bila seluruhnya menyetujui publikasi informasi tersebut. Jangan mencantumkan NIM, nomor telepon, atau data identitas pribadi pada repository publik jika tidak diperlukan.
+- **Tim:** [isi nama tim]
+- **Anggota:** [isi nama anggota yang menyetujui publikasi]
+- **Perguruan tinggi:** [isi nama perguruan tinggi]
+
+Jangan mencantumkan NIM, nomor telepon, atau data identitas pribadi yang tidak diperlukan.
 
 ## 11. Lisensi dan Atribusi
 
-Lisensi proyek dan atribusi aset akan dikonfirmasi tim sebelum pengumpulan. Library pihak ketiga dicantumkan sesuai lisensinya. Data aplikasi bersifat fiktif untuk simulasi.
+- **Usulan lisensi kode:** MIT — menunggu konfirmasi manusia/tim sebelum pengumpulan. Belum ada lisensi final yang diklaim.
+- **Library:** React dan React DOM (MIT), Vite (MIT), TypeScript (Apache-2.0), Tailwind CSS (MIT), Supabase JS (MIT), TanStack Query (MIT), React Router (MIT), React Hook Form (MIT), Zod (MIT), lucide-react (ISC), Recharts (MIT), qrcode (MIT), Sonner (MIT), Plus Jakarta Sans (SIL Open Font License 1.1). Lihat metadata lisensi paket di lockfile/node_modules untuk daftar lengkap dependensi transitif.
+- **Aset:** tidak ada foto stok atau aset eksternal yang digunakan; ikon berasal dari lucide-react. Konten dan data desa dibuat fiktif untuk simulasi.
 
 ---
 
