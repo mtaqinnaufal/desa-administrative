@@ -1,10 +1,10 @@
 # Status Track A
-- Task terakhir: A2 — RPC domain, publik, statistik + perluasan uji RLS; branch `a/02-rpc` siap PR (belum PR/merge)
+- Task terakhir: A2 — RPC domain, publik, statistik + perluasan uji RLS; PR #8 (open)
 - Selesai: migrasi 12–18 (helper internal, RPC warga/admin/master/publik/statistik, fix cast & urutan); `scripts/test-rls.ts` diperluas; `src/types/database.types.ts` diperbarui
 - RPC siap: ajukan_surat, ajukan_pengaduan, daftar_bansos, ajukan_peminjaman, kirim_revisi, batalkan_pengajuan, aksi_surat, aksi_pengaduan, aksi_bansos, aksi_peminjaman, kelola_program_bansos, catat_penyaluran_bansos, kelola_aset, tandai_dipinjam, tandai_dikembalikan, ketersediaan_aset, verifikasi_surat, lacak_pengajuan, layanan_publik, program_bansos_publik, aset_publik, statistik_publik, statistik_wilayah, statistik_dasbor
 - Terpasang di DB hosted: 18/18 migrasi; `npm run seed` lulus; `npm run test:rls` 318 PASS / 0 FAIL; lint (0 error, 5 warning lama B), typecheck, build, test 9/9 lulus
 - Berikutnya: A3 — Modul Surat end-to-end + halaman verifikasi publik
-- Blocker: tidak ada; PR tinggal dibuka manual (`gh` belum login)
+- Blocker: tidak ada
 - Kontrak berubah: tidak
 - Catatan integrasi: semua RPC mengembalikan `jsonb` dan error `KODE|Pesan`; RPC aksi hanya `authenticated`, RPC publik ke `anon, authenticated`; helper internal `_rpc_*` dicabut dari public/anon/authenticated
 - Catatan integrasi: mode `buat` program menghasilkan `dibuka=false` (panggil mode `buka`); aset baru `aktif=true`; `ubah` program ditolak `PROGRAM_TERKUNCI` bila sudah ada pendaftaran
