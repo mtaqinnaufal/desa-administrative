@@ -1,8 +1,11 @@
 # Status Track B
-- Task terakhir: B5 — Modul Peminjaman Aset; branch `b/05-aset` (belum PR)
-- Selesai lokal: katalog warga, pengajuan + cek `ketersediaan_aset`, detail/revisi/batal, ApprovalPanel RT→RW→Pusat
-- Selesai lokal: katalog Pusat CRUD via RPC, pencarian/filter peminjaman, tandai dipinjam/dikembalikan + catatan wajib, badge terlambat
-- Cek: typecheck/test 20/20/build lulus; lint 0 error, 5 warning Fast Refresh lama
-- Belum diuji: smoke browser responsif dan alur DB hosted; tidak ada mutasi data hosted selama task
-- Blocker: tidak ada; RPC `ketersediaan_aset` dan RPC siklus tersedia pada migrasi lokal A2
+- Task terakhir: B6 — Portal publik + antrean wilayah/Pusat; PR #15 (open)
+- Selesai lokal: `/`, `/layanan`, `/bansos`, `/aset`, `/lacak` dan `/lacak/:kode` dengan RPC publik
+- Selesai lokal: dasbor wilayah dan antrean RT/RW/Pusat; filter, pencarian, urut SLA, tautan detail modul; QA seed
+- Cek: typecheck, test 20/20, build lulus; lint 0 error, 4 warning Fast Refresh lama
+- QA browser: quick login RT/RW/Pusat, dasbor, antrean + filter/pencarian dan detail; 360/1440 tanpa overflow
+- Screenshot: `artifacts/b6-public-{desktop,mobile-360}.png`, `artifacts/b6-queue-rt-{desktop,mobile}.png`, `artifacts/b6-queue-pusat-{desktop,mobile}.png`, `artifacts/b6-dashboard-rt-{desktop,mobile}.png`
+- Belum diuji: tidak ada; screenshots lokal/seed demo
+- Blocker: tidak ada; A2 dan A5 sudah merged ke main
 - Kontrak berubah: tidak
+- Catatan integrasi: semua angka publik/wilayah diambil RPC; SELECT antrean mengikuti RLS dan embed pemohon
