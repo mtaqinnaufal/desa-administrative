@@ -1,11 +1,12 @@
 # Status Track B
-- Task terakhir: B6 — Portal publik + antrean wilayah/Pusat; PR #15 (open)
-- Selesai lokal: `/`, `/layanan`, `/bansos`, `/aset`, `/lacak` dan `/lacak/:kode` dengan RPC publik
-- Selesai lokal: dasbor wilayah dan antrean RT/RW/Pusat; filter, pencarian, urut SLA, tautan detail modul; QA seed
-- Cek: typecheck, test 20/20, build lulus; lint 0 error, 4 warning Fast Refresh lama
-- QA browser: quick login RT/RW/Pusat, dasbor, antrean + filter/pencarian dan detail; 360/1440 tanpa overflow
-- Screenshot: `artifacts/b6-public-{desktop,mobile-360}.png`, `artifacts/b6-queue-rt-{desktop,mobile}.png`, `artifacts/b6-queue-pusat-{desktop,mobile}.png`, `artifacts/b6-dashboard-rt-{desktop,mobile}.png`
-- Belum diuji: tidak ada; screenshots lokal/seed demo
-- Blocker: tidak ada; A2 dan A5 sudah merged ke main
+- Task terakhir: B7 — QA frontend, aksesibilitas, README, dan verifikasi rilis (lokal; belum PR)
+- Selesai lokal: fix refocus dialog yang aman terhadap unmount, aria-current, fokus nav, aria-live error pengaduan, dan label loading; README 11 bagian diisi
+- Cek: lint lulus 0 error (4 warning Fast Refresh lama); typecheck lulus; test 20/20; build lulus (peringatan bundle besar/Zod dependency); `git diff --check` lulus
+- QA statis: tidak ditemukan `alert()`/`confirm()`; skip link, reduced motion, 3px focus outline, loading/empty/error+retry pada halaman data diperiksa di kode
+- QA visual/manual: belum dilakukan di sesi ini untuk keyboard alur lengkap dan 360×800 / 768×1024 / 1440×900; skor Lighthouse `/`, `/masuk`, `/app`, `/admin` belum diukur
+- Deep link: `vercel.json` rewrite semua path ke `/index.html`; URL preview tidak tersedia, jadi refresh `/verifikasi/VRF-...`, `/lacak/...`, `/app/surat/...`, `/pusat` belum diuji
+- Matriks: backend/RLS T-02…T-13 PASS menurut `docs/testing/RLS-REPORT.md` (346/346); T-01, T-14…T-18 belum punya bukti frontend rilis menyeluruh
+- README: placeholder URL live/repo/video/PDF dan identitas tim dipertahankan; akun demo tanpa sandi; lisensi MIT ditandai usulan menunggu konfirmasi manusia
+- Blocker/risiko: tidak ada Chrome/Lighthouse CLI, Supabase env, akun login, atau URL preview/live pada lingkungan ini; minta human QA sebelum pengumpulan
+- Catatan Track A: tidak ditemukan bug prioritas Track A yang dapat dikonfirmasi dalam audit ini; tidak ada file A diubah
 - Kontrak berubah: tidak
-- Catatan integrasi: semua angka publik/wilayah diambil RPC; SELECT antrean mengikuti RLS dan embed pemohon
