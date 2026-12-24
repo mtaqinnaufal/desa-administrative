@@ -97,7 +97,7 @@ export function DasborPusatPage() {
                 hint={LAYANAN_ORDER.map(
                   (j) => `${LAYANAN_SINGKAT[j]} ${formatAngka(data.kpi.per_modul[j]?.total ?? 0)}`,
                 ).join(' · ')}
-                icon={<Layers className="size-5" />}
+                icon={<AppIcon name="layers" className="size-5" />}
                 tone="blue"
               />
               <StatCard
@@ -107,7 +107,7 @@ export function DasborPusatPage() {
                   (j) =>
                     `${LAYANAN_SINGKAT[j]} ${formatAngka(data.kpi.per_modul[j]?.menunggu_pusat ?? 0)}`,
                 ).join(' · ')}
-                icon={<Hourglass className="size-5" />}
+                icon={<AppIcon name="hourglass" className="size-5" />}
                 tone={data.kpi.menunggu_pusat > 0 ? 'amber' : 'neutral'}
               />
               <StatCard
@@ -135,7 +135,7 @@ export function DasborPusatPage() {
                 label="Tingkat Persetujuan"
                 value={formatPersen(data.kpi.tingkat_persetujuan)}
                 hint="Final sukses dibanding total keputusan (tanpa batal)"
-                icon={<Percent className="size-5" />}
+                icon={<AppIcon name="percent" className="size-5" />}
                 tone="blue"
               />
             </div>
