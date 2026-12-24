@@ -42,16 +42,16 @@ export function DistribusiChart({ data }: DistribusiChartProps) {
           <div className="h-64 w-full min-w-0" aria-hidden="true">
             <ResponsiveContainer width="100%" height="100%" minWidth={0}>
               <BarChart data={chartData} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#efe3e9" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 12, fill: '#334155' }}
-                  axisLine={{ stroke: '#cbd5e1' }}
+                  tick={{ fontSize: 12, fill: '#523b49' }}
+                  axisLine={{ stroke: '#dfcbd5' }}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fontSize: 11, fill: '#475569' }}
+                  tick={{ fontSize: 11, fill: '#684c5d' }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -59,15 +59,18 @@ export function DistribusiChart({ data }: DistribusiChartProps) {
                   formatter={(value, name) => [formatAngka(Number(value ?? 0)), String(name)]}
                   contentStyle={{
                     borderRadius: '0.75rem',
-                    borderColor: '#cbd5e1',
+                    borderColor: '#dfcbd5',
+                    backgroundColor: '#fffdf9',
+                    color: '#220613',
                     fontSize: '0.75rem',
                   }}
+                  itemStyle={{ color: '#523b49' }}
                 />
-                <Legend wrapperStyle={{ fontSize: '0.75rem' }} />
-                <Bar dataKey="menunggu" name="Menunggu" stackId="status" fill="#d97706" radius={[0, 0, 0, 0]} />
-                <Bar dataKey="revisi" name="Revisi" stackId="status" fill="#0284c7" radius={[0, 0, 0, 0]} />
-                <Bar dataKey="selesai" name="Selesai / Disetujui" stackId="status" fill="#059669" radius={[0, 0, 0, 0]} />
-                <Bar dataKey="ditolak_batal" name="Ditolak / Batal" stackId="status" fill="#64748b" radius={[4, 4, 0, 0]} />
+                <Legend wrapperStyle={{ fontSize: '0.75rem', color: '#684c5d' }} />
+                <Bar dataKey="menunggu" name="Menunggu" stackId="status" fill="#d88a0b" radius={[0, 0, 0, 0]} />
+                <Bar dataKey="revisi" name="Revisi" stackId="status" fill="#9456c1" radius={[0, 0, 0, 0]} />
+                <Bar dataKey="selesai" name="Selesai / Disetujui" stackId="status" fill="#4f7228" radius={[0, 0, 0, 0]} />
+                <Bar dataKey="ditolak_batal" name="Ditolak / Batal" stackId="status" fill="#7d6071" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

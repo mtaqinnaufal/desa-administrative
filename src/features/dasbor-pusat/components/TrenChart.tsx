@@ -51,22 +51,22 @@ export function TrenChart({ data }: TrenChartProps) {
               <AreaChart data={data} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
                 <defs>
                   <linearGradient id="trenFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#0f766e" stopOpacity={0.28} />
-                    <stop offset="95%" stopColor="#0f766e" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor="#7c244b" stopOpacity={0.32} />
+                    <stop offset="95%" stopColor="#7c244b" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#efe3e9" vertical={false} />
                 <XAxis
                   dataKey="tanggal"
                   tickFormatter={formatTanggalPendek}
-                  tick={{ fontSize: 11, fill: '#475569' }}
+                  tick={{ fontSize: 11, fill: '#684c5d' }}
                   minTickGap={24}
-                  axisLine={{ stroke: '#cbd5e1' }}
+                  axisLine={{ stroke: '#dfcbd5' }}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fontSize: 11, fill: '#475569' }}
+                  tick={{ fontSize: 11, fill: '#684c5d' }}
                   axisLine={false}
                   tickLine={false}
                 />
@@ -75,17 +75,20 @@ export function TrenChart({ data }: TrenChartProps) {
                   formatter={(value) => [formatAngka(Number(value ?? 0)), 'Pengajuan']}
                   contentStyle={{
                     borderRadius: '0.75rem',
-                    borderColor: '#cbd5e1',
+                    borderColor: '#dfcbd5',
+                    backgroundColor: '#fffdf9',
+                    color: '#220613',
                     fontSize: '0.75rem',
                   }}
+                  itemStyle={{ color: '#5f1839' }}
                 />
                 <Area
                   type="monotone"
                   dataKey="jumlah"
-                  stroke="#0f766e"
-                  strokeWidth={2}
+                  stroke="#5f1839"
+                  strokeWidth={2.25}
                   fill="url(#trenFill)"
-                  activeDot={{ r: 5 }}
+                  activeDot={{ r: 5, fill: '#f4a91f', stroke: '#5f1839', strokeWidth: 2 }}
                 />
               </AreaChart>
             </ResponsiveContainer>

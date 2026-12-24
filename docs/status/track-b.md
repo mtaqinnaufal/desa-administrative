@@ -1,13 +1,10 @@
 # Status Track B
-- Task terakhir: B7 — QA frontend, aksesibilitas, README, dan verifikasi rilis (lokal; belum PR)
-- Selesai lokal: fix refocus dialog yang aman terhadap unmount, aria-current, fokus nav, aria-live error pengaduan, label loading, kontras CTA hero dan heading berurutan; README 11 bagian diisi
-- Cek: lint lulus 0 error (4 warning Fast Refresh lama); typecheck lulus; test 20/20; build lulus (peringatan bundle besar/Zod dependency); `git diff --check` lulus
-- QA statis: tidak ditemukan `alert()`/`confirm()`; skip link, reduced motion, 3px focus outline, loading/empty/error+retry pada halaman data diperiksa di kode
-- QA browser lokal (preview build, Chrome for Testing): beranda dan antrean Admin RT tanpa horizontal overflow pada 360×800, 768×1024, 1440×900; keyboard skip-link, menu/Esc/fokus kembali, navigasi aktif dan dialog logout Tab trap/Esc/fokus kembali diperiksa
-- Lighthouse mobile Accessibility lokal: `/` 100 (setelah fix kontras + heading); `/masuk` 100. Rerun `/admin` mengikuti redirect login di konteks headless, jadi skor admin tidak valid; `/app` belum diaudit. URL laporan JSON sementara di `%TEMP%/opencode/lighthouse-{home-final2,login-final,admin-auth}.json`
-- Deep link preview lokal: refresh direct `/verifikasi/VRF-AAAA-BBBB` dan `/lacak/LDS-ADU-2612-ABC234` HTTP 200/rute benar; `/app/surat/demo-id` dan `/pusat` butuh peran tepat, dicoba dengan Admin RT → guard mengarahkan kembali ke `/admin` (bukan 404)
-- Matriks: backend/RLS T-02…T-13 PASS menurut `docs/testing/RLS-REPORT.md` (346/346); smoke login Admin RT berhasil. T-01 semua peran, T-14 semua form, T-16 dasbor admin pusat, T-17, T-18 preview remote masih perlu bukti
-- README: placeholder URL live/repo/video/PDF dan identitas tim dipertahankan; akun demo tanpa sandi; lisensi MIT ditandai usulan menunggu konfirmasi manusia
-- Blocker/risiko: Supabase env dan URL preview/live tidak tersedia; Lighthouse audited `/` & `/masuk` only; skor/login rute `/app`, `/admin`, `/pusat` perlu audit dengan sesi tiap peran, plus cek foto/form dan T-17/T-18. Ada 404 `/favicon.ico` di preview (favicon belum tersedia)
-- Catatan Track A: tidak ditemukan bug prioritas Track A yang dapat dikonfirmasi dalam audit ini; tidak ada file A diubah
+- Task terakhir: B8 — redesign UI "Meja Desa" di cabang `b/08-redesign-tampilan` (belum PR)
+- Selesai: token warna/font (Bricolage Grotesque + Archivo), BrandMark/VillageSeal/TumpalRule, komponen UI/workflow, PublicLayout, RoleShell, login, dasbor warga, antrean admin, dasbor pusat + chart, verifikasi, 404, favicon
+- Cek: lint 0 error (4 warning Fast Refresh lama); typecheck lulus; test 20/20; build lulus (hanya warning ukuran bundle); `git diff --check` lulus
+- QA visual (preview build, Playwright 1440/360): semua rute publik, `/app`, `/app/surat/baru`, `/admin`, `/admin/antrean`, `/pusat`, `/pusat/*`, detail surat, hasil verifikasi; tanpa horizontal overflow, console bersih
+- A11y: skip-link, menu publik & drawer ponsel Esc + fokus kembali, dialog logout Esc, reduced-motion mematikan animasi, label/aria dipertahankan
+- Shared: `package.json`/lock menambah font Bricolage Grotesque & Archivo, menghapus plus-jakarta-sans yang tak terpakai; `index.html` theme-color + favicon; `PRODUCT.md` baru
+- Catatan: fitur, rute, alur, dan data tidak diubah; halaman fitur lama mewarisi token baru; `src/features/surat/**` tidak disentuh
 - Kontrak berubah: tidak
+- Blocker: tidak ada; PR belum dibuat
