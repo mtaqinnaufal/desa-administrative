@@ -68,7 +68,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/50 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) onOpenChange(false) }}>
+    <div className="animate-fade fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-plum-950/60 p-4 backdrop-blur-[3px]" onMouseDown={(event) => { if (event.target === event.currentTarget) onOpenChange(false) }}>
       <div
         ref={dialogRef}
         role="dialog"
@@ -76,14 +76,14 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
-        className={cn('my-auto w-full max-w-lg rounded-2xl bg-white p-5 shadow-xl sm:p-6', className)}
+        className={cn('animate-dialog my-auto w-full max-w-lg rounded-3xl border border-plum-100 bg-white p-5 shadow-[0_28px_80px_-24px_rgb(34_6_19/55%)] sm:p-6', className)}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 id={titleId} className="text-lg font-bold text-slate-950">{title}</h2>
-            {description && <p id={descriptionId} className="mt-1 text-sm text-slate-600">{description}</p>}
+            <h2 id={titleId} className="text-xl font-bold text-plum-950">{title}</h2>
+            {description && <p id={descriptionId} className="mt-1.5 text-sm leading-6 text-slate-600">{description}</p>}
           </div>
-          <button type="button" aria-label="Tutup dialog" onClick={() => onOpenChange(false)} className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-800">
+          <button type="button" aria-label="Tutup dialog" onClick={() => onOpenChange(false)} className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-plum-50 hover:text-plum-900 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800">
             <X aria-hidden="true" className="size-5" />
           </button>
         </div>

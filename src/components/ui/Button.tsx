@@ -9,14 +9,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants = {
-  primary: 'bg-teal-700 text-white hover:bg-teal-800 disabled:bg-teal-700/60',
-  secondary: 'bg-teal-50 text-teal-900 hover:bg-teal-100 disabled:bg-teal-50',
-  outline: 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 disabled:bg-slate-50',
-  ghost: 'text-slate-700 hover:bg-slate-100 disabled:text-slate-400',
-  danger: 'bg-red-700 text-white hover:bg-red-800 disabled:bg-red-700/60',
+  primary: 'bg-teal-700 text-white hover:bg-teal-800 active:bg-teal-900 shadow-[0_10px_24px_-14px_rgb(95_24_57/85%)]',
+  secondary: 'border border-amber-200 bg-amber-50 text-plum-900 hover:border-amber-300 hover:bg-amber-100',
+  outline: 'border border-plum-200 bg-white text-plum-900 hover:border-plum-300 hover:bg-plum-50',
+  ghost: 'text-plum-800 hover:bg-plum-100/70',
+  danger: 'bg-red-700 text-white hover:bg-red-800 active:bg-red-900 shadow-[0_10px_24px_-14px_rgb(169_24_59/80%)]',
 }
 
-const sizes = { sm: 'min-h-9 px-3 text-sm', md: 'min-h-11 px-4 text-sm', lg: 'min-h-12 px-5 text-base' }
+const sizes = { sm: 'min-h-9 px-3.5 text-sm', md: 'min-h-11 px-5 text-sm', lg: 'min-h-12 px-6 text-base' }
 
 export function Button({ variant = 'primary', size = 'md', loading = false, disabled, className, type = 'button', children, ...props }: ButtonProps) {
   return (
@@ -25,7 +25,12 @@ export function Button({ variant = 'primary', size = 'md', loading = false, disa
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={cn('inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800 disabled:cursor-not-allowed', variants[variant], sizes[size], className)}
+      className={cn(
+        'inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.005em] transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-55 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-700',
+        variants[variant],
+        sizes[size],
+        className,
+      )}
     >
       {loading && <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />}
       {children}
