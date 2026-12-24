@@ -12,5 +12,5 @@ const tones = {
 }
 
 export function Badge({ tone = 'neutral', className, ...props }: BadgeProps) {
-  return <span {...props} className={cn('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold leading-none', tones[tone], className)} />
+  return <span {...props} className={cn('inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold leading-none', tones[tone], className)} />
 }

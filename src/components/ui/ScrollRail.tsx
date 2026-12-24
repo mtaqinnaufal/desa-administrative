@@ -12,7 +12,7 @@ export interface ScrollRailProps {
 
 export function ScrollRail({ children, label, hint = 'Geser kartu atau gunakan tombol panah', className }: ScrollRailProps) {
   const railRef = useRef<HTMLDivElement>(null)
-  const dragState = useRef({ active: false, startX: 0, startScroll: 0, moved: false })
+  const dragState = useRef({ active: false, startX: 0, startScroll: 0, moved: false, target: null as HTMLElement | null })
   const [canPrev, setCanPrev] = useState(false)
   const [canNext, setCanNext] = useState(false)
   const [dragging, setDragging] = useState(false)
@@ -46,7 +46,7 @@ export function ScrollRail({ children, label, hint = 'Geser kartu atau gunakan t
     if (event.pointerType !== 'mouse' || event.button !== 0) return
     const rail = railRef.current
     if (!rail) return
-    dragState.current = { active: true, startX: event.clientX, startScroll: rail.scrollLeft, moved: false }
+    dragState.current = { active: true, startX: event.clientX, startScroll: rail.scrollLeft, moved: false, target: event.target as HTMLElement }
     setDragging(true)
   }
 
@@ -55,21 +55,34 @@ export function ScrollRail({ children, label, hint = 'Geser kartu atau gunakan t
     const drag = dragState.current
     if (!rail || !drag.active) return
     const delta = event.clientX - drag.startX
-    if (Math.abs(delta) > 5) drag.moved = true
+    if (Math.abs(delta) > 5 && !drag.moved) {
+      drag.moved = true
+      drag.target?.classList.add('drag-rail-click-suppressed')
+      rail.setPointerCapture(event.pointerId)
+      setDragging(true)
+    }
     rail.scrollLeft = drag.startScroll - delta
   }
 
   const finishDrag = () => {
     if (!dragState.current.active) return
     dragState.current.active = false
+    if (dragState.current.moved && dragState.current.target) {
+      const target = dragState.current.target
+      requestAnimationFrame(() => {
+        target.classList.remove('drag-rail-click-suppressed')
+      })
+    }
+    dragState.current.moved = false
+    dragState.current.target = null
     setDragging(false)
   }
 
   const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
-    if (!dragState.current.moved) return
-    event.preventDefault()
-    event.stopPropagation()
-    dragState.current.moved = false
+    if ((event.target as HTMLElement).closest('.drag-rail-click-suppressed')) {
+      event.preventDefault()
+      event.stopPropagation()
+    }
   }
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {

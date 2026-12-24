@@ -1,9 +1,8 @@
 # Status Track B
-- Task terakhir: B9 — revisi UI (hapus emblem/stempel/pil dekoratif berulang, semua navbar di atas, animasi reveal + rail kartu geser, login muat 1 layar desktop) di cabang `b/09-revisi-ui`
-- Selesai: `VillageSeal`/`TumpalRule` dihapus dari brand; `Reveal` + `ScrollRail` baru; `Button` & CTA memakai radius `rounded-xl`; `PublicLayout` & `RoleShell` disatukan sebagai top navbar (sidebar/bottom-nav/drawer ponsel dihapus); login desktop ringkas dan urutan ponsel form-dulu; halaman publik/verifikasi/404 dirapikan; semua rute diaudit
-- Cek: lint 0 error (4 warning Fast Refresh lama); typecheck lulus; build lulus; test 20/20 lulus; `git diff --check` lulus
-- QA visual (Playwright 1440/1024/360, desktop & ponsel): beranda, layanan, bansos, aset, verifikasi, lacak, masuk, `/app`, `/app/surat`, `/app/surat/baru`, `/app/pengaduan`, `/app/pengaduan/baru`, `/app/bansos`, `/app/aset`, `/app/aset/baru`, `/admin`, `/admin/antrean`, `/pusat`, `/pusat/antrean`, `/pusat/surat`, `/pusat/pengaduan`, `/pusat/bansos`, `/pusat/aset` — tanpa overflow horizontal; login 1440/1366/1920 muat satu layar (1280x720 tinggi 761 px); rail kartu & menu ponsel berfungsi
-- A11y: `Reveal`/rail menghormati `prefers-reduced-motion`, rail punya tombol panah + keyboard + region berlabel, menu ponsel Esc + fokus kembali, `inert` saat tertutup
-- Catatan: rute, alur, data, dan kontrak tidak diubah; hanya tampilan/tata letak
+- Task terakhir: B10 — poles detail UI lintas peran di cabang `b/10-polish-detail`
+- Selesai: perataan/kepadatan kartu layanan, rail horizontal berfungsi, pemolesan ikon dan status bantuan sosial/empty state/timeline/profil, serta tombol pemindai QR kamera pada halaman verifikasi
+- QR: pemindaian memakai `@zxing/browser` yang dimuat saat diminta; input manual tetap tersedia dan kondisi tanpa kamera/izin menampilkan petunjuk. Uji browser tanpa perangkat kamera hanya memvalidasi fallback, bukan pembacaan QR aktual
+- Cek: typecheck lulus; lint 0 error (4 warning Fast Refresh lama); build lulus; test 20/20 lulus
+- QA responsif: beranda diuji 1440 dan 360 px; rail panah menggeser kartu; tidak ada overflow horizontal. Halaman verifikasi diuji pada browser tanpa kamera dan fallback terlihat
 - Kontrak berubah: tidak
-- Blocker: butuh review manusia untuk perubahan `src/app/NotFoundPage.tsx` sebelum merge (AGENTS §5); PR belum dibuat
+- Blocker: perlu uji kamera/QR fisik dan review manusia untuk perubahan `src/app/NotFoundPage.tsx` sebelum merge; PR belum dibuat

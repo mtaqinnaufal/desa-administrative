@@ -7,19 +7,13 @@ export function BrandMark({ className, ...props }: HTMLAttributes<HTMLSpanElemen
       {...props}
       aria-hidden="true"
       className={cn(
-        'inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-teal-700 text-white shadow-[inset_0_1px_0_rgb(255_255_255/18%)]',
+        'inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-plum-900 text-white',
         className,
       )}
     >
-      <svg viewBox="0 0 40 40" className="size-full" fill="none">
-        <path
-          d="M13.5 10.5v18.8h13.2"
-          stroke="currentColor"
-          strokeWidth="3.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="27.6" cy="12.4" r="4.3" fill="var(--color-saffron-400)" />
+      <svg viewBox="0 0 40 40" className="size-[72%]" fill="none">
+        <path d="M7 13 20 5l13 8v17H7V13Z" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+        <path d="M15 30V19h10v11M18 19v-4h4v4" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
       </svg>
     </span>
   )

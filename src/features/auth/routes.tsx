@@ -72,7 +72,7 @@ function LoginPage() {
   return (
     <div className="mx-auto grid w-full max-w-6xl gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
       <section className="hero-field relative hidden flex-col justify-between overflow-hidden rounded-3xl p-6 text-white sm:p-8 lg:order-1 lg:flex">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-20 size-72 rounded-full bg-hibiscus-500/20 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-20 size-72 bg-hibiscus-500/20 blur-3xl" />
 
         <div className="relative">
           <Link

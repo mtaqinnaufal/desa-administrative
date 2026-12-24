@@ -12,16 +12,15 @@ import {
   Dumbbell,
   FileText,
   HandHeart,
-  Package,
+  Megaphone,
   PackageOpen,
-  ScanLine,
   Search,
   ShieldCheck,
   Speaker,
   Tent,
   Timer,
 } from 'lucide-react'
-import { Alert, Badge, Button, Card, Input, Reveal, ScrollRail, Skeleton } from '@/components/ui'
+import { Alert, Button, Card, Input, Reveal, ScrollRail, Skeleton } from '@/components/ui'
 import { BrandMark } from '@/components/brand'
 import { EmptyState, ErrorState, PageHeader, StatusBadge, Timeline } from '@/components/workflow'
 import { cn } from '@/components/ui/utils'
@@ -32,7 +31,7 @@ import type { JenisLayanan } from '@/types/domain'
 import { fetchAsetPublik, fetchLayananPublik, fetchProgramPublik, fetchStatistikPublik, lacakPengajuan } from './data'
 
 const MODUL_LABEL: Record<JenisLayanan, string> = { surat: 'Surat', pengaduan: 'Pengaduan', bansos: 'Bantuan sosial', aset: 'Peminjaman aset' }
-const MODUL_ICON = { surat: FileText, pengaduan: ShieldCheck, bansos: HandHeart, aset: Package }
+const MODUL_ICON = { surat: FileText, pengaduan: Megaphone, bansos: HandHeart, aset: PackageOpen }
 const MODUL_TINT = [
   'bg-plum-50 text-plum-700 group-hover:bg-plum-100',
   'bg-amber-50 text-amber-800 group-hover:bg-amber-100',
@@ -68,7 +67,7 @@ function asetIcon(kategori: string) {
 function Hero({ subtitle }: { subtitle: string }) {
   return (
     <section className="hero-field relative overflow-hidden rounded-3xl px-5 py-10 text-white sm:px-10 sm:py-12 lg:px-14 lg:py-16">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-24 size-[26rem] rounded-full bg-amber-400/15 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-24 size-[26rem] bg-amber-400/15 blur-3xl" />
 
       <div className="relative grid gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-10">
         <div className="max-w-2xl">
@@ -79,7 +78,7 @@ function Hero({ subtitle }: { subtitle: string }) {
             Layanan desa,{' '}
             <span className="relative inline-block text-amber-300">
               lebih dekat
-              <span aria-hidden="true" className="absolute -bottom-1 left-0 h-2 w-full rounded-full bg-hibiscus-500/90" />
+              <span aria-hidden="true" className="absolute -bottom-1 left-0 h-1.5 w-full bg-hibiscus-500/90" />
             </span>{' '}
             dan transparan.
           </h1>
@@ -152,7 +151,7 @@ function Hero({ subtitle }: { subtitle: string }) {
               <div className="mt-5 flex items-center gap-1.5 border-t border-plum-100 pt-4">
                 {['RT', 'RW', 'Pusat'].map((stage, index) => (
                   <div key={stage} className="flex flex-1 items-center gap-1.5">
-                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-plum-700 text-[0.55rem] font-bold text-white">{index + 1}</span>
+                    <span className="grid size-5 shrink-0 place-items-center rounded-md bg-plum-700 text-[0.55rem] font-bold text-white">{index + 1}</span>
                     <span className="text-[0.62rem] font-semibold text-slate-600">{stage}</span>
                     {index < 2 && <span className="h-px flex-1 bg-plum-200" />}
                   </div>
@@ -207,9 +206,9 @@ export function BerandaPublik() {
                   <Card
                     key={item.kode}
                     style={{ '--delay': `${index * 60}ms` } as CSSProperties}
-                    className="animate-rise group flex w-[min(82vw,22rem)] shrink-0 snap-start flex-col p-6 transition-[border-color,transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-plum-200 hover:shadow-[var(--shadow-float)]"
+                   className="animate-rise group flex w-[min(82vw,22rem)] shrink-0 snap-start flex-col p-6 transition-[border-color,transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-plum-200 hover:shadow-[var(--shadow-float)]"
                   >
-                    <span className={cn('inline-flex size-11 items-center justify-center rounded-2xl transition-colors duration-300', MODUL_TINT[index % MODUL_TINT.length])}>
+                    <span className={cn('inline-flex size-10 items-center justify-center border-l-2 pl-2 transition-colors duration-300', MODUL_TINT[index % MODUL_TINT.length])}>
                       <Icon aria-hidden="true" className="size-5" />
                     </span>
                     <h3 className="mt-4 text-lg font-bold text-plum-950">{item.nama}</h3>
@@ -341,9 +340,11 @@ export function BerandaPublik() {
           <div className="grid gap-4 md:grid-cols-2">
             {programs.data.slice(0, 4).map((p) => (
               <Card key={p.id} className="flex flex-col gap-4 p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-plum-200 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge tone={p.dibuka ? 'green' : 'neutral'}>{p.dibuka ? 'Pendaftaran dibuka' : 'Pendaftaran ditutup'}</Badge>
-                  <span className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-500">{p.kategori}</span>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className={cn('text-sm font-semibold', p.dibuka ? 'text-emerald-800' : 'text-slate-600')}>
+                  {p.dibuka ? 'Pendaftaran dibuka' : 'Pendaftaran ditutup'}
+                </span>
+                <span className="text-sm text-slate-600">{p.kategori}</span>
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-plum-950">{p.nama}</h3>
@@ -396,7 +397,7 @@ export function BerandaPublik() {
                   key={asset.id}
                   className={cn('group grid gap-4 p-5 transition-colors hover:bg-plum-50/50 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center', index > 0 && 'border-t border-plum-100')}
                 >
-                  <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-900">
+                   <span className="inline-flex size-10 items-center justify-center border-l-2 border-amber-700 pl-2 text-amber-900">
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                   <div className="min-w-0">
@@ -479,9 +480,6 @@ export function LayananPublikPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {data.jenis_surat.map((surat) => (
             <Card key={surat.kode} className="flex flex-col p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-plum-200">
-              <span className="w-fit rounded-md border border-plum-200 bg-plum-50 px-2.5 py-1 font-mono text-xs font-bold tracking-wide text-plum-800">
-                {surat.kode}
-              </span>
               <h3 className="mt-3 text-lg font-bold text-plum-950">{surat.nama}</h3>
               <p className="mt-1.5 text-sm leading-6 text-slate-600">{surat.deskripsi}</p>
               <p className="mt-4 text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Persyaratan</p>
@@ -505,8 +503,8 @@ export function LayananPublikPage() {
               <h2 id="alur-title" className="text-2xl font-bold text-plum-950 sm:text-3xl">Alur persetujuan</h2>
               <ol className="mt-5 grid gap-3 sm:grid-cols-3">
                 {['Verifikasi Admin RT', 'Verifikasi Admin RW', 'Keputusan Admin Pusat'].map((step, i) => (
-                  <li key={step} className="rounded-2xl border border-plum-100 bg-plum-50/60 p-4">
-                    <span className="inline-flex size-7 items-center justify-center rounded-full bg-plum-700 font-display text-xs font-bold text-white">
+                  <li key={step} className="border-l-2 border-plum-300 bg-plum-50/60 p-4">
+                    <span className="inline-flex size-7 items-center justify-center rounded-md bg-plum-700 font-display text-xs font-bold text-white">
                       {i + 1}
                     </span>
                     <p className="mt-2.5 text-sm font-semibold text-plum-950">{step}</p>
@@ -544,12 +542,17 @@ export function BansosPublikPage() {
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
           {query.data.map((p) => (
-            <Card key={p.id} className="flex flex-col p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-plum-200 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <Badge tone={p.dibuka ? 'green' : 'neutral'}>{p.dibuka ? 'Dibuka' : 'Ditutup'}</Badge>
-                <Badge tone="blue">{p.kategori}</Badge>
-              </div>
-              <h2 className="mt-3 text-xl font-bold text-plum-950">{p.nama}</h2>
+              <Card key={p.id} className="flex flex-col p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-plum-200 sm:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-plum-100 pb-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Program bantuan</p>
+                  <p className="mt-1 text-sm font-semibold text-plum-900">{p.kategori}</p>
+                </div>
+                <span className={cn('border-l-2 py-1 pl-3 text-sm font-semibold', p.dibuka ? 'border-emerald-700 text-emerald-800' : 'border-slate-400 text-slate-600')}>
+                  {p.dibuka ? 'Pendaftaran dibuka' : 'Pendaftaran ditutup'}
+                </span>
+                </div>
+              <h2 className="mt-4 text-xl font-bold text-plum-950">{p.nama}</h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">{p.deskripsi}</p>
               <dl className="mt-5 grid grid-cols-2 gap-4 rounded-2xl border border-plum-100 bg-plum-50/50 p-4 text-sm">
                 <div>
@@ -602,15 +605,15 @@ export function AsetPublikPage() {
         <EmptyState title="Belum ada aset tersedia" description="Katalog aset aktif akan ditampilkan di sini." />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {query.data.map((aset, index) => {
+          {query.data.map((aset) => {
             const Icon = asetIcon(aset.kategori)
             return (
               <Card key={aset.id} className="group flex flex-col p-5 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-plum-200">
                 <div className="flex items-start justify-between gap-3">
-                  <span className={cn('inline-flex size-11 items-center justify-center rounded-2xl', MODUL_TINT[index % MODUL_TINT.length])}>
+                  <span className="inline-flex size-10 items-center justify-center border-l-2 border-plum-700 pl-2 text-plum-800">
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
-                  <Badge tone="blue">{aset.kategori}</Badge>
+                  <span className="max-w-[65%] text-right text-sm text-slate-600">{aset.kategori}</span>
                 </div>
                 <h2 className="mt-4 text-lg font-bold text-plum-950">{aset.nama}</h2>
                 <p className="mt-1.5 text-sm leading-6 text-slate-600">{aset.deskripsi}</p>
@@ -697,11 +700,11 @@ export function LacakPublikPage() {
         description="Masukkan kode resi untuk melihat status dan linimasa tanpa informasi pribadi."
       />
       <Card className="relative overflow-hidden p-5 sm:p-7">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-10 size-36 rounded-full bg-amber-100/70" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-10 size-36 bg-amber-100/70" />
         <form onSubmit={onSubmit} noValidate className="relative">
           <div className="flex items-center gap-3">
-            <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-plum-50 text-plum-700">
-              <ScanLine aria-hidden="true" className="size-5" />
+            <span className="inline-flex size-10 items-center justify-center border-l-2 border-plum-700 pl-2 text-plum-800">
+              <Search aria-hidden="true" className="size-5" />
             </span>
             <div>
               <label htmlFor="kode-resi" className="block font-display text-lg font-bold text-plum-950">Kode resi</label>

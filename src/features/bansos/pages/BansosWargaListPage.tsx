@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Calendar, CheckCircle2, FileCheck2, Lock, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Badge, Button, Card, Skeleton } from '@/components/ui'
+import { Button, Card, Skeleton } from '@/components/ui'
 import { EmptyState, ErrorState, PageHeader, SlaBadge, StatusBadge } from '@/components/workflow'
 import { useAuth } from '@/lib/auth'
 import { extractErrorMessage } from '@/lib/errors'
@@ -138,17 +138,14 @@ export function BansosWargaListPage() {
               return (
                 <Card key={program.id} className="flex flex-col justify-between p-5 sm:p-6">
                   <div className="space-y-4">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge tone="neutral">{program.kategori}</Badge>
-                        {eligible ? (
-                          <Badge tone="green">Pendaftaran Dibuka</Badge>
-                        ) : (
-                          <Badge tone="amber">
-                            {program.dibuka ? 'Di Luar Periode' : 'Pendaftaran Ditutup'}
-                          </Badge>
-                        )}
+                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Program bantuan</p>
+                        <p className="mt-1 text-sm font-semibold text-slate-900">{program.kategori}</p>
                       </div>
+                      <span className={`border-l-2 py-1 pl-3 text-sm font-semibold ${eligible ? 'border-emerald-700 text-emerald-800' : 'border-amber-600 text-amber-900'}`}>
+                        {eligible ? 'Pendaftaran dibuka' : program.dibuka ? 'Di luar periode' : 'Pendaftaran ditutup'}
+                      </span>
                     </div>
 
                     <div>

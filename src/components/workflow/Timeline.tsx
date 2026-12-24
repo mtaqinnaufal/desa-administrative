@@ -35,8 +35,8 @@ export function Timeline({ items, showActor = true, showNotes = true }: Timeline
             <span
               className={
                 isLast
-                  ? 'relative z-10 inline-flex size-7 items-center justify-center rounded-full bg-plum-700 text-white ring-4 ring-white'
-                  : 'relative z-10 inline-flex size-7 items-center justify-center rounded-full border border-amber-200 bg-amber-50 text-plum-800 ring-4 ring-white'
+                  ? 'relative z-10 inline-flex size-6 items-center justify-center rounded-md bg-plum-700 text-white ring-4 ring-white'
+                  : 'relative z-10 inline-flex size-6 items-center justify-center rounded-md border border-amber-200 bg-amber-50 text-plum-800 ring-4 ring-white'
               }
             >
               {isLast ? <Check aria-hidden="true" className="size-4" /> : <Circle aria-hidden="true" className="size-3.5" />}
