@@ -249,24 +249,6 @@
   }
 }
 
-@keyframes ladesa-stamp {
-  0% {
-    opacity: 0;
-    transform: scale(1.55) rotate(-26deg);
-  }
-  55% {
-    opacity: 1;
-    transform: scale(0.93) rotate(-10deg);
-  }
-  72% {
-    transform: scale(1.03) rotate(-14deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(-12deg);
-  }
-}
-
 @keyframes ladesa-float {
   0%,
   100% {
@@ -292,12 +274,6 @@
   }
   to {
     background-position: -200% 0;
-  }
-}
-
-@keyframes ladesa-seal-turn {
-  to {
-    transform: rotate(360deg);
   }
 }
 
@@ -328,10 +304,6 @@
   animation: ladesa-dialog-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.animate-stamp {
-  animation: ladesa-stamp 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
-}
-
 .animate-float {
   animation: ladesa-float 7.5s ease-in-out infinite;
 }
@@ -342,8 +314,41 @@
   animation-delay: var(--delay, 150ms);
 }
 
-.animate-seal-turn {
-  animation: ladesa-seal-turn 36s linear infinite;
+/* Scroll reveal: the Reveal component adds .is-visible when it enters the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 0.8, 0.24, 1),
+    transform 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Horizontally draggable card rail (mouse drag + native touch scrolling). */
+.drag-rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.drag-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.drag-rail.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.drag-rail.is-dragging * {
+  pointer-events: none;
 }
 
 .skeleton-shimmer {
@@ -374,16 +379,6 @@
     radial-gradient(30rem 30rem at 6% 100%, rgb(226 85 117 / 20%), transparent 65%);
 }
 
-.zoom-etch {
-  background-image: radial-gradient(rgb(240 202 219 / 16%) 1px, transparent 1.4px);
-  background-size: 18px 18px;
-}
-
-.ticket-edge {
-  background-image: radial-gradient(circle at 0 50%, transparent 9px, var(--color-paper) 9.5px),
-    radial-gradient(circle at 100% 50%, transparent 9px, var(--color-paper) 9.5px);
-}
-
 .skip-link {
   position: fixed;
   z-index: 100;
@@ -406,49 +401,6 @@
   outline-color: var(--color-saffron-300);
 }
 
-/* Legacy helper class used on a few static headings */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  color: var(--color-plum-600);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.setup-card {
-  width: min(100% - 2rem, 42rem);
-  margin: clamp(3rem, 12vh, 8rem) auto;
-  padding: clamp(1.5rem, 5vw, 3rem);
-  border: 1px solid var(--color-plum-200);
-  border-radius: 1.5rem;
-  background: #fff;
-  box-shadow: var(--shadow-lift);
-}
-
-.setup-card h1 {
-  margin: 0.5rem 0 1rem;
-  color: var(--color-plum-900);
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  line-height: 1.08;
-}
-
-.setup-card p {
-  color: var(--color-slate-600);
-  line-height: 1.7;
-}
-
-.setup-card code {
-  padding: 0.1rem 0.35rem;
-  border-radius: 0.35rem;
-  background: var(--color-plum-50);
-  color: var(--color-plum-800);
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -462,15 +414,14 @@
   .animate-rise,
   .reveal,
   .page-enter,
-  .animate-stamp,
   .animate-float,
   .animate-dialog,
   .animate-fade,
   .animate-bar,
-  .animate-seal-turn,
   .skeleton-shimmer {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
   }
 }

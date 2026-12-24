@@ -131,7 +131,7 @@ export function WargaDashboard() {
                       <p className="break-all font-mono text-xs text-slate-600">{item.kode}</p>
                     </div>
                     <Link
-                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-teal-700 px-4 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
                       to={revisiPath(item.key, item.id)}
                     >
                       Perbaiki

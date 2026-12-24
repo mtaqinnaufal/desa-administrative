@@ -12,7 +12,6 @@ import {
   Dumbbell,
   FileText,
   HandHeart,
-  MapPin,
   Package,
   PackageOpen,
   ScanLine,
@@ -22,8 +21,8 @@ import {
   Tent,
   Timer,
 } from 'lucide-react'
-import { Alert, Badge, Button, Card, Input, Skeleton } from '@/components/ui'
-import { BrandMark, TumpalRule, VillageSeal } from '@/components/brand'
+import { Alert, Badge, Button, Card, Input, Reveal, ScrollRail, Skeleton } from '@/components/ui'
+import { BrandMark } from '@/components/brand'
 import { EmptyState, ErrorState, PageHeader, StatusBadge, Timeline } from '@/components/workflow'
 import { cn } from '@/components/ui/utils'
 import { extractErrorMessage } from '@/lib/errors'
@@ -49,7 +48,6 @@ function SectionHeading({ id, title, description, action }: { id?: string; title
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-2xl">
-        <TumpalRule className="mb-3 h-1.5 w-12 text-hibiscus-500" />
         <h2 id={id} className="text-2xl font-bold tracking-[-0.03em] text-plum-950 sm:text-3xl">{title}</h2>
         {description && <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">{description}</p>}
       </div>
@@ -69,18 +67,15 @@ function asetIcon(kategori: string) {
 
 function Hero({ subtitle }: { subtitle: string }) {
   return (
-    <section className="hero-field relative overflow-hidden rounded-[1.75rem] px-5 pt-9 text-white sm:px-10 sm:pt-12 lg:px-14 lg:pt-14">
-      <div aria-hidden="true" className="zoom-etch pointer-events-none absolute inset-0 opacity-50" />
-      <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-24 size-[26rem] rounded-full border border-white/10" />
-      <div aria-hidden="true" className="pointer-events-none absolute top-10 right-20 size-64 rounded-full bg-amber-400/20 blur-3xl" />
+    <section className="hero-field relative overflow-hidden rounded-3xl px-5 py-10 text-white sm:px-10 sm:py-12 lg:px-14 lg:py-16">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-24 size-[26rem] rounded-full bg-amber-400/15 blur-3xl" />
 
-      <div className="relative grid gap-10 pb-10 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-8 lg:pb-14">
+      <div className="relative grid gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-10">
         <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-amber-200 backdrop-blur-sm">
-            <MapPin aria-hidden="true" className="size-3.5" />
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-300">
             Desa Sumbermakmur · Sukamaju · Cendana
           </p>
-          <h1 className="mt-5 font-display text-[2.45rem] leading-[0.97] font-extrabold tracking-[-0.038em] text-white sm:text-6xl lg:text-[4.15rem]">
+          <h1 className="mt-4 font-display text-[2.45rem] leading-[0.97] font-extrabold tracking-[-0.038em] text-white sm:text-6xl lg:text-[4.15rem]">
             Layanan desa,{' '}
             <span className="relative inline-block text-amber-300">
               lebih dekat
@@ -92,14 +87,14 @@ function Hero({ subtitle }: { subtitle: string }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/masuk"
-              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-amber-400 px-5 text-sm font-bold text-plum-950 transition-[background-color,transform] duration-200 hover:bg-amber-300 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-amber-200"
+              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 text-sm font-bold text-plum-950 transition-[background-color,transform] duration-200 hover:bg-amber-300 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-amber-200"
             >
               Ajukan layanan
               <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
             <Link
               to="/lacak"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-amber-200"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-amber-200"
             >
               <Search aria-hidden="true" className="size-4" />
               Lacak pengajuan
@@ -124,59 +119,49 @@ function Hero({ subtitle }: { subtitle: string }) {
           </dl>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[25rem]" aria-hidden="true">
-          <div className="absolute inset-x-8 top-10 bottom-6 rotate-[7deg] rounded-2xl border border-white/10 bg-hibiscus-500/25" />
-          <div className="absolute inset-x-5 top-5 bottom-10 -rotate-[6deg] rounded-2xl border border-white/10 bg-plum-800/80" />
-          <div
-            className="animate-float relative mx-auto w-[88%] rounded-2xl border border-plum-100 bg-[#fffdf9] p-5 text-plum-950 shadow-[0_30px_70px_-28px_rgb(0_0_0/65%)] sm:p-6"
-            style={{ '--tilt': '-2.5deg' } as CSSProperties}
-          >
-            <div className="flex items-center gap-2.5">
-              <BrandMark className="size-8 rounded-lg" />
-              <div className="min-w-0 leading-tight">
-                <p className="text-[0.58rem] font-bold tracking-[0.14em] text-slate-500">PEMERINTAH DESA</p>
-                <p className="font-display text-sm font-extrabold tracking-tight text-plum-900">SUMBERMAKMUR</p>
-              </div>
-              <span className="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[0.6rem] font-bold text-amber-900">CONTOH</span>
-            </div>
-            <div className="mt-4 h-px bg-plum-100" />
-            <p className="mt-4 font-display text-lg leading-tight font-bold text-plum-900">Surat Keterangan Domisili</p>
-            <p className="mt-1 font-mono text-[0.62rem] text-slate-500">DS-SM/SKD/2026/0001</p>
-            <dl className="mt-4 grid gap-2 text-[0.72rem]">
-              <div className="flex justify-between gap-3">
-                <dt className="text-slate-500">Pemohon</dt>
-                <dd className="font-semibold">Budi Santoso</dd>
-              </div>
-              <div className="flex justify-between gap-3">
-                <dt className="text-slate-500">Wilayah</dt>
-                <dd className="font-semibold">RT 001 / RW 01</dd>
-              </div>
-              <div className="flex justify-between gap-3">
-                <dt className="text-slate-500">Status</dt>
-                <dd className="inline-flex items-center gap-1 font-semibold text-emerald-800">
-                  <CheckCircle2 className="size-3.5" /> Disetujui
-                </dd>
-              </div>
-            </dl>
-            <div className="mt-5 flex items-center gap-1.5">
-              {['RT', 'RW', 'Pusat'].map((stage, index) => (
-                <div key={stage} className="flex flex-1 items-center gap-1.5">
-                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-plum-700 text-[0.55rem] font-bold text-white">{index + 1}</span>
-                  <span className="text-[0.62rem] font-semibold text-slate-600">{stage}</span>
-                  {index < 2 && <span className="h-px flex-1 bg-plum-200" />}
+        <div className="relative mx-auto w-full max-w-[24rem]" aria-hidden="true">
+          <div className="rounded-2xl border border-white/10 bg-plum-950/35 p-4 sm:p-5">
+            <div className="rounded-xl border border-plum-100 bg-[#fffdf9] p-5 text-plum-950 shadow-[0_24px_60px_-32px_rgb(0_0_0/70%)] sm:p-6">
+              <div className="flex items-center gap-2.5">
+                <BrandMark className="size-8 rounded-lg" />
+                <div className="min-w-0 leading-tight">
+                  <p className="text-[0.58rem] font-bold tracking-[0.14em] text-slate-500">PEMERINTAH DESA</p>
+                  <p className="font-display text-sm font-extrabold tracking-tight text-plum-900">SUMBERMAKMUR</p>
                 </div>
-              ))}
+                <span className="ml-auto text-[0.6rem] font-bold uppercase tracking-wider text-amber-800">Contoh</span>
+              </div>
+              <div className="mt-4 h-px bg-plum-100" />
+              <p className="mt-4 font-display text-lg leading-tight font-bold text-plum-900">Surat Keterangan Domisili</p>
+              <p className="mt-1 font-mono text-[0.62rem] text-slate-500">DS-SM/SKD/2026/0001</p>
+              <dl className="mt-4 grid gap-2 text-[0.72rem]">
+                <div className="flex justify-between gap-3">
+                  <dt className="text-slate-500">Pemohon</dt>
+                  <dd className="font-semibold">Budi Santoso</dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-slate-500">Wilayah</dt>
+                  <dd className="font-semibold">RT 001 / RW 01</dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-slate-500">Status</dt>
+                  <dd className="inline-flex items-center gap-1 font-semibold text-emerald-800">
+                    <CheckCircle2 className="size-3.5" /> Disetujui
+                  </dd>
+                </div>
+              </dl>
+              <div className="mt-5 flex items-center gap-1.5 border-t border-plum-100 pt-4">
+                {['RT', 'RW', 'Pusat'].map((stage, index) => (
+                  <div key={stage} className="flex flex-1 items-center gap-1.5">
+                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-plum-700 text-[0.55rem] font-bold text-white">{index + 1}</span>
+                    <span className="text-[0.62rem] font-semibold text-slate-600">{stage}</span>
+                    {index < 2 && <span className="h-px flex-1 bg-plum-200" />}
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="relative mt-4 min-h-9">
-              <VillageSeal className="animate-stamp absolute -right-5 -bottom-3 w-28 text-plum-700 mix-blend-multiply sm:w-32" />
-            </div>
-          </div>
-          <div className="absolute top-[18%] -left-2 rotate-[-5deg] rounded-full border border-amber-300/60 bg-amber-400 px-3 py-1.5 text-[0.68rem] font-bold text-plum-950 shadow-lg sm:-left-4">
-            Lacak dengan kode resi
           </div>
         </div>
       </div>
-      <TumpalRule className="relative -mx-5 h-2.5 text-amber-400 sm:-mx-10 lg:-mx-14" />
     </section>
   )
 }
@@ -192,51 +177,56 @@ export function BerandaPublik() {
         subtitle="Informasi layanan, program bantuan, dan fasilitas Desa Sumbermakmur tersedia dalam satu portal. Pantau pengajuan kapan saja dengan kode resi."
       />
 
-      <section aria-label="Ringkasan empat layanan">
-        <SectionHeading
-          id="layanan-title"
-          title="Layanan untuk warga"
-          description="Empat layanan yang dapat diajukan dan dipantau melalui portal desa."
-          action={
-            <Link
-              to="/layanan"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-plum-200 bg-white px-4 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
-            >
-              Pelajari semua layanan
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-          }
-        />
-        {layanan.isPending ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Memuat layanan" aria-busy="true">
-            {Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-44" />)}
-          </div>
-        ) : layanan.isError ? (
-          <QueryError error={layanan.error} retry={() => void layanan.refetch()} />
-        ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {layanan.data.layanan.map((item, index) => {
-              const Icon = MODUL_ICON[item.kode]
-              return (
-                <Card key={item.kode} className="group p-5 transition-[border-color,transform] duration-300 ease-out hover:-translate-y-1 hover:border-plum-200">
-                  <span className={cn('inline-flex size-11 items-center justify-center rounded-2xl transition-colors duration-300', MODUL_TINT[index % MODUL_TINT.length])}>
-                    <Icon aria-hidden="true" className="size-5" />
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold text-plum-950">{item.nama}</h3>
-                  <p className="mt-1.5 text-sm leading-6 text-slate-600">{item.deskripsi}</p>
-                </Card>
-              )
-            })}
-          </div>
-        )}
-      </section>
+      <Reveal>
+        <section aria-label="Ringkasan empat layanan">
+          <SectionHeading
+            id="layanan-title"
+            title="Layanan untuk warga"
+            description="Empat layanan yang dapat diajukan dan dipantau melalui portal desa."
+            action={
+              <Link
+                to="/layanan"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-plum-200 bg-white px-4 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+              >
+                Pelajari semua layanan
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+            }
+          />
+          {layanan.isPending ? (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Memuat layanan" aria-busy="true">
+              {Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-44" />)}
+            </div>
+          ) : layanan.isError ? (
+            <QueryError error={layanan.error} retry={() => void layanan.refetch()} />
+          ) : (
+            <ScrollRail label="daftar layanan warga">
+              {layanan.data.layanan.map((item, index) => {
+                const Icon = MODUL_ICON[item.kode]
+                return (
+                  <Card
+                    key={item.kode}
+                    style={{ '--delay': `${index * 60}ms` } as CSSProperties}
+                    className="animate-rise group flex w-[min(82vw,22rem)] shrink-0 snap-start flex-col p-6 transition-[border-color,transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-plum-200 hover:shadow-[var(--shadow-float)]"
+                  >
+                    <span className={cn('inline-flex size-11 items-center justify-center rounded-2xl transition-colors duration-300', MODUL_TINT[index % MODUL_TINT.length])}>
+                      <Icon aria-hidden="true" className="size-5" />
+                    </span>
+                    <h3 className="mt-4 text-lg font-bold text-plum-950">{item.nama}</h3>
+                    <p className="mt-1.5 text-sm leading-6 text-slate-600">{item.deskripsi}</p>
+                  </Card>
+                )
+              })}
+            </ScrollRail>
+          )}
+        </section>
+      </Reveal>
 
-      <section aria-labelledby="statistik-title" className="overflow-hidden rounded-[1.75rem] bg-plum-900 text-white">
+      <Reveal>
+        <section aria-labelledby="statistik-title" className="overflow-hidden rounded-3xl bg-plum-900 text-white">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
           <div className="relative p-6 sm:p-8 lg:p-10">
-            <div aria-hidden="true" className="zoom-etch pointer-events-none absolute inset-0 opacity-40" />
             <div className="relative">
-              <TumpalRule className="mb-4 h-1.5 w-12 text-amber-400" />
               <h2 id="statistik-title" className="text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
                 Ringkasan layanan
               </h2>
@@ -320,8 +310,10 @@ export function BerandaPublik() {
             )}
           </div>
         </div>
-      </section>
+        </section>
+      </Reveal>
 
+      <Reveal>
       <section aria-labelledby="program-title">
         <SectionHeading
           id="program-title"
@@ -330,7 +322,7 @@ export function BerandaPublik() {
           action={
             <Link
               to="/bansos"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-plum-200 bg-white px-4 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-plum-200 bg-white px-4 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
             >
               Semua program
               <ArrowRight aria-hidden="true" className="size-4" />
@@ -371,7 +363,9 @@ export function BerandaPublik() {
           </div>
         )}
       </section>
+      </Reveal>
 
+      <Reveal>
       <section aria-labelledby="aset-title">
         <SectionHeading
           id="aset-title"
@@ -380,7 +374,7 @@ export function BerandaPublik() {
           action={
             <Link
               to="/aset"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-plum-200 bg-white px-4 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-plum-200 bg-white px-4 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
             >
               Lihat katalog aset
               <ArrowRight aria-hidden="true" className="size-4" />
@@ -426,10 +420,13 @@ export function BerandaPublik() {
           </div>
         )}
       </section>
+      </Reveal>
 
-      <Alert tone="info" title="Data simulasi">
-        Portal ini menggunakan data fiktif untuk simulasi layanan Desa Sumbermakmur.
-      </Alert>
+      <Reveal>
+        <Alert tone="info" title="Data simulasi">
+          Portal ini menggunakan data fiktif untuk simulasi layanan Desa Sumbermakmur.
+        </Alert>
+      </Reveal>
     </div>
   )
 }
@@ -482,7 +479,7 @@ export function LayananPublikPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {data.jenis_surat.map((surat) => (
             <Card key={surat.kode} className="flex flex-col p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-plum-200">
-              <span className="w-fit rounded-full border border-plum-200 bg-plum-50 px-2.5 py-1 font-mono text-xs font-bold tracking-wide text-plum-800">
+              <span className="w-fit rounded-md border border-plum-200 bg-plum-50 px-2.5 py-1 font-mono text-xs font-bold tracking-wide text-plum-800">
                 {surat.kode}
               </span>
               <h3 className="mt-3 text-lg font-bold text-plum-950">{surat.nama}</h3>
@@ -505,7 +502,6 @@ export function LayananPublikPage() {
         <Card className="overflow-hidden p-0">
           <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <TumpalRule className="mb-3 h-1.5 w-12 text-amber-500" />
               <h2 id="alur-title" className="text-2xl font-bold text-plum-950 sm:text-3xl">Alur persetujuan</h2>
               <ol className="mt-5 grid gap-3 sm:grid-cols-3">
                 {['Verifikasi Admin RT', 'Verifikasi Admin RW', 'Keputusan Admin Pusat'].map((step, i) => (
@@ -524,7 +520,7 @@ export function LayananPublikPage() {
             </div>
             <Link
               to="/masuk"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-teal-700 px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800 lg:self-start"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800 lg:self-start"
             >
               Masuk untuk mengajukan layanan
               <ArrowRight aria-hidden="true" className="size-4" />
@@ -579,7 +575,7 @@ export function BansosPublikPage() {
               </ul>
               <Link
                 to="/masuk"
-                className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-teal-700 px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+                className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
               >
                 {p.dibuka ? 'Masuk untuk mendaftar' : 'Masuk ke portal warga'}
                 <ArrowRight aria-hidden="true" className="size-4" />
@@ -635,7 +631,7 @@ export function AsetPublikPage() {
       )}
       <Link
         to="/masuk"
-        className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-teal-700 px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+        className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
       >
         Masuk untuk mengajukan peminjaman
         <ArrowRight aria-hidden="true" className="size-4" />
