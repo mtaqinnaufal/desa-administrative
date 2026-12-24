@@ -40,7 +40,7 @@ function RequestCard({ item }: { item: AntreanItem }) {
       <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
         <SlaBadge status={item.status} stageEnteredAt={item.stage_entered_at} />
         <Link
-          className="inline-flex min-h-9 items-center justify-center gap-2 rounded-full border border-plum-200 bg-white px-3.5 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+          className="inline-flex min-h-9 items-center justify-center gap-2 rounded-xl border border-plum-200 bg-white px-3.5 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
           to={detailPath(item)}
         >
           Buka detail <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -71,7 +71,7 @@ export function DasborWilayahPage() {
         description={`Ringkasan layanan untuk ${data.lingkup.nama}. Tugas menunggu tahap Anda.`}
         actions={
           <Link
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-teal-700 px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
             to="/admin/antrean"
           >
             Buka antrean
@@ -114,7 +114,7 @@ export function DasborWilayahPage() {
       </section>
 
       <Link
-        className="inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-full border border-plum-200 bg-white px-5 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+        className="inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-xl border border-plum-200 bg-white px-5 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
         to="/admin/antrean"
       >
         Lihat semua pengajuan menunggu <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -193,7 +193,7 @@ export function AntreanWilayahPage() {
                     <td className="px-4 py-4"><SlaBadge status={item.status} stageEnteredAt={item.stage_entered_at} /></td>
                     <td className="px-4 py-4">
                       <Link
-                        className="inline-flex min-h-10 items-center rounded-full border border-plum-200 px-3.5 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+                        className="inline-flex min-h-10 items-center rounded-xl border border-plum-200 px-3.5 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
                         to={detailPath(item)}
                       >
                         Buka detail

@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query'
 import { BadgeCheck, CheckCircle2, QrCode, Search, ShieldAlert, ShieldCheck } from 'lucide-react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Alert, Button, Card, Field, Input, Skeleton } from '@/components/ui'
-import { VillageSeal } from '@/components/brand'
 import { ErrorState, PageHeader } from '@/components/workflow'
 import type { VerifikasiSuratResult } from '@/features/surat/types'
 import { extractErrorMessage } from '@/lib/errors'
@@ -59,7 +58,6 @@ export function VerifikasiPage() {
       />
 
       <Card className="relative overflow-hidden p-5 sm:p-6">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-sky-100/70" />
         <form onSubmit={handleSubmit} noValidate className="relative grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
           <Field
             label="Kode Verifikasi"
@@ -104,7 +102,6 @@ export function VerifikasiPage() {
           ) : query.data?.ditemukan ? (
             <Card className="relative overflow-hidden p-0">
               <div className="relative border-b border-plum-100 bg-plum-50/60 p-5 sm:p-6">
-                <VillageSeal className="pointer-events-none absolute -right-8 -top-10 w-40 text-plum-700/15" />
                 <div className="relative flex items-start gap-3">
                   <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-emerald-100 text-emerald-800">
                     <ShieldCheck aria-hidden="true" className="size-5" />

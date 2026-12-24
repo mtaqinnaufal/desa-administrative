@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ChevronRight, Menu, X } from 'lucide-react'
-import { BrandMark, TumpalRule } from '@/components/brand'
+import { BrandMark } from '@/components/brand'
 import { cn } from '@/components/ui/utils'
 import { useAuth } from '@/lib/auth'
 import { homePathUntukRole } from '@/lib/status'
@@ -23,6 +23,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
   const closeMenu = () => setOpenMenuPath(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const cta = profile ? homePathUntukRole(profile.role) : '/masuk'
+  const compact = location.pathname === '/masuk'
 
   useEffect(() => {
     if (!menuOpen) return
@@ -36,9 +37,8 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="paper-surface flex min-h-screen flex-col text-ink">
       <a className="skip-link" href="#konten">Lewati ke konten</a>
-      <header className="sticky top-0 z-40 border-b border-plum-100/80 bg-paper/85 backdrop-blur-xl">
-        <TumpalRule className="h-1 w-full text-plum-700" />
-        <div className="mx-auto flex min-h-[4.4rem] max-w-screen-2xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 border-b border-plum-100/80 bg-paper/90 backdrop-blur-xl">
+        <div className="mx-auto flex min-h-16 max-w-screen-2xl items-center gap-3 px-4 sm:px-6 lg:px-8">
           <Link
             to="/"
             aria-label="LADESA — beranda"
@@ -53,7 +53,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
 
-          <nav aria-label="Navigasi publik" className="ml-auto hidden items-center gap-0.5 rounded-full border border-plum-100 bg-white/70 p-1 lg:flex">
+          <nav aria-label="Navigasi publik" className="ml-auto hidden items-center gap-0.5 lg:flex">
             {links.map(({ to, label, end }) => (
               <NavLink
                 key={to}
@@ -61,8 +61,8 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
                 end={end}
                 className={({ isActive }) =>
                   cn(
-                    'rounded-full px-3.5 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800',
-                    isActive ? 'bg-teal-700 text-white' : 'text-slate-700 hover:bg-plum-50 hover:text-plum-900',
+                    'rounded-lg px-3 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800',
+                    isActive ? 'bg-plum-100/75 text-plum-900' : 'text-slate-700 hover:bg-plum-50 hover:text-plum-900',
                   )
                 }
               >
@@ -73,7 +73,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
 
           <Link
             to={cta}
-            className="ml-auto inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-teal-700 px-4 text-sm font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800 sm:px-5 lg:ml-3"
+            className="ml-auto inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800 sm:px-5 lg:ml-3"
           >
             {loading ? 'Memuat…' : profile ? 'Dasbor' : 'Masuk'}
           </Link>
@@ -81,7 +81,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           <button
             ref={menuButtonRef}
             type="button"
-            className="grid size-11 shrink-0 place-items-center rounded-full border border-plum-200 bg-white/80 text-plum-900 transition-colors hover:bg-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800 lg:hidden"
+            className="grid size-11 shrink-0 place-items-center rounded-xl border border-plum-200 bg-white/80 text-plum-900 transition-colors hover:bg-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800 lg:hidden"
             aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={menuOpen}
             aria-controls="public-mobile-navigation"
@@ -119,7 +119,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
                 className={({ isActive }) =>
                   cn(
                     'animate-rise flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-semibold transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800',
-                    isActive ? 'bg-teal-700 text-white' : 'text-slate-800 hover:bg-plum-50',
+                    isActive ? 'bg-plum-100/80 text-plum-900' : 'text-slate-800 hover:bg-plum-50',
                   )
                 }
               >
@@ -135,31 +135,36 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         </nav>
       </header>
 
-      <main id="konten" tabIndex={-1} className="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-        <div key={location.pathname} className="page-enter">{children}</div>
+      <main
+        id="konten"
+        tabIndex={-1}
+        className={cn(
+          'mx-auto w-full max-w-screen-2xl flex-1 px-4 sm:px-6 lg:px-8',
+          compact ? 'flex items-center py-3 sm:py-4 lg:py-5' : 'py-8 lg:py-10',
+        )}
+      >
+        <div key={location.pathname} className={cn('page-enter', compact && 'w-full')}>{children}</div>
       </main>
 
-      <footer className="relative mt-10 overflow-hidden bg-plum-950 text-plum-100">
-        <TumpalRule className="h-2 w-full text-saffron-500" />
-        <div className="pointer-events-none absolute -right-16 -bottom-24 size-72 text-plum-800/50" aria-hidden="true">
-          <div className="zoom-etch size-full" />
-        </div>
-        <div className="relative mx-auto grid max-w-screen-2xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:px-8">
-          <div>
-            <div className="flex items-center gap-3">
-              <BrandMark className="bg-white/10" />
-              <span className="font-display text-2xl font-extrabold tracking-tight text-white">LADESA</span>
+      {!compact && (
+        <footer className="relative mt-10 overflow-hidden bg-plum-950 text-plum-100">
+          <div className="relative mx-auto grid max-w-screen-2xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:px-8">
+            <div>
+              <div className="flex items-center gap-3">
+                <BrandMark className="bg-white/10" />
+                <span className="font-display text-2xl font-extrabold tracking-tight text-white">LADESA</span>
+              </div>
+              <p className="mt-4 max-w-md text-sm leading-6 text-plum-200">
+                Portal layanan administrasi Desa Sumbermakmur — surat, pengaduan, bantuan sosial, dan peminjaman aset dalam satu alur yang dapat dilacak.
+              </p>
             </div>
-            <p className="mt-4 max-w-md text-sm leading-6 text-plum-200">
-              Portal layanan administrasi Desa Sumbermakmur — surat, pengaduan, bantuan sosial, dan peminjaman aset dalam satu alur yang dapat dilacak.
-            </p>
+            <div className="text-sm leading-6 text-plum-200 lg:text-right">
+              <p className="font-semibold text-white">Desa Sumbermakmur — Kec. Sukamaju — Kab. Cendana</p>
+              <p className="mt-1">Data simulasi - Desa Sumbermakmur (fiktif)</p>
+            </div>
           </div>
-          <div className="text-sm leading-6 text-plum-200 lg:text-right">
-            <p className="font-semibold text-white">Desa Sumbermakmur — Kec. Sukamaju — Kab. Cendana</p>
-            <p className="mt-1">Data simulasi - Desa Sumbermakmur (fiktif)</p>
-          </div>
-        </div>
-      </footer>
+        </footer>
+      )}
     </div>
   )
 }
