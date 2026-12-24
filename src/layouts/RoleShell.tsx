@@ -71,7 +71,7 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
 
   const profileSummary = (compact = false) => (
     <div className={cn('flex min-w-0 items-center gap-2.5', compact && 'rounded-xl bg-plum-50/70 p-3')}>
-      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-plum-800" aria-hidden="true">
+      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-plum-100 text-xs font-bold text-plum-900" aria-hidden="true">
         {initialsOf(profile?.nama_lengkap)}
       </span>
       <div className="min-w-0">

@@ -3,7 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { Calendar, Edit3, Lock, Plus, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Badge, Button, Card, ConfirmDialog, Skeleton } from '@/components/ui'
+import { Button, Card, ConfirmDialog, Skeleton } from '@/components/ui'
 import { EmptyState, ErrorState, PageHeader } from '@/components/workflow'
 import { extractErrorMessage } from '@/lib/errors'
 import { formatAngka, formatTanggal } from '@/lib/format'
@@ -142,17 +142,12 @@ export function BansosPusatListPage() {
               <Card key={program.id} className="p-5 sm:p-6">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                   <div className="min-w-0 flex-1 space-y-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge tone="neutral">{program.kategori}</Badge>
-                      <Badge tone={program.dibuka ? 'green' : 'amber'}>
-                        {program.dibuka ? 'Dibuka' : 'Ditutup'}
-                      </Badge>
-                      {locked && (
-                        <Badge tone="neutral">
-                          <Lock className="h-3 w-3" aria-hidden="true" />
-                          Data Inti Terkunci
-                        </Badge>
-                      )}
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <span className="text-sm font-semibold text-slate-900">{program.kategori}</span>
+                      <span className={`border-l-2 py-1 pl-3 text-sm font-semibold ${program.dibuka ? 'border-emerald-700 text-emerald-800' : 'border-slate-400 text-slate-600'}`}>
+                        {program.dibuka ? 'Pendaftaran dibuka' : 'Pendaftaran ditutup'}
+                      </span>
+                      {locked && <span className="inline-flex items-center gap-1.5 text-xs text-slate-500"><Lock className="h-3 w-3" aria-hidden="true" />Data inti terkunci</span>}
                     </div>
 
                     <h2 className="text-lg font-bold text-slate-950">{program.nama}</h2>

@@ -83,7 +83,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
             <h2 id={titleId} className="text-xl font-bold text-plum-950">{title}</h2>
             {description && <p id={descriptionId} className="mt-1.5 text-sm leading-6 text-slate-600">{description}</p>}
           </div>
-          <button type="button" aria-label="Tutup dialog" onClick={() => onOpenChange(false)} className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-plum-50 hover:text-plum-900 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800">
+          <button type="button" aria-label="Tutup dialog" onClick={() => onOpenChange(false)} className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-plum-50 hover:text-plum-900 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800">
             <X aria-hidden="true" className="size-5" />
           </button>
         </div>

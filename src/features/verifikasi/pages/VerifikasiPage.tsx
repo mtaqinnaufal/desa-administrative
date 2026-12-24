@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { BadgeCheck, CheckCircle2, QrCode, Search, ShieldAlert, ShieldCheck } from 'lucide-react'
+import { BadgeCheck, CheckCircle2, QrCode, Search, ShieldAlert, ShieldCheck, X } from 'lucide-react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Alert, Button, Card, Field, Input, Skeleton } from '@/components/ui'
 import { ErrorState, PageHeader } from '@/components/workflow'
@@ -24,7 +24,77 @@ export function VerifikasiPage() {
 
   const [draftKode, setDraftKode] = useState<string | null>(null)
   const [inputError, setInputError] = useState('')
+  const [cameraOpen, setCameraOpen] = useState(false)
+  const [cameraError, setCameraError] = useState('')
+  const [cameraLoading, setCameraLoading] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const controlsRef = useRef<{ stop: () => void } | null>(null)
+  const readerRef = useRef<{ reset: () => void } | null>(null)
   const inputKode = draftKode ?? normalizedParam
+
+  useEffect(() => {
+    if (!cameraOpen) return
+
+    let active = true
+    const startupTimer = window.setTimeout(() => {
+      if (active && videoRef.current && videoRef.current.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+        setCameraLoading(false)
+        setCameraError('Tidak ada kamera yang dapat diakses. Periksa izin kamera atau masukkan kode verifikasi secara manual.')
+      }
+    }, 5000)
+    let reader: { reset: () => void } | null = null
+
+    void import('@zxing/browser').then(({ BrowserQRCodeReader }) => {
+      if (!active) return null
+      reader = new BrowserQRCodeReader()
+      readerRef.current = reader
+      return reader.decodeFromVideoDevice(undefined, videoRef.current ?? undefined, (result, error, controls) => {
+        controlsRef.current = controls
+        if (!active) {
+          controls.stop()
+          return
+        }
+        if (videoRef.current && videoRef.current.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+          window.clearTimeout(startupTimer)
+          setCameraLoading(false)
+        }
+        if (result) {
+          const scanned = result.getText().trim().toUpperCase()
+          controls.stop()
+          controlsRef.current = null
+          setCameraOpen(false)
+          setDraftKode(scanned)
+          setInputError('')
+          if (KODE_VERIFIKASI_REGEX.test(scanned)) navigate(`/verifikasi/${encodeURIComponent(scanned)}`)
+          else setInputError('QR terbaca, tetapi kode verifikasinya tidak sesuai format LADESA.')
+        } else if (error && error.name !== 'NotFoundException' && error.name !== 'ChecksumException' && error.name !== 'FormatException') {
+          setCameraError('Kamera tidak dapat membaca QR. Periksa izin kamera atau gunakan input kode manual.')
+        }
+      })
+    }).then((controls) => {
+      if (controls === null) return
+      if (!active) {
+        controls?.stop()
+        return
+      }
+      controlsRef.current = controls ?? null
+    }).catch(() => {
+      if (active) {
+        window.clearTimeout(startupTimer)
+        setCameraLoading(false)
+        setCameraError('Kamera tidak tersedia atau izin belum diberikan. Gunakan input kode manual.')
+      }
+    })
+
+    return () => {
+      active = false
+      controlsRef.current?.stop()
+      controlsRef.current = null
+      window.clearTimeout(startupTimer)
+      reader?.reset()
+      readerRef.current = null
+    }
+  }, [cameraOpen, navigate])
 
   const query = useQuery({
     queryKey: ['verifikasi_surat', normalizedParam],
@@ -54,7 +124,7 @@ export function VerifikasiPage() {
     <div className="mx-auto grid max-w-3xl gap-6">
       <PageHeader
         title="Verifikasi Keabsahan Surat"
-        description="Masukkan kode verifikasi pada dokumen surat atau pindai QR code untuk memastikan keabsahan dokumen simulasi LADESA."
+        description="Masukkan kode verifikasi pada dokumen surat untuk memastikan keabsahan dokumen simulasi LADESA."
       />
 
       <Card className="relative overflow-hidden p-5 sm:p-6">
@@ -86,8 +156,33 @@ export function VerifikasiPage() {
         </form>
         <p className="relative mt-4 flex items-center gap-2 text-xs text-slate-500">
           <QrCode aria-hidden="true" className="size-4 shrink-0" />
-          Kode juga tercantum di samping QR pada surat yang telah diterbitkan.
+          Kode verifikasi juga tercantum pada surat yang telah diterbitkan.
         </p>
+        <div className="mt-4 border-t border-plum-100 pt-4">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              setCameraError('')
+              setCameraLoading(!cameraOpen)
+              setCameraOpen((open) => !open)
+            }}
+          >
+            {cameraOpen ? <X aria-hidden="true" className="size-4" /> : <QrCode aria-hidden="true" className="size-4" />}
+            {cameraOpen ? 'Tutup pemindai' : 'Pindai QR dengan kamera'}
+          </Button>
+        </div>
+        {cameraOpen && (
+          <section className="mt-4 grid gap-3" aria-label="Pemindai QR">
+            {(!cameraError || cameraLoading) && (
+              <div className="overflow-hidden bg-plum-950">
+                <video ref={videoRef} className="aspect-video max-h-80 w-full object-cover" muted playsInline aria-label="Pratinjau kamera pemindai QR" />
+              </div>
+            )}
+            {cameraLoading && <p className="text-sm text-slate-600" role="status">Mengaktifkan kamera… Arahkan QR surat ke kamera.</p>}
+            {cameraError && <Alert tone="warning" title="Pemindai belum siap">{cameraError}</Alert>}
+          </section>
+        )}
       </Card>
 
       {normalizedParam && (

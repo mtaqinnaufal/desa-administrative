@@ -156,7 +156,7 @@ export function WargaDashboard() {
                     <item.icon aria-hidden="true" className="size-4" />
                   </span>
                   <span className="flex-1">{item.label}</span>
-                  <span className="inline-flex size-8 items-center justify-center rounded-full border border-plum-200 text-plum-700 transition-colors group-hover:border-plum-700 group-hover:bg-plum-700 group-hover:text-white">
+                  <span className="inline-flex size-8 items-center justify-center rounded-lg border border-plum-200 text-plum-700 transition-colors group-hover:border-plum-700 group-hover:bg-plum-700 group-hover:text-white">
                     {item.key === 'surat' || item.key === 'pengaduan' ? <Plus aria-hidden="true" className="size-4" /> : <ArrowUpRight aria-hidden="true" className="size-4" />}
                   </span>
                 </Link>
