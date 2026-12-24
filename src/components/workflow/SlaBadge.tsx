@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { AlertTriangle, Clock3, Timer } from 'lucide-react'
 import type { StatusLayanan } from '@/types/domain'
 import { slaIndicator, SLA_LABEL } from '@/lib/sla'
 import { Badge } from '@/components/ui'
+import { AppIcon, type IconName } from '@/components/icons'
 
-const ICONS = { tepat: Clock3, mendekati: Timer, terlambat: AlertTriangle, tidak_aktif: Clock3 } as const
+const ICONS: Record<'tepat' | 'mendekati' | 'terlambat' | 'tidak_aktif', IconName> = { tepat: 'clock', mendekati: 'timer', terlambat: 'alert', tidak_aktif: 'clock' }
 const TONES = { tepat: 'green', mendekati: 'amber', terlambat: 'red', tidak_aktif: 'neutral' } as const
 
 export function SlaBadge({ status, stageEnteredAt }: { status: StatusLayanan; stageEnteredAt: string }) {
@@ -16,8 +16,8 @@ export function SlaBadge({ status, stageEnteredAt }: { status: StatusLayanan; st
 
   const indicator = slaIndicator(status, stageEnteredAt)
   if (indicator.level === 'tidak_aktif') return null
-  const Icon = ICONS[indicator.level]
+  const icon = ICONS[indicator.level]
   return <Badge tone={TONES[indicator.level]} title={indicator.tenggat ? `Tenggat ${new Date(indicator.tenggat).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB` : undefined}>
-    <Icon aria-hidden="true" className="size-3.5" />{SLA_LABEL[indicator.level]}
+    <AppIcon name={icon} className="size-3.5" />{SLA_LABEL[indicator.level]}
   </Badge>
 }

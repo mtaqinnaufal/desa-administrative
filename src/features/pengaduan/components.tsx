@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
+import { AppIcon } from '@/components/icons'
 import type { Pengaduan } from '@/types/domain'
-import { ArrowRight, MapPin, MessageSquareWarning } from 'lucide-react'
 import { formatTanggal } from '@/lib/format'
 import { EmptyState, ErrorState, SlaBadge, StatusBadge } from '@/components/workflow'
 import { Card, Skeleton } from '@/components/ui'
@@ -18,10 +18,10 @@ export function PengaduanCard({ item }: { item: Pengaduan }) {
       <p className="line-clamp-3 whitespace-pre-wrap text-sm text-slate-700">{item.deskripsi}</p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600">
         <span>Dikirim {formatTanggal(item.submitted_at)}</span>
-        {item.patokan_lokasi && <span className="inline-flex items-center gap-1"><MapPin aria-hidden="true" className="size-4" />{item.patokan_lokasi}</span>}
+        {item.patokan_lokasi && <span className="inline-flex items-center gap-1"><AppIcon name="map-pin" aria-hidden="true" className="size-4" />{item.patokan_lokasi}</span>}
         <SlaBadge status={item.status} stageEnteredAt={item.stage_entered_at} />
       </div>
-      <div><Link className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 px-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800" to={`/app/pengaduan/${item.id}`}>Lihat detail <ArrowRight aria-hidden="true" className="size-4" /></Link></div>
+      <div><Link className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 px-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800" to={`/app/pengaduan/${item.id}`}>Lihat detail <AppIcon name="arrow-right" aria-hidden="true" className="size-4" /></Link></div>
     </Card>
   )
 }
@@ -31,7 +31,7 @@ export function PengaduanLoading() {
 }
 
 export function PengaduanEmpty() {
-  return <EmptyState icon={<MessageSquareWarning aria-hidden="true" />} title="Belum ada pengaduan" description="Pengaduan Anda akan tampil di sini setelah dikirim." action={<Link className="inline-flex min-h-11 items-center justify-center rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800" to="/app/pengaduan/baru">Buat pengaduan</Link>} />
+  return <EmptyState icon={<AppIcon name="megaphone" aria-hidden="true" />} title="Belum ada pengaduan" description="Pengaduan Anda akan tampil di sini setelah dikirim." action={<Link className="inline-flex min-h-11 items-center justify-center rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800" to="/app/pengaduan/baru">Buat pengaduan</Link>} />
 }
 
 export function PengaduanError({ onRetry }: { onRetry: () => void }) {

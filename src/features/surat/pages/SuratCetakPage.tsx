@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
+import { AppIcon } from '@/components/icons'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft, Printer } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { Alert, Button, Card, Skeleton } from '@/components/ui'
 import { ErrorState } from '@/components/workflow'
@@ -75,7 +75,7 @@ export function SuratCetakPage() {
         <div>
           <Link to={backUrl}>
             <Button variant="outline">
-              <ArrowLeft aria-hidden="true" className="size-4" />
+              <AppIcon name="arrow-left" aria-hidden="true" className="size-4" />
               Kembali ke Detail
             </Button>
           </Link>
@@ -96,12 +96,12 @@ export function SuratCetakPage() {
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
         <Link to={backUrl}>
           <Button variant="outline">
-            <ArrowLeft aria-hidden="true" className="size-4" />
+            <AppIcon name="arrow-left" aria-hidden="true" className="size-4" />
             Kembali ke Detail
           </Button>
         </Link>
         <Button onClick={() => window.print()}>
-          <Printer aria-hidden="true" className="size-4" />
+          <AppIcon name="printer" aria-hidden="true" className="size-4" />
           Cetak / Simpan PDF
         </Button>
       </div>

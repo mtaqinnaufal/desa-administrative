@@ -1,5 +1,5 @@
-import { RefreshCw } from 'lucide-react'
 import { Alert, Button, Card } from '@/components/ui'
+import { AppIcon } from '@/components/icons'
 
 export interface ErrorStateProps {
   title?: string
@@ -13,7 +13,7 @@ export function ErrorState({ title = 'Data belum dapat dimuat', message = 'Terja
       <Alert tone="error" title={title}><span>{message}</span></Alert>
       {onRetry && (
         <Button variant="outline" onClick={onRetry}>
-          <RefreshCw aria-hidden="true" className="size-4" />
+          <AppIcon name="refresh" aria-hidden="true" className="size-4" />
           Coba lagi
         </Button>
       )}

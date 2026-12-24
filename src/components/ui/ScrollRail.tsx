@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { AppIcon } from '@/components/icons'
 import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { cn } from './utils'
 
 export interface ScrollRailProps {
@@ -104,10 +104,10 @@ export function ScrollRail({ children, label, hint = 'Geser kartu atau gunakan t
         <p className="text-xs font-medium text-slate-500">{hint}</p>
         <div className="flex shrink-0 gap-2">
           <button type="button" aria-label={`Geser ${label} ke kiri`} className={controlClass} disabled={!canPrev} onClick={() => scrollByPage(-1)}>
-            <ArrowLeft aria-hidden="true" className="size-4" />
+            <AppIcon name="arrow-left" aria-hidden="true" className="size-4" />
           </button>
           <button type="button" aria-label={`Geser ${label} ke kanan`} className={controlClass} disabled={!canNext} onClick={() => scrollByPage(1)}>
-            <ArrowRight aria-hidden="true" className="size-4" />
+            <AppIcon name="arrow-right" aria-hidden="true" className="size-4" />
           </button>
         </div>
       </div>

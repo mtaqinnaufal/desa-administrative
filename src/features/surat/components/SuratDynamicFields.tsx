@@ -1,5 +1,5 @@
-import { CheckCircle2 } from 'lucide-react'
 import { Alert, Card, Checkbox, Field, Input, Select, Textarea } from '@/components/ui'
+import { AppIcon } from '@/components/icons'
 import type { FieldSchemaItem } from '../types'
 import type { SuratFormValues } from '../schema'
 
@@ -60,7 +60,7 @@ export function SuratDynamicFields({
           <ul className="mt-3 grid gap-2 text-sm text-slate-800">
             {persyaratan.map((item) => (
               <li key={item} className="flex items-start gap-2">
-                <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-teal-700" />
+                <AppIcon name="check-circle" aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-teal-700" />
                 <span>{item}</span>
               </li>
             ))}

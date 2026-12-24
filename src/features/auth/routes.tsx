@@ -5,7 +5,6 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import type { RouteObject } from 'react-router-dom'
-import { ArrowRight, Building2, CheckCircle2, Fingerprint, Landmark, LoaderCircle, ShieldCheck, UserRound } from 'lucide-react'
 import { Alert, Button, Card, Field, Input } from '@/components/ui'
 import { BrandMark } from '@/components/brand'
 import { useAuth } from '@/lib/auth'
@@ -13,6 +12,7 @@ import { env, isEnvConfigured } from '@/lib/env'
 import { extractErrorMessage } from '@/lib/errors'
 import { homePathUntukRole } from '@/lib/status'
 import { withPublic } from '@/app/guards'
+import { AppIcon } from '@/components/icons'
 
 const schema = z.object({
   email: z.string().trim().email('Masukkan alamat email yang valid.'),
@@ -27,7 +27,7 @@ const quickAccounts = [
   { label: 'Admin Pusat', detail: 'Suryadi · Seluruh desa', email: 'admin.pusat@ladesa.demo' },
 ]
 
-const quickIcons = [UserRound, ShieldCheck, Building2, Landmark]
+const quickIcons = ['user', 'shield-check', 'landmark', 'shield'] as const
 
 const secondaryAccounts = [
   { name: 'Siti Aminah', email: 'warga2@ladesa.demo', role: 'Warga · RT 003 / RW 02' },
@@ -95,7 +95,7 @@ function LoginPage() {
           <ul className="mt-5 grid gap-2 text-sm font-medium text-plum-100">
             {['4 modul layanan', 'Alur RT → RW → Pusat', 'Lacak via kode resi'].map((item) => (
               <li key={item} className="flex items-center gap-2.5">
-                <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-amber-300" />
+                <AppIcon name="check-circle" className="size-4 shrink-0 text-amber-300" />
                 <span>{item}</span>
               </li>
             ))}
@@ -103,7 +103,7 @@ function LoginPage() {
         </div>
 
         <div className="relative flex items-start gap-3 border-t border-white/15 pt-4 text-xs leading-5 text-plum-100">
-          <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-amber-300" />
+          <AppIcon name="shield-check" className="mt-0.5 size-4 shrink-0 text-amber-300" />
           <p>Semua data di aplikasi ini fiktif. Kredensial demo dibagikan melalui kanal resmi.</p>
         </div>
       </section>
@@ -134,7 +134,7 @@ function LoginPage() {
             <Input type="password" autoComplete="current-password" {...register('password')} disabled={!isEnvConfigured || isSubmitting || Boolean(busyEmail)} />
           </Field>
           <Button type="submit" size="lg" className="mt-0.5 w-full" loading={isSubmitting || Boolean(busyEmail)} disabled={!isEnvConfigured || isSubmitting || Boolean(busyEmail)}>
-            Masuk <ArrowRight aria-hidden="true" className="size-4" />
+            Masuk <AppIcon name="arrow-right" className="size-4" />
           </Button>
         </form>
 
@@ -146,7 +146,6 @@ function LoginPage() {
 
         <div className="grid gap-2 sm:grid-cols-2">
           {quickAccounts.map((account, index) => {
-            const Icon = quickIcons[index] ?? Fingerprint
             const busy = busyEmail === account.email
             return (
               <button
@@ -165,7 +164,7 @@ function LoginPage() {
                 }}
               >
                 <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-plum-800 transition-colors group-hover:bg-amber-200">
-                  {busy ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : <Icon aria-hidden="true" className="size-4" />}
+                  {busy ? <AppIcon name="loader" className="size-4 animate-spin" /> : <AppIcon name={quickIcons[index]} className="size-4" />}
                 </span>
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-plum-950">Masuk sebagai {account.label}</span>
@@ -198,8 +197,8 @@ function LoginPage() {
         </details>
 
         <div className="mt-4 grid gap-1.5 border-t border-plum-100 pt-3 text-xs text-slate-600 lg:hidden">
-          <p className="flex items-center gap-2"><CheckCircle2 aria-hidden="true" className="size-3.5 shrink-0 text-plum-600" />4 modul layanan · Alur RT → RW → Pusat · Lacak via kode resi</p>
-          <p className="flex items-start gap-2"><ShieldCheck aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-plum-600" />Semua data di aplikasi ini fiktif. Kredensial demo dibagikan melalui kanal resmi.</p>
+          <p className="flex items-center gap-2"><AppIcon name="check-circle" className="size-3.5 shrink-0 text-plum-600" />4 modul layanan · Alur RT → RW → Pusat · Lacak via kode resi</p>
+          <p className="flex items-start gap-2"><AppIcon name="shield-check" className="mt-0.5 size-3.5 shrink-0 text-plum-600" />Semua data di aplikasi ini fiktif. Kredensial demo dibagikan melalui kanal resmi.</p>
         </div>
 
         <p className="mt-3 text-center text-xs text-slate-600">

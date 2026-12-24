@@ -1,5 +1,5 @@
-import { Check, Circle, Clock3 } from 'lucide-react'
 import type { SlaLevel, Tahap } from '@/types/domain'
+import { AppIcon } from '@/components/icons'
 import { formatTanggalJam } from '@/lib/format'
 import { AKSI_LABEL, TAHAP_LABEL } from '@/lib/status'
 import { SLA_LABEL } from '@/lib/sla'
@@ -39,14 +39,14 @@ export function Timeline({ items, showActor = true, showNotes = true }: Timeline
                   : 'relative z-10 inline-flex size-6 items-center justify-center rounded-md border border-amber-200 bg-amber-50 text-plum-800 ring-4 ring-white'
               }
             >
-              {isLast ? <Check aria-hidden="true" className="size-4" /> : <Circle aria-hidden="true" className="size-3.5" />}
+              {isLast ? <AppIcon name="check" aria-hidden="true" className="size-4" /> : <AppIcon name="circle" aria-hidden="true" className="size-3.5" />}
             </span>
             <div className="min-w-0 pt-0.5">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-display text-base font-bold text-plum-950">{AKSI_LABEL[item.aksi] ?? item.aksi}</h3>
                 {item.sla && item.sla !== 'tidak_aktif' && (
                   <Badge tone={item.sla === 'tepat' ? 'green' : item.sla === 'mendekati' ? 'amber' : 'red'}>
-                    <Clock3 aria-hidden="true" className="size-3" />
+                    <AppIcon name="clock" aria-hidden="true" className="size-3" />
                     {SLA_LABEL[item.sla]}
                   </Badge>
                 )}

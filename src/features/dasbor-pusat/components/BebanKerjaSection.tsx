@@ -1,5 +1,5 @@
-import { AlertTriangle, CheckCircle2, Clock } from 'lucide-react'
 import { Badge, Card } from '@/components/ui'
+import { AppIcon } from '@/components/icons'
 import { EmptyState } from '@/components/workflow'
 import { formatAngka, formatJam } from '@/lib/format'
 import type { BebanKerjaWilayah, PengajuanTerlambat } from '../types'
@@ -20,7 +20,7 @@ function StatusWilayahBadge({
   if (status === 'tinggi') {
     return (
       <Badge tone="red">
-        <AlertTriangle aria-hidden="true" className="size-3.5" />
+        <AppIcon name="alert" aria-hidden="true" className="size-3.5" />
         <span>Tinggi · {alasan}</span>
       </Badge>
     )
@@ -28,14 +28,14 @@ function StatusWilayahBadge({
   if (status === 'perhatian') {
     return (
       <Badge tone="amber">
-        <Clock aria-hidden="true" className="size-3.5" />
+        <AppIcon name="clock" aria-hidden="true" className="size-3.5" />
         <span>Perhatian · {alasan}</span>
       </Badge>
     )
   }
   return (
     <Badge tone="green">
-      <CheckCircle2 aria-hidden="true" className="size-3.5" />
+      <AppIcon name="check-circle" aria-hidden="true" className="size-3.5" />
       <span>Normal</span>
     </Badge>
   )

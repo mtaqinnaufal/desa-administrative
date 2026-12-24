@@ -3,7 +3,6 @@ import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import type { RouteObject } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { AlertTriangle, ArrowRight, ArrowUpRight, FileText, HandCoins, MessageSquareWarning, PackageCheck, Plus } from 'lucide-react'
 import type { BansosPendaftaran, PeminjamanAset, Pengaduan, SuratPengajuan } from '@/types/domain'
 import { Card, Skeleton } from '@/components/ui'
 import { cn } from '@/components/ui/utils'
@@ -11,6 +10,7 @@ import { EmptyState, ErrorState, PageHeader } from '@/components/workflow'
 import { withShell } from '@/app/guards'
 import { useAuth } from '@/lib/auth'
 import { supabase } from '@/lib/supabase'
+import { AppIcon } from '@/components/icons'
 
 interface DashboardData {
   surat: SuratPengajuan[]
@@ -20,10 +20,10 @@ interface DashboardData {
 }
 
 const modul = [
-  { key: 'surat', label: 'Surat', path: '/app/surat', icon: FileText, tint: 'bg-plum-50 text-plum-700' },
-  { key: 'pengaduan', label: 'Pengaduan', path: '/app/pengaduan', icon: MessageSquareWarning, tint: 'bg-amber-50 text-amber-800' },
-  { key: 'bansos', label: 'Bansos', path: '/app/bansos', icon: HandCoins, tint: 'bg-hibiscus-50 text-hibiscus-700' },
-  { key: 'aset', label: 'Peminjaman aset', path: '/app/aset', icon: PackageCheck, tint: 'bg-sky-50 text-sky-800' },
+  { key: 'surat', label: 'Surat', path: '/app/surat', icon: 'document', tint: 'bg-plum-50 text-plum-700' },
+  { key: 'pengaduan', label: 'Pengaduan', path: '/app/pengaduan', icon: 'megaphone', tint: 'bg-amber-50 text-amber-800' },
+  { key: 'bansos', label: 'Bansos', path: '/app/bansos', icon: 'heart-hands', tint: 'bg-hibiscus-50 text-hibiscus-700' },
+  { key: 'aset', label: 'Peminjaman aset', path: '/app/aset', icon: 'package', tint: 'bg-sky-50 text-sky-800' },
 ] as const
 
 async function loadDashboard(): Promise<DashboardData> {
@@ -84,7 +84,6 @@ export function WargaDashboard() {
               const menunggu = rows.filter((row) => row.status.startsWith('menunggu_')).length
               const butuhRevisi = rows.filter((row) => row.status === 'revisi').length
               const selesai = rows.filter((row) => statusSelesai(item.key, row.status)).length
-              const Icon = item.icon
               return (
                 <Card
                   key={item.key}
@@ -94,7 +93,7 @@ export function WargaDashboard() {
                   <div className="flex items-center justify-between gap-2">
                     <h2 className="text-base font-bold text-plum-950">{item.label}</h2>
                     <span className={cn('inline-flex size-10 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:-rotate-6', item.tint)}>
-                      <Icon aria-hidden="true" className="size-5" />
+                      <AppIcon name={item.icon} className="size-5" />
                     </span>
                   </div>
                   <p className="font-display text-4xl font-extrabold leading-none tabular-nums tracking-tight text-plum-950">{rows.length}</p>
@@ -107,7 +106,7 @@ export function WargaDashboard() {
                     className="mt-auto inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-plum-800 transition-colors hover:text-plum-950 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
                     to={item.path}
                   >
-                    Lihat pengajuan <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    Lihat pengajuan <AppIcon name="arrow-right" aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                 </Card>
               )
@@ -118,7 +117,7 @@ export function WargaDashboard() {
             <section className="grid gap-3" aria-labelledby="revisi-title">
               <div>
                 <h2 id="revisi-title" className="flex items-center gap-2 text-2xl font-bold text-plum-950">
-                  <AlertTriangle aria-hidden="true" className="size-5 text-amber-600" />
+                  <AppIcon name="alert" aria-hidden="true" className="size-5 text-amber-600" />
                   Perlu Revisi
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">Lengkapi perbaikan yang diminta petugas agar proses dapat dilanjutkan.</p>
@@ -135,7 +134,7 @@ export function WargaDashboard() {
                       to={revisiPath(item.key, item.id)}
                     >
                       Perbaiki
-                      <ArrowRight aria-hidden="true" className="size-4" />
+                      <AppIcon name="arrow-right" aria-hidden="true" className="size-4" />
                     </Link>
                   </Card>
                 ))}
@@ -157,7 +156,7 @@ export function WargaDashboard() {
                   </span>
                   <span className="flex-1">{item.label}</span>
                   <span className="inline-flex size-8 items-center justify-center rounded-lg border border-plum-200 text-plum-700 transition-colors group-hover:border-plum-700 group-hover:bg-plum-700 group-hover:text-white">
-                    {item.key === 'surat' || item.key === 'pengaduan' ? <Plus aria-hidden="true" className="size-4" /> : <ArrowUpRight aria-hidden="true" className="size-4" />}
+                    {item.key === 'surat' || item.key === 'pengaduan' ? <AppIcon name="plus" aria-hidden="true" className="size-4" /> : <AppIcon name="arrow-up-right" aria-hidden="true" className="size-4" />}
                   </span>
                 </Link>
               ))}

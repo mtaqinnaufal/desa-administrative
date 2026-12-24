@@ -1,5 +1,5 @@
-import { History } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { AppIcon } from '@/components/icons'
 import { Card } from '@/components/ui'
 import { EmptyState } from '@/components/workflow'
 import { formatTanggalJam } from '@/lib/format'
@@ -23,7 +23,7 @@ export function AktivitasList({ items }: AktivitasListProps) {
 
       {items.length === 0 ? (
         <EmptyState
-          icon={<History aria-hidden="true" className="size-6" />}
+          icon={<AppIcon name="history" aria-hidden="true" className="size-6" />}
           title="Belum ada aktivitas"
           description="Aktivitas terbaru akan muncul setelah ada pengajuan atau keputusan admin."
         />

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
+import { AppIcon } from '@/components/icons'
 import { useQuery } from '@tanstack/react-query'
-import { FileText, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button, Card, Field, Input, Select, Skeleton } from '@/components/ui'
 import { EmptyState, ErrorState, PageHeader, SlaBadge, StatusBadge } from '@/components/workflow'
@@ -69,7 +69,7 @@ export function SuratPusatListPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <Field label="Cari" htmlFor="pusat-surat-search" className="sm:col-span-2 lg:col-span-2">
             <div className="relative">
-              <Search
+              <AppIcon name="search"
                 aria-hidden="true"
                 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400"
               />
@@ -148,7 +148,7 @@ export function SuratPusatListPage() {
         />
       ) : filteredItems.length === 0 ? (
         <EmptyState
-          icon={<FileText aria-hidden="true" className="size-6" />}
+          icon={<AppIcon name="document" aria-hidden="true" className="size-6" />}
           title="Tidak ada permohonan surat"
           description={
             hasFilter

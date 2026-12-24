@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
+import { AppIcon } from '@/components/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { CheckCircle2 } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { useParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -182,7 +182,7 @@ export function BansosWargaDetailPage() {
           {item.status === 'tersalurkan' && (
             <Card className="border-teal-200 bg-teal-50/40 p-5 sm:p-6">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
+                <AppIcon name="check-circle" className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
                 <div className="space-y-1">
                   <p className="text-xs font-bold uppercase tracking-wider text-teal-800">
                     Bantuan Tersalurkan

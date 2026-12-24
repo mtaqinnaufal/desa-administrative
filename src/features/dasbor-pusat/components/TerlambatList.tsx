@@ -1,5 +1,5 @@
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { AppIcon } from '@/components/icons'
 import { Card } from '@/components/ui'
 import { EmptyState, SlaBadge, StatusBadge } from '@/components/workflow'
 import { formatTanggalJam } from '@/lib/format'
@@ -24,7 +24,7 @@ export function TerlambatList({ items }: TerlambatListProps) {
 
       {items.length === 0 ? (
         <EmptyState
-          icon={<CheckCircle2 aria-hidden="true" className="size-6 text-emerald-700" />}
+          icon={<AppIcon name="check-circle" aria-hidden="true" className="size-6 text-emerald-700" />}
           title="Tidak ada pengajuan terlambat"
           description="Seluruh pengajuan aktif saat ini berada dalam batas waktu SLA."
         />
@@ -48,7 +48,7 @@ export function TerlambatList({ items }: TerlambatListProps) {
                   </div>
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800 group-hover:underline">
                     Tinjau
-                    <ArrowRight aria-hidden="true" className="size-3.5" />
+                    <AppIcon name="arrow-right" aria-hidden="true" className="size-3.5" />
                   </span>
                 </div>
 

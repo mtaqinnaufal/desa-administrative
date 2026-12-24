@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ChevronRight, LogOut, Menu, X } from 'lucide-react'
 import { BrandMark } from '@/components/brand'
 import { ConfirmDialog } from '@/components/ui'
 import { cn } from '@/components/ui/utils'
 import { useAuth } from '@/lib/auth'
 import type { UserRole } from '@/types/domain'
 import { NAV_BY_ROLE } from '@/app/navigation'
+import { AppIcon } from '@/components/icons'
 
 const roleLabels: Record<UserRole, string> = {
   warga: 'Warga', admin_rt: 'Admin RT', admin_rw: 'Admin RW', admin_pusat: 'Admin Pusat',
@@ -102,7 +102,7 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
           </Link>
 
           <nav aria-label="Navigasi utama" className="ml-auto hidden items-center gap-0.5 lg:flex">
-            {nav.map(({ to, label, icon: Icon, end }) => (
+            {nav.map(({ to, label, icon, end }) => (
               <NavLink
                 key={to}
                 to={to}
@@ -116,7 +116,7 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
               >
                 {({ isActive }) => (
                   <>
-                    {Icon && <Icon aria-hidden="true" className="hidden size-4 shrink-0 xl:block" />}
+                    {icon && <AppIcon name={icon} className="hidden size-4 shrink-0 xl:block" />}
                     <span aria-current={isActive ? 'page' : undefined}>{label}</span>
                   </>
                 )}
@@ -131,7 +131,7 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
               className="hidden min-h-11 items-center gap-2 rounded-xl border border-plum-200 bg-white/80 px-3.5 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800 lg:inline-flex"
               onClick={() => setConfirmOpen(true)}
             >
-              <LogOut aria-hidden="true" className="size-4" />
+              <AppIcon name="log-out" aria-hidden="true" className="size-4" />
               Keluar
             </button>
             <button
@@ -143,7 +143,7 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
               aria-controls="mobile-navigation"
               onClick={() => setOpenMenuPath((current) => (current === location.pathname ? null : location.pathname))}
             >
-              {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+              {menuOpen ? <AppIcon name="close" aria-hidden="true" /> : <AppIcon name="menu" aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -168,7 +168,7 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
           <div className="mx-auto grid max-w-screen-2xl gap-3">
             {profileSummary(true)}
             <div className="grid gap-1">
-              {nav.map(({ to, label, icon: Icon, end }, index) => (
+              {nav.map(({ to, label, icon, end }, index) => (
                 <NavLink
                   key={to}
                   to={to}
@@ -185,10 +185,10 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
                   {({ isActive }) => (
                     <>
                       <span className="inline-flex items-center gap-3">
-                        {Icon && <Icon aria-hidden="true" className="size-5 shrink-0" />}
+                        {icon && <AppIcon name={icon} className="size-5 shrink-0" />}
                         <span aria-current={isActive ? 'page' : undefined}>{label}</span>
                       </span>
-                      <ChevronRight aria-hidden="true" className="size-4 opacity-60" />
+                      <AppIcon name="chevron-right" aria-hidden="true" className="size-4 opacity-60" />
                     </>
                   )}
                 </NavLink>
@@ -199,7 +199,7 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-plum-200 bg-white px-4 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
               onClick={() => { closeMenu(); setConfirmOpen(true) }}
             >
-              <LogOut aria-hidden="true" className="size-4" />
+              <AppIcon name="log-out" aria-hidden="true" className="size-4" />
               Keluar
             </button>
           </div>

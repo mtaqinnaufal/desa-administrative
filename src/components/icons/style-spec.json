@@ -1,0 +1,16 @@
+{
+  "name": "ladesa-desa-icons",
+  "preset": "clean",
+  "grid": 24,
+  "strokeWidth": 1.6,
+  "strokeLinecap": "round",
+  "strokeLinejoin": "round",
+  "cornerRadius": 2,
+  "padding": 2,
+  "opticalBalance": true,
+  "iconCount": 74,
+  "icons": [
+    "activity", "alert", "arrow-left", "arrow-right", "arrow-up-right", "badge-check", "calendar", "check", "check-circle", "chevron-down", "chevron-right", "circle", "clock", "close", "document", "download", "edit", "external-link", "file-check", "file-warning", "fingerprint", "history", "home", "image-plus", "inbox", "info", "landmark", "loader", "lock", "log-out", "map-pin", "menu", "package", "printer", "qr-code", "refresh", "search", "shield-alert", "shield-check", "timer", "trash", "users", "user", "warning", "heart-hands", "megaphone", "tent", "armchair", "cooking-pot", "dumbbell", "speaker", "phone", "mail", "clipboard-check", "hourglass", "layers", "percent", "door-open", "mail-check", "calendar-check", "window", "plus", "archive", "clipboard-list", "bell", "arrow-down", "image", "user-check", "send", "file-plus", "message-circle", "map", "ban", "circle-alert", "shield"
+  ],
+  "generated": "2026-12-24"
+}
