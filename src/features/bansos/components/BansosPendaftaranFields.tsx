@@ -1,9 +1,10 @@
-import type { FieldErrors, UseFormRegister, UseFormWatch } from 'react-hook-form'
+import { Controller, type Control, type FieldErrors, type UseFormRegister, type UseFormWatch } from 'react-hook-form'
 import { Alert, Field, Input, Textarea } from '@/components/ui'
 import { formatRupiah } from '@/lib/format'
 import type { BansosPendaftaranFormValues } from '../schema'
 
 interface BansosPendaftaranFieldsProps {
+  control: Control<BansosPendaftaranFormValues>
   register: UseFormRegister<BansosPendaftaranFormValues>
   errors: FieldErrors<BansosPendaftaranFormValues>
   watch: UseFormWatch<BansosPendaftaranFormValues>
@@ -11,6 +12,7 @@ interface BansosPendaftaranFieldsProps {
 }
 
 export function BansosPendaftaranFields({
+  control,
   register,
   errors,
   watch,
@@ -47,14 +49,22 @@ export function BansosPendaftaranFields({
         error={errors.alasan?.message}
         hint={`${alasanValue.trim().length}/1000 karakter (minimal 20 karakter)`}
       >
-        <Textarea
-          id="bansos-alasan"
-          rows={4}
-          maxLength={1000}
-          disabled={disabled}
-          invalid={Boolean(errors.alasan)}
-          placeholder="Jelaskan kondisi dan alasan Anda membutuhkan program bantuan sosial ini…"
-          {...register('alasan')}
+        <Controller
+          name="alasan"
+          control={control}
+          render={({ field }) => (
+            <Textarea
+              id="bansos-alasan"
+              rows={4}
+              maxLength={1000}
+              disabled={disabled}
+              invalid={Boolean(errors.alasan)}
+              placeholder="Jelaskan kondisi dan alasan Anda membutuhkan program bantuan sosial ini…"
+              value={field.value ?? ''}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+            />
+          )}
         />
       </Field>
 
@@ -108,14 +118,22 @@ export function BansosPendaftaranFields({
         error={errors.kondisi_khusus?.message}
         hint="Misalnya lansia sebatang kara, disabilitas, atau kepala keluarga sakit kronis"
       >
-        <Textarea
-          id="bansos-kondisi-khusus"
-          rows={3}
-          maxLength={500}
-          disabled={disabled}
-          invalid={Boolean(errors.kondisi_khusus)}
-          placeholder="Tambahkan keterangan kondisi khusus bila ada…"
-          {...register('kondisi_khusus')}
+        <Controller
+          name="kondisi_khusus"
+          control={control}
+          render={({ field }) => (
+            <Textarea
+              id="bansos-kondisi-khusus"
+              rows={3}
+              maxLength={500}
+              disabled={disabled}
+              invalid={Boolean(errors.kondisi_khusus)}
+              placeholder="Tambahkan keterangan kondisi khusus bila ada…"
+              value={field.value ?? ''}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+            />
+          )}
         />
       </Field>
     </div>

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { CheckCircle2, Users } from 'lucide-react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { Link, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Alert, Badge, Button, Card, Field, Input, Skeleton, Textarea } from '@/components/ui'
@@ -74,6 +74,7 @@ export function BansosAdminDetailPage() {
   const penyaluranSchema = useMemo(() => createCatatPenyaluranSchema(today), [today])
 
   const {
+    control,
     register,
     handleSubmit,
     formState: { errors },
@@ -222,14 +223,22 @@ export function BansosAdminDetailPage() {
                   htmlFor="penyaluran-catatan"
                   error={errors.catatan?.message}
                 >
-                  <Textarea
-                    id="penyaluran-catatan"
-                    rows={3}
-                    maxLength={500}
-                    disabled={penyaluranMutation.isPending}
-                    invalid={Boolean(errors.catatan)}
-                    placeholder="Contoh: Diserahkan langsung di balai desa kepada pemohon."
-                    {...register('catatan')}
+                  <Controller
+                    name="catatan"
+                    control={control}
+                    render={({ field }) => (
+                      <Textarea
+                        id="penyaluran-catatan"
+                        rows={3}
+                        maxLength={500}
+                        disabled={penyaluranMutation.isPending}
+                        invalid={Boolean(errors.catatan)}
+                        placeholder="Contoh: Diserahkan langsung di balai desa kepada pemohon."
+                        value={field.value ?? ''}
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                      />
+                    )}
                   />
                 </Field>
                 <div aria-live="polite">

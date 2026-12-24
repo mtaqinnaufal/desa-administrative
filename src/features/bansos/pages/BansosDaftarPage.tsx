@@ -53,6 +53,7 @@ export function BansosDaftarPage() {
   }, [program])
 
   const {
+    control,
     register,
     handleSubmit,
     watch,
@@ -182,6 +183,7 @@ export function BansosDaftarPage() {
                   noValidate
                 >
                   <BansosPendaftaranFields
+                    control={control}
                     register={register}
                     errors={errors}
                     watch={watch}
