@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
+import { AppIcon } from '@/components/icons'
 import { Link } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
-
 export interface PageHeaderProps {
   title: string
   description?: string
@@ -18,7 +17,7 @@ export function PageHeader({ title, description, backTo, actions }: PageHeaderPr
             to={backTo}
             className="mb-2.5 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-plum-800 transition-colors hover:text-plum-950 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
           >
-            <ArrowLeft aria-hidden="true" className="size-4" />
+            <AppIcon name="arrow-left" aria-hidden="true" className="size-4" />
             Kembali
           </Link>
         )}

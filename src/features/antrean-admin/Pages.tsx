@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
+import { AppIcon } from '@/components/icons'
+import type { IconName } from '@/components/icons'
+
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, ArrowUpRight, FileText, HandCoins, MessageSquareWarning, PackageOpen, Search } from 'lucide-react'
 import { useAuth } from '@/lib/auth'
 import { Badge, Card, Input, Select, Skeleton } from '@/components/ui'
 import { EmptyState, ErrorState, PageHeader, SlaBadge, StatCard, StatusBadge } from '@/components/workflow'
@@ -12,7 +14,7 @@ import type { JenisLayanan, StatusLayanan } from '@/types/domain'
 import { ANTREAN_MODULES, detailPath, fetchAntrean, fetchStatistikWilayah, type AntreanItem } from './data'
 
 const MODULE_NAMES: Record<JenisLayanan, string> = { surat: 'Surat', pengaduan: 'Pengaduan', bansos: 'Bansos', aset: 'Aset' }
-const MODULE_ICONS: Record<JenisLayanan, typeof FileText> = { surat: FileText, pengaduan: MessageSquareWarning, bansos: HandCoins, aset: PackageOpen }
+const MODULE_ICONS: Record<JenisLayanan, IconName> = { surat: 'document', pengaduan: 'megaphone', bansos: 'heart-hands', aset: 'package' }
 const MODULE_TINTS: Record<JenisLayanan, string> = {
   surat: 'bg-plum-50 text-plum-700',
   pengaduan: 'bg-amber-50 text-amber-800',
@@ -43,7 +45,7 @@ function RequestCard({ item }: { item: AntreanItem }) {
           className="inline-flex min-h-9 items-center justify-center gap-2 rounded-xl border border-plum-200 bg-white px-3.5 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
           to={detailPath(item)}
         >
-          Buka detail <ArrowUpRight aria-hidden="true" className="size-4" />
+          Buka detail <AppIcon name="arrow-up-right" aria-hidden="true" className="size-4" />
         </Link>
       </div>
     </Card>
@@ -75,7 +77,7 @@ export function DasborWilayahPage() {
             to="/admin/antrean"
           >
             Buka antrean
-            <ArrowRight aria-hidden="true" className="size-4" />
+            <AppIcon name="arrow-right" aria-hidden="true" className="size-4" />
           </Link>
         }
       />
@@ -94,12 +96,12 @@ export function DasborWilayahPage() {
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ANTREAN_MODULES.map((modul) => {
-            const Icon = MODULE_ICONS[modul]
+            const icon = MODULE_ICONS[modul]
             return (
               <Card key={modul} className="group flex items-center justify-between gap-4 p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-plum-200">
                 <div className="flex items-center gap-3">
                   <span className={`inline-flex size-11 items-center justify-center rounded-2xl ${MODULE_TINTS[modul]}`}>
-                    <Icon aria-hidden="true" className="size-5" />
+                    <AppIcon name={icon} className="size-5" />
                   </span>
                   <div>
                     <p className="font-semibold text-plum-950">{MODULE_NAMES[modul]}</p>
@@ -117,7 +119,7 @@ export function DasborWilayahPage() {
         className="inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-xl border border-plum-200 bg-white px-5 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
         to="/admin/antrean"
       >
-        Lihat semua pengajuan menunggu <ArrowUpRight aria-hidden="true" className="size-4" />
+        Lihat semua pengajuan menunggu <AppIcon name="arrow-up-right" aria-hidden="true" className="size-4" />
       </Link>
     </div>
   )
@@ -152,7 +154,7 @@ export function AntreanWilayahPage() {
         <div>
           <label htmlFor="wilayah-search" className="mb-1.5 block text-sm font-semibold text-plum-900">Cari pemohon atau resi</label>
           <div className="relative">
-            <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+            <AppIcon name="search" aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
             <Input id="wilayah-search" className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Nama atau LDS-." />
           </div>
         </div>
@@ -240,7 +242,7 @@ export function AntreanPusatPage() {
         <div>
           <label htmlFor="pusat-search" className="mb-1.5 block text-sm font-semibold text-plum-900">Cari pemohon atau resi</label>
           <div className="relative">
-            <Search aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+            <AppIcon name="search" aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
             <Input id="pusat-search" className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Nama atau LDS-." />
           </div>
         </div>

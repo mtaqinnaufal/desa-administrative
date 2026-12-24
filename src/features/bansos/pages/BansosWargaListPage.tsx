@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
+import { AppIcon } from '@/components/icons'
 import { useQuery } from '@tanstack/react-query'
-import { Calendar, CheckCircle2, FileCheck2, Lock, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button, Card, Skeleton } from '@/components/ui'
 import { EmptyState, ErrorState, PageHeader, SlaBadge, StatusBadge } from '@/components/workflow'
@@ -155,14 +155,14 @@ export function BansosWargaListPage() {
 
                     <div className="grid gap-2 rounded-xl bg-slate-50 p-3.5 text-xs text-slate-700">
                       <div className="flex items-center gap-2">
-                        <Calendar className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+                        <AppIcon name="calendar" className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
                         <span>
                           Periode: {formatTanggal(program.periode_mulai)} –{' '}
                           {formatTanggal(program.periode_selesai)}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Users className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+                        <AppIcon name="users" className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
                         <span>
                           Kuota terisi:{' '}
                           <strong className="text-slate-900">
@@ -200,12 +200,12 @@ export function BansosWargaListPage() {
                     {existing ? (
                       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <span className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-800">
-                          <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                          <AppIcon name="check-circle" className="h-4 w-4" aria-hidden="true" />
                           Anda sudah terdaftar
                         </span>
                         <Link to={`/app/bansos/pengajuan/${existing.id}`}>
                           <Button variant="outline" size="sm">
-                            <FileCheck2 className="h-4 w-4" aria-hidden="true" />
+                            <AppIcon name="file-check" className="h-4 w-4" aria-hidden="true" />
                             Lihat Pendaftaran
                           </Button>
                         </Link>
@@ -217,7 +217,7 @@ export function BansosWargaListPage() {
                     ) : (
                       <div className="space-y-2">
                         <Button variant="outline" className="w-full" disabled>
-                          <Lock className="h-4 w-4" aria-hidden="true" />
+                          <AppIcon name="lock" className="h-4 w-4" aria-hidden="true" />
                           Tidak Dapat Mendaftar
                         </Button>
                         {reason && <p className="text-xs text-slate-600">{reason}</p>}

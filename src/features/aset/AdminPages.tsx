@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
+import { AppIcon } from '@/components/icons'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
-import { Search } from 'lucide-react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 import type { Aset, AsetKategori, AsetKondisi, PeminjamanAset, StatusAset } from '@/types/domain'
@@ -144,7 +144,7 @@ export function AsetPusatPage() {
     </section>
     <section className="grid gap-4">
       <PageHeader title="Semua peminjaman" description="Cari berdasarkan kode resi, pemohon, atau nama aset. Peminjaman terlambat dihitung dari tanggal selesai (WIB)." />
-      <Card className="grid gap-4 p-4 sm:grid-cols-[minmax(0,1fr)_16rem] sm:p-5"><Field label="Cari peminjaman"><span className="relative"><Search aria-hidden="true" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" /><Input className="pl-9" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Nama, aset, atau LDS-ASET…" /></span></Field><Field label="Status"><Select value={status} onChange={(event) => setStatus(event.target.value as StatusAset | '')} placeholder="Semua status" options={statuses.map((value) => ({ value, label: statusLabels[value] }))} /></Field></Card>
+      <Card className="grid gap-4 p-4 sm:grid-cols-[minmax(0,1fr)_16rem] sm:p-5"><Field label="Cari peminjaman"><span className="relative"><AppIcon name="search" aria-hidden="true" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" /><Input className="pl-9" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Nama, aset, atau LDS-ASET…" /></span></Field><Field label="Status"><Select value={status} onChange={(event) => setStatus(event.target.value as StatusAset | '')} placeholder="Semua status" options={statuses.map((value) => ({ value, label: statusLabels[value] }))} /></Field></Card>
       {loansQuery.isPending ? <LoadingCards label="Memuat peminjaman" /> : loansQuery.isError ? <ErrorState title="Daftar peminjaman belum dapat dimuat" message={extractErrorMessage(loansQuery.error)} onRetry={() => void loansQuery.refetch()} /> : filteredLoans.length === 0 ? <EmptyState title="Tidak ada peminjaman" description="Belum ada data yang sesuai dengan filter dan pencarian." /> : <div className="grid gap-3">{filteredLoans.map((item) => <LoanCard key={item.id} item={item} onPickup={() => fastPickup.mutate(item.id)} pickupLoading={fastPickup.isPending} onReturn={() => { setFastReturn(item); setFastCatatan(''); setFastError('') }} />)}</div>}
     </section>
     <AsetFormDialog key={editKey} open={formOpen} onOpenChange={setFormOpen} aset={editing} />

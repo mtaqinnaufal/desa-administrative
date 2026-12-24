@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
+import { AppIcon } from '@/components/icons'
 import { Link } from 'react-router-dom'
-import { Search } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import type { Pengaduan, StatusPengaduan } from '@/types/domain'
 import { Alert, Card, Field, Input, Select } from '@/components/ui'
@@ -37,7 +37,7 @@ export function AdminPengaduanListPage() {
   return <div className="grid gap-6">
     <PageHeader title="Semua pengaduan" description="Cari dan tinjau pengaduan warga beserta status tindak lanjutnya." />
     <Card className="grid gap-4 p-4 sm:grid-cols-3 sm:p-5">
-      <Field label="Cari judul atau kode resi"><span className="relative"><Search aria-hidden="true" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" /><Input className="pl-9" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Contoh: LDS-ADU atau jalan" /></span></Field>
+      <Field label="Cari judul atau kode resi"><span className="relative"><AppIcon name="search" aria-hidden="true" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" /><Input className="pl-9" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Contoh: LDS-ADU atau jalan" /></span></Field>
       <Field label="Status"><Select value={status} onChange={(event) => setStatus(event.target.value)} placeholder="Semua status" options={STATUS.map((value) => ({ value, label: STATUS_LABEL[value] }))} /></Field>
       <Field label="Kategori"><Select value={kategori} onChange={(event) => setKategori(event.target.value)} placeholder="Semua kategori" options={PENGADUAN_KATEGORI.map((value) => ({ value, label: value }))} /></Field>
     </Card>

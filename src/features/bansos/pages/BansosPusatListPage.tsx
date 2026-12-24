@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
+import { AppIcon } from '@/components/icons'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Calendar, Edit3, Lock, Plus, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Button, Card, ConfirmDialog, Skeleton } from '@/components/ui'
@@ -92,7 +92,7 @@ export function BansosPusatListPage() {
               setFormOpen(true)
             }}
           >
-            <Plus className="h-4 w-4" aria-hidden="true" />
+            <AppIcon name="plus" className="h-4 w-4" aria-hidden="true" />
             Buat Program
           </Button>
         }
@@ -122,7 +122,7 @@ export function BansosPusatListPage() {
                 setFormOpen(true)
               }}
             >
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <AppIcon name="plus" className="h-4 w-4" aria-hidden="true" />
               Buat Program
             </Button>
           }
@@ -147,7 +147,7 @@ export function BansosPusatListPage() {
                       <span className={`border-l-2 py-1 pl-3 text-sm font-semibold ${program.dibuka ? 'border-emerald-700 text-emerald-800' : 'border-slate-400 text-slate-600'}`}>
                         {program.dibuka ? 'Pendaftaran dibuka' : 'Pendaftaran ditutup'}
                       </span>
-                      {locked && <span className="inline-flex items-center gap-1.5 text-xs text-slate-500"><Lock className="h-3 w-3" aria-hidden="true" />Data inti terkunci</span>}
+                      {locked && <span className="inline-flex items-center gap-1.5 text-xs text-slate-500"><AppIcon name="lock" className="h-3 w-3" aria-hidden="true" />Data inti terkunci</span>}
                     </div>
 
                     <h2 className="text-lg font-bold text-slate-950">{program.nama}</h2>
@@ -155,12 +155,12 @@ export function BansosPusatListPage() {
 
                     <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-xs text-slate-600">
                       <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                        <AppIcon name="calendar" className="h-4 w-4 text-slate-400" aria-hidden="true" />
                         {formatTanggal(program.periode_mulai)} –{' '}
                         {formatTanggal(program.periode_selesai)}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Users className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                        <AppIcon name="users" className="h-4 w-4 text-slate-400" aria-hidden="true" />
                         Kuota terisi:{' '}
                         <strong className="text-slate-900">
                           {formatAngka(program.terisi)} / {formatAngka(program.kuota)}
@@ -206,7 +206,7 @@ export function BansosPusatListPage() {
                         setFormOpen(true)
                       }}
                     >
-                      <Edit3 className="h-4 w-4" aria-hidden="true" />
+                      <AppIcon name="edit" className="h-4 w-4" aria-hidden="true" />
                       {locked ? 'Ubah (Terkunci)' : 'Ubah'}
                     </Button>
 

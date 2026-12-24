@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { AppIcon } from '@/components/icons'
 import { cn } from './utils'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -32,7 +32,7 @@ export function Button({ variant = 'primary', size = 'md', loading = false, disa
         className,
       )}
     >
-      {loading && <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />}
+      {loading && <AppIcon name="loader" aria-hidden="true" className="size-4 animate-spin" />}
       {children}
     </button>
   )

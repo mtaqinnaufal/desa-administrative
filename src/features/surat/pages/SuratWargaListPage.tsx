@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { FileText, Plus } from 'lucide-react'
+import { AppIcon } from '@/components/icons'
 import { Link } from 'react-router-dom'
 import { Button, Card, Skeleton } from '@/components/ui'
 import { EmptyState, ErrorState, PageHeader, SlaBadge, StatusBadge } from '@/components/workflow'
@@ -26,7 +26,7 @@ export function SuratWargaListPage() {
         actions={
           <Link to="/app/surat/baru">
             <Button>
-              <Plus aria-hidden="true" className="size-4" />
+              <AppIcon name="plus" aria-hidden="true" className="size-4" />
               Ajukan Surat
             </Button>
           </Link>
@@ -46,7 +46,7 @@ export function SuratWargaListPage() {
         />
       ) : !query.data || query.data.length === 0 ? (
         <EmptyState
-          icon={<FileText aria-hidden="true" className="size-6" />}
+          icon={<AppIcon name="document" aria-hidden="true" className="size-6" />}
           title="Belum ada permohonan surat"
           description="Anda belum pernah mengajukan surat keterangan. Mulai pengajuan baru sesuai kebutuhan Anda."
           action={

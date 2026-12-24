@@ -2,24 +2,6 @@ import { useState } from 'react'
 import type { CSSProperties, FormEvent, ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import {
-  ArrowRight,
-  Armchair,
-  BadgeCheck,
-  CheckCircle2,
-  Clock3,
-  CookingPot,
-  Dumbbell,
-  FileText,
-  HandHeart,
-  Megaphone,
-  PackageOpen,
-  Search,
-  ShieldCheck,
-  Speaker,
-  Tent,
-  Timer,
-} from 'lucide-react'
 import { Alert, Button, Card, Input, Reveal, ScrollRail, Skeleton } from '@/components/ui'
 import { BrandMark } from '@/components/brand'
 import { EmptyState, ErrorState, PageHeader, StatusBadge, Timeline } from '@/components/workflow'
@@ -29,9 +11,11 @@ import { formatAngka, formatJam, formatPersen, formatTanggal } from '@/lib/forma
 import { STATUS_LABEL } from '@/lib/status'
 import type { JenisLayanan } from '@/types/domain'
 import { fetchAsetPublik, fetchLayananPublik, fetchProgramPublik, fetchStatistikPublik, lacakPengajuan } from './data'
+import { AppIcon } from '@/components/icons'
+import type { IconName } from '@/components/icons'
 
 const MODUL_LABEL: Record<JenisLayanan, string> = { surat: 'Surat', pengaduan: 'Pengaduan', bansos: 'Bantuan sosial', aset: 'Peminjaman aset' }
-const MODUL_ICON = { surat: FileText, pengaduan: Megaphone, bansos: HandHeart, aset: PackageOpen }
+const MODUL_ICON: Record<JenisLayanan, IconName> = { surat: 'document', pengaduan: 'megaphone', bansos: 'heart-hands', aset: 'package' }
 const MODUL_TINT = [
   'bg-plum-50 text-plum-700 group-hover:bg-plum-100',
   'bg-amber-50 text-amber-800 group-hover:bg-amber-100',
@@ -56,12 +40,12 @@ function SectionHeading({ id, title, description, action }: { id?: string; title
 }
 
 function asetIcon(kategori: string) {
-  if (kategori.includes('Tenda')) return Tent
-  if (kategori.includes('Furnitur')) return Armchair
-  if (kategori.includes('Elektronik')) return Speaker
-  if (kategori.includes('Masak')) return CookingPot
-  if (kategori.includes('Olahraga')) return Dumbbell
-  return PackageOpen
+  if (kategori.includes('Tenda')) return 'tent'
+  if (kategori.includes('Furnitur')) return 'armchair'
+  if (kategori.includes('Elektronik')) return 'speaker'
+  if (kategori.includes('Masak')) return 'cooking-pot'
+  if (kategori.includes('Olahraga')) return 'dumbbell'
+  return 'package'
 }
 
 function Hero({ subtitle }: { subtitle: string }) {
@@ -74,7 +58,7 @@ function Hero({ subtitle }: { subtitle: string }) {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-300">
             Desa Sumbermakmur · Sukamaju · Cendana
           </p>
-          <h1 className="mt-4 font-display text-[2.45rem] leading-[0.97] font-extrabold tracking-[-0.038em] text-white sm:text-6xl lg:text-[4.15rem]">
+          <h1 className="mt-4 font-sans text-[2.45rem] leading-[1.03] font-bold tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.15rem]">
             Layanan desa,{' '}
             <span className="relative inline-block text-amber-300">
               lebih dekat
@@ -89,38 +73,38 @@ function Hero({ subtitle }: { subtitle: string }) {
               className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 text-sm font-bold text-plum-950 transition-[background-color,transform] duration-200 hover:bg-amber-300 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-amber-200"
             >
               Ajukan layanan
-              <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <AppIcon name="arrow-right" aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
             <Link
               to="/lacak"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-amber-200"
             >
-              <Search aria-hidden="true" className="size-4" />
+              <AppIcon name="search" aria-hidden="true" className="size-4" />
               Lacak pengajuan
             </Link>
           </div>
           <dl className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm text-plum-100">
             <div className="flex items-center gap-2">
-              <BadgeCheck aria-hidden="true" className="size-4 shrink-0 text-amber-300" />
+              <AppIcon name="badge-check" className="size-4 shrink-0 text-amber-300" />
               <dt className="sr-only">Alur persetujuan</dt>
               <dd>Alur RT → RW → Pusat</dd>
             </div>
             <div className="flex items-center gap-2">
-              <ShieldCheck aria-hidden="true" className="size-4 shrink-0 text-amber-300" />
+              <AppIcon name="shield-check" aria-hidden="true" className="size-4 shrink-0 text-amber-300" />
               <dt className="sr-only">Privasi</dt>
               <dd>Data pribadi terlindungi</dd>
             </div>
             <div className="flex items-center gap-2">
-              <Clock3 aria-hidden="true" className="size-4 shrink-0 text-amber-300" />
+              <AppIcon name="clock" aria-hidden="true" className="size-4 shrink-0 text-amber-300" />
               <dt className="sr-only">SLA</dt>
               <dd>Target SLA jelas</dd>
             </div>
           </dl>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[24rem]" aria-hidden="true">
+        <div className="relative mx-auto w-full max-w-[29rem] lg:scale-[1.08]" aria-hidden="true">
           <div className="rounded-2xl border border-white/10 bg-plum-950/35 p-4 sm:p-5">
-            <div className="rounded-xl border border-plum-100 bg-[#fffdf9] p-5 text-plum-950 shadow-[0_24px_60px_-32px_rgb(0_0_0/70%)] sm:p-6">
+            <div className="rounded-xl border border-plum-100 bg-[#fffdf9] p-6 text-plum-950 shadow-[0_24px_60px_-32px_rgb(0_0_0/70%)] sm:p-7">
               <div className="flex items-center gap-2.5">
                 <BrandMark className="size-8 rounded-lg" />
                 <div className="min-w-0 leading-tight">
@@ -144,7 +128,7 @@ function Hero({ subtitle }: { subtitle: string }) {
                 <div className="flex justify-between gap-3">
                   <dt className="text-slate-500">Status</dt>
                   <dd className="inline-flex items-center gap-1 font-semibold text-emerald-800">
-                    <CheckCircle2 className="size-3.5" /> Disetujui
+                    <AppIcon name="check-circle" className="size-3.5" /> Disetujui
                   </dd>
                 </div>
               </dl>
@@ -188,7 +172,7 @@ export function BerandaPublik() {
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-plum-200 bg-white px-4 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
               >
                 Pelajari semua layanan
-                <ArrowRight aria-hidden="true" className="size-4" />
+                <AppIcon name="arrow-right" aria-hidden="true" className="size-4" />
               </Link>
             }
           />
@@ -201,7 +185,7 @@ export function BerandaPublik() {
           ) : (
             <ScrollRail label="daftar layanan warga">
               {layanan.data.layanan.map((item, index) => {
-                const Icon = MODUL_ICON[item.kode]
+                const icon = MODUL_ICON[item.kode]
                 return (
                   <Card
                     key={item.kode}
@@ -209,7 +193,7 @@ export function BerandaPublik() {
                    className="animate-rise group flex w-[min(82vw,22rem)] shrink-0 snap-start flex-col p-6 transition-[border-color,transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-plum-200 hover:shadow-[var(--shadow-float)]"
                   >
                     <span className={cn('inline-flex size-10 items-center justify-center border-l-2 pl-2 transition-colors duration-300', MODUL_TINT[index % MODUL_TINT.length])}>
-                      <Icon aria-hidden="true" className="size-5" />
+                      <AppIcon name={icon} className="size-5" />
                     </span>
                     <h3 className="mt-4 text-lg font-bold text-plum-950">{item.nama}</h3>
                     <p className="mt-1.5 text-sm leading-6 text-slate-600">{item.deskripsi}</p>
@@ -251,13 +235,13 @@ export function BerandaPublik() {
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                       <dt className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-plum-200">
-                        <Timer aria-hidden="true" className="size-3.5 text-amber-300" /> Rata-rata proses
+                        <AppIcon name="timer" aria-hidden="true" className="size-3.5 text-amber-300" /> Rata-rata proses
                       </dt>
                       <dd className="mt-1.5 font-display text-3xl font-extrabold tabular-nums tracking-tight text-white">{formatJam(stats.data.rata_rata_jam)}</dd>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                       <dt className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-plum-200">
-                        <CheckCircle2 aria-hidden="true" className="size-3.5 text-amber-300" /> Tingkat persetujuan
+                        <AppIcon name="check-circle" aria-hidden="true" className="size-3.5 text-amber-300" /> Tingkat persetujuan
                       </dt>
                       <dd className="mt-1.5 font-display text-3xl font-extrabold tabular-nums tracking-tight text-white">{formatPersen(stats.data.tingkat_persetujuan)}</dd>
                     </div>
@@ -324,7 +308,7 @@ export function BerandaPublik() {
               className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-plum-200 bg-white px-4 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
             >
               Semua program
-              <ArrowRight aria-hidden="true" className="size-4" />
+              <AppIcon name="arrow-right" aria-hidden="true" className="size-4" />
             </Link>
           }
         />
@@ -378,7 +362,7 @@ export function BerandaPublik() {
               className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-plum-200 bg-white px-4 text-sm font-semibold text-plum-800 transition-colors hover:border-plum-300 hover:bg-plum-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
             >
               Lihat katalog aset
-              <ArrowRight aria-hidden="true" className="size-4" />
+              <AppIcon name="arrow-right" aria-hidden="true" className="size-4" />
             </Link>
           }
         />
@@ -391,14 +375,14 @@ export function BerandaPublik() {
         ) : (
           <div className="overflow-hidden rounded-2xl border border-plum-100 bg-white">
             {assets.data.slice(0, 3).map((asset, index) => {
-              const Icon = asetIcon(asset.kategori)
+              const icon = asetIcon(asset.kategori)
               return (
                 <article
                   key={asset.id}
                   className={cn('group grid gap-4 p-5 transition-colors hover:bg-plum-50/50 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center', index > 0 && 'border-t border-plum-100')}
                 >
                    <span className="inline-flex size-10 items-center justify-center border-l-2 border-amber-700 pl-2 text-amber-900">
-                    <Icon aria-hidden="true" className="size-5" />
+                     <AppIcon name={icon} className="size-5" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-[0.1em] text-plum-600">{asset.kategori}</p>
@@ -455,11 +439,11 @@ export function LayananPublikPage() {
       <section aria-label="Jenis layanan">
         <div className="grid gap-4 sm:grid-cols-2">
           {data.layanan.map((item, index) => {
-            const Icon = MODUL_ICON[item.kode]
+            const icon = MODUL_ICON[item.kode]
             return (
               <Card key={item.kode} className="group grid grid-cols-[auto_minmax(0,1fr)] gap-4 p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-plum-200 sm:p-6">
                 <span className={cn('inline-flex size-12 items-center justify-center rounded-2xl', MODUL_TINT[index % MODUL_TINT.length])}>
-                  <Icon aria-hidden="true" className="size-5" />
+                  <AppIcon name={icon} className="size-5" />
                 </span>
                 <div>
                   <h2 className="text-xl font-bold text-plum-950">{item.nama}</h2>
@@ -486,7 +470,7 @@ export function LayananPublikPage() {
               <ul className="mt-2 grid gap-2 text-sm text-slate-700">
                 {surat.persyaratan.map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-700" />
+                    <AppIcon name="check-circle" aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-700" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -512,7 +496,7 @@ export function LayananPublikPage() {
                 ))}
               </ol>
               <p className="mt-5 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/80 p-3.5 text-sm leading-6 text-amber-950">
-                <Clock3 aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                <AppIcon name="clock" aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
                 <span>Target waktu: RT {data.sla.rt} jam, RW {data.sla.rw} jam, Admin Pusat {data.sla.pusat} jam.</span>
               </p>
             </div>
@@ -521,7 +505,7 @@ export function LayananPublikPage() {
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800 lg:self-start"
             >
               Masuk untuk mengajukan layanan
-              <ArrowRight aria-hidden="true" className="size-4" />
+              <AppIcon name="arrow-right" aria-hidden="true" className="size-4" />
             </Link>
           </div>
         </Card>
@@ -571,7 +555,7 @@ export function BansosPublikPage() {
               <ul className="mt-2.5 grid gap-2 text-sm text-slate-700">
                 {p.syarat.map((s) => (
                   <li key={s} className="flex items-start gap-2">
-                    <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-700" />
+                    <AppIcon name="check-circle" aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-700" />
                     <span>{s}</span>
                   </li>
                 ))}
@@ -581,7 +565,7 @@ export function BansosPublikPage() {
                 className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
               >
                 {p.dibuka ? 'Masuk untuk mendaftar' : 'Masuk ke portal warga'}
-                <ArrowRight aria-hidden="true" className="size-4" />
+                <AppIcon name="arrow-right" aria-hidden="true" className="size-4" />
               </Link>
             </Card>
           ))}
@@ -606,12 +590,12 @@ export function AsetPublikPage() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {query.data.map((aset) => {
-            const Icon = asetIcon(aset.kategori)
+             const icon = asetIcon(aset.kategori)
             return (
               <Card key={aset.id} className="group flex flex-col p-5 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-plum-200">
                 <div className="flex items-start justify-between gap-3">
                   <span className="inline-flex size-10 items-center justify-center border-l-2 border-plum-700 pl-2 text-plum-800">
-                    <Icon aria-hidden="true" className="size-5" />
+                     <AppIcon name={icon} className="size-5" />
                   </span>
                   <span className="max-w-[65%] text-right text-sm text-slate-600">{aset.kategori}</span>
                 </div>
@@ -637,7 +621,7 @@ export function AsetPublikPage() {
         className="inline-flex min-h-11 w-fit items-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
       >
         Masuk untuk mengajukan peminjaman
-        <ArrowRight aria-hidden="true" className="size-4" />
+        <AppIcon name="arrow-right" aria-hidden="true" className="size-4" />
       </Link>
     </div>
   )
@@ -704,7 +688,7 @@ export function LacakPublikPage() {
         <form onSubmit={onSubmit} noValidate className="relative">
           <div className="flex items-center gap-3">
             <span className="inline-flex size-10 items-center justify-center border-l-2 border-plum-700 pl-2 text-plum-800">
-              <Search aria-hidden="true" className="size-5" />
+              <AppIcon name="search" aria-hidden="true" className="size-5" />
             </span>
             <div>
               <label htmlFor="kode-resi" className="block font-display text-lg font-bold text-plum-950">Kode resi</label>
@@ -724,7 +708,7 @@ export function LacakPublikPage() {
               autoComplete="off"
             />
             <Button type="submit" size="lg" className="shrink-0">
-              <Search aria-hidden="true" className="size-4" />
+              <AppIcon name="search" aria-hidden="true" className="size-4" />
               Lacak
             </Button>
           </div>

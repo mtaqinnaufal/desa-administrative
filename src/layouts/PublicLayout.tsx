@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { AppIcon } from '@/components/icons'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ChevronRight, Menu, X } from 'lucide-react'
 import { BrandMark } from '@/components/brand'
 import { cn } from '@/components/ui/utils'
 import { useAuth } from '@/lib/auth'
@@ -87,7 +87,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
             aria-controls="public-mobile-navigation"
             onClick={() => setOpenMenuPath((current) => (current === location.pathname ? null : location.pathname))}
           >
-            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            {menuOpen ? <AppIcon name="close" aria-hidden="true" /> : <AppIcon name="menu" aria-hidden="true" />}
           </button>
         </div>
 
@@ -126,7 +126,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
                 {({ isActive }) => (
                   <>
                     <span aria-current={isActive ? 'page' : undefined}>{label}</span>
-                    <ChevronRight aria-hidden="true" className="size-4 opacity-60" />
+                    <AppIcon name="chevron-right" aria-hidden="true" className="size-4 opacity-60" />
                   </>
                 )}
               </NavLink>

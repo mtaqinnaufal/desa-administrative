@@ -1,5 +1,5 @@
 import type { SelectHTMLAttributes } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { AppIcon } from '@/components/icons'
 import { cn } from './utils'
 import { inputClassName } from './Input'
 
@@ -17,7 +17,7 @@ export function Select({ options, placeholder, invalid, className, ...props }: S
         {placeholder && <option value="">{placeholder}</option>}
         {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
       </select>
-      <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-plum-600" />
+      <AppIcon name="chevron-down" aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-plum-600" />
     </span>
   )
 }

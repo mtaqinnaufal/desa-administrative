@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
+import { AppIcon } from '@/components/icons'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Edit3, Search } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Badge, Button, Card, ConfirmDialog, Field, Input, Select, Skeleton } from '@/components/ui'
@@ -120,7 +120,7 @@ export function BansosPusatProgramDetailPage() {
                 }
                 onClick={() => setEditOpen(true)}
               >
-                <Edit3 className="h-4 w-4" aria-hidden="true" />
+                <AppIcon name="edit" className="h-4 w-4" aria-hidden="true" />
                 {locked ? 'Ubah (Terkunci)' : 'Ubah Program'}
               </Button>
               <Button variant="outline" size="sm" onClick={() => setToggleOpen(true)}>
@@ -179,7 +179,7 @@ export function BansosPusatProgramDetailPage() {
               </Field>
               <Field label="Cari Pendaftar" htmlFor="cari-pendaftar-bansos">
                 <div className="relative">
-                  <Search
+                  <AppIcon name="search"
                     className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
                     aria-hidden="true"
                   />

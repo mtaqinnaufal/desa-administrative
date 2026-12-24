@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+
 import { useQuery } from '@tanstack/react-query'
-import { BadgeCheck, CheckCircle2, QrCode, Search, ShieldAlert, ShieldCheck, X } from 'lucide-react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Alert, Button, Card, Field, Input, Skeleton } from '@/components/ui'
 import { ErrorState, PageHeader } from '@/components/workflow'
@@ -8,6 +8,7 @@ import type { VerifikasiSuratResult } from '@/features/surat/types'
 import { extractErrorMessage } from '@/lib/errors'
 import { formatTanggal } from '@/lib/format'
 import { supabase } from '@/lib/supabase'
+import { AppIcon } from '@/components/icons'
 
 const KODE_VERIFIKASI_REGEX = /^VRF-[A-Z0-9]{4}-[A-Z0-9]{4}$/
 
@@ -36,51 +37,121 @@ export function VerifikasiPage() {
     if (!cameraOpen) return
 
     let active = true
-    const startupTimer = window.setTimeout(() => {
-      if (active && videoRef.current && videoRef.current.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
-        setCameraLoading(false)
-        setCameraError('Tidak ada kamera yang dapat diakses. Periksa izin kamera atau masukkan kode verifikasi secara manual.')
-      }
-    }, 5000)
+    let readerStarted = false
+    let startupTimer: number | undefined
     let reader: { reset: () => void } | null = null
+    let activeControls: { stop: () => void } | null = null
+    const resetStartupTimer = () => {
+      if (startupTimer) window.clearTimeout(startupTimer)
+      startupTimer = window.setTimeout(() => {
+        if (active && !readerStarted) {
+          try {
+            activeControls?.stop()
+          } catch {
+            // Camera permission may have failed before creating controls.
+          }
+          activeControls = null
+          controlsRef.current = null
+          try {
+            reader?.reset()
+          } catch {
+            // QR reader may not have acquired a stream.
+          }
+          readerRef.current = null
+          setCameraLoading(false)
+          setCameraError('Tidak ada kamera yang dapat diakses. Periksa izin kamera atau masukkan kode verifikasi secara manual.')
+        }
+      }, 7000)
+    }
+    resetStartupTimer()
 
     void import('@zxing/browser').then(({ BrowserQRCodeReader }) => {
       if (!active) return null
       reader = new BrowserQRCodeReader()
       readerRef.current = reader
+      resetStartupTimer()
       return reader.decodeFromVideoDevice(undefined, videoRef.current ?? undefined, (result, error, controls) => {
-        controlsRef.current = controls
         if (!active) {
-          controls.stop()
+          try {
+            controls.stop()
+          } catch {
+            // Controls may already have been stopped during unmount.
+          }
           return
         }
-        if (videoRef.current && videoRef.current.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-          window.clearTimeout(startupTimer)
+        if (!readerStarted) {
+          if (error && error.name !== 'NotFoundException' && error.name !== 'ChecksumException' && error.name !== 'FormatException') {
+            setCameraLoading(false)
+            setCameraError('Kamera tidak dapat membaca QR. Periksa izin kamera atau gunakan input kode manual.')
+            try {
+              controls.stop()
+            } catch {
+              // Browser may already have stopped the stream.
+            }
+            try {
+              reader?.reset()
+            } catch {
+              // Permission failures may leave the reader without a stream.
+            }
+            if (controlsRef.current === controls) controlsRef.current = null
+            return
+          }
+          readerStarted = true
+          activeControls = controls
+          controlsRef.current = controls
+          if (startupTimer) window.clearTimeout(startupTimer)
           setCameraLoading(false)
+          setCameraError('')
         }
         if (result) {
           const scanned = result.getText().trim().toUpperCase()
-          controls.stop()
-          controlsRef.current = null
+          try {
+            controls.stop()
+          } catch {
+            // A camera stream can already be stopped by the browser.
+          }
+          if (activeControls === controls) activeControls = null
+          if (controlsRef.current === controls) controlsRef.current = null
           setCameraOpen(false)
           setDraftKode(scanned)
           setInputError('')
           if (KODE_VERIFIKASI_REGEX.test(scanned)) navigate(`/verifikasi/${encodeURIComponent(scanned)}`)
           else setInputError('QR terbaca, tetapi kode verifikasinya tidak sesuai format LADESA.')
         } else if (error && error.name !== 'NotFoundException' && error.name !== 'ChecksumException' && error.name !== 'FormatException') {
+          setCameraLoading(false)
           setCameraError('Kamera tidak dapat membaca QR. Periksa izin kamera atau gunakan input kode manual.')
+          try {
+            controls.stop()
+          } catch {
+            // Browser may already have stopped the stream.
+          }
+          if (activeControls === controls) activeControls = null
+          if (controlsRef.current === controls) controlsRef.current = null
+          try {
+            reader?.reset()
+          } catch {
+            // A failed decoder may have no active stream left to reset.
+          }
         }
       })
     }).then((controls) => {
-      if (controls === null) return
+      if (!controls) return
       if (!active) {
-        controls?.stop()
+        try {
+          controls.stop()
+        } catch {
+          // Ignore teardown after a permission or stream error.
+        }
         return
       }
-      controlsRef.current = controls ?? null
+       if (!readerStarted) {
+         activeControls = controls
+         controlsRef.current = controls
+       }
+      if (!readerStarted) resetStartupTimer()
     }).catch(() => {
       if (active) {
-        window.clearTimeout(startupTimer)
+        if (startupTimer) window.clearTimeout(startupTimer)
         setCameraLoading(false)
         setCameraError('Kamera tidak tersedia atau izin belum diberikan. Gunakan input kode manual.')
       }
@@ -88,11 +159,26 @@ export function VerifikasiPage() {
 
     return () => {
       active = false
-      controlsRef.current?.stop()
-      controlsRef.current = null
-      window.clearTimeout(startupTimer)
-      reader?.reset()
-      readerRef.current = null
+      const controls = activeControls
+      const activeReader = reader
+      const stopStream = () => {
+        if (startupTimer) window.clearTimeout(startupTimer)
+        try {
+          controls?.stop()
+        } catch {
+          // Abaikan stream yang telah berakhir.
+        }
+        try {
+          activeReader?.reset()
+        } catch {
+          // Izin kamera gagal sebelum stream dibuat.
+        }
+        if (activeControls === controls) activeControls = null
+        if (controlsRef.current === controls) controlsRef.current = null
+        if (readerRef.current === activeReader) readerRef.current = null
+      }
+      if (typeof queueMicrotask === 'function') queueMicrotask(stopStream)
+      else window.setTimeout(stopStream, 0)
     }
   }, [cameraOpen, navigate])
 
@@ -150,12 +236,12 @@ export function VerifikasiPage() {
             />
           </Field>
           <Button type="submit" size="lg" className="sm:mb-[1.65rem]">
-            <Search aria-hidden="true" className="size-4" />
+            <AppIcon name="search" className="size-4" />
             Periksa Kode
           </Button>
         </form>
         <p className="relative mt-4 flex items-center gap-2 text-xs text-slate-500">
-          <QrCode aria-hidden="true" className="size-4 shrink-0" />
+          <AppIcon name="qr-code" className="size-4 shrink-0" />
           Kode verifikasi juga tercantum pada surat yang telah diterbitkan.
         </p>
         <div className="mt-4 border-t border-plum-100 pt-4">
@@ -163,12 +249,19 @@ export function VerifikasiPage() {
             type="button"
             variant="outline"
             onClick={() => {
-              setCameraError('')
-              setCameraLoading(!cameraOpen)
-              setCameraOpen((open) => !open)
+              setCameraOpen((open) => {
+                if (open) {
+                  setCameraError('')
+                  setCameraLoading(false)
+                } else {
+                  setCameraError('')
+                  setCameraLoading(true)
+                }
+                return !open
+              })
             }}
           >
-            {cameraOpen ? <X aria-hidden="true" className="size-4" /> : <QrCode aria-hidden="true" className="size-4" />}
+            {cameraOpen ? <AppIcon name="close" className="size-4" /> : <AppIcon name="qr-code" className="size-4" />}
             {cameraOpen ? 'Tutup pemindai' : 'Pindai QR dengan kamera'}
           </Button>
         </div>
@@ -199,11 +292,11 @@ export function VerifikasiPage() {
               <div className="relative border-b border-plum-100 bg-plum-50/60 p-5 sm:p-6">
                 <div className="relative flex items-start gap-3">
                   <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-emerald-100 text-emerald-800">
-                    <ShieldCheck aria-hidden="true" className="size-5" />
+                    <AppIcon name="shield-check" className="size-5" />
                   </span>
                   <div>
                     <p className="inline-flex items-center gap-1.5 font-display text-lg font-bold text-plum-950">
-                      <BadgeCheck aria-hidden="true" className="size-5 text-emerald-700" />
+                      <AppIcon name="badge-check" className="size-5 text-emerald-700" />
                       Surat terverifikasi sebagai dokumen simulasi LADESA
                     </p>
                     <p className="mt-1 text-sm leading-6 text-slate-600">
@@ -244,14 +337,14 @@ export function VerifikasiPage() {
                 </div>
               </dl>
               <div className="flex items-center gap-2 border-t border-plum-100 bg-plum-50/40 px-5 py-3 text-xs text-slate-600 sm:px-6">
-                <CheckCircle2 aria-hidden="true" className="size-4 shrink-0 text-emerald-700" />
+                <AppIcon name="check-circle" className="size-4 shrink-0 text-emerald-700" />
                 <span>Hasil pemeriksaan ditampilkan tanpa membuka data pribadi pemohon.</span>
               </div>
             </Card>
           ) : (
             <Alert tone="warning" title="Kode verifikasi tidak ditemukan">
               <div className="flex items-start gap-2">
-                <ShieldAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                <AppIcon name="shield-alert" className="mt-0.5 size-4 shrink-0" />
                 <span>
                   Kode <span className="font-mono font-semibold">{normalizedParam}</span> tidak
                   terdaftar pada sistem atau surat belum diterbitkan. Periksa kembali kode pada

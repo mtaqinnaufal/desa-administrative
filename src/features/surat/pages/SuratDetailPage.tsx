@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
+import { AppIcon } from '@/components/icons'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { ExternalLink, Printer } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Alert, Button, Card, ConfirmDialog, Skeleton } from '@/components/ui'
@@ -202,13 +202,13 @@ export function SuratDetailPage() {
                   <div className="flex flex-wrap gap-2 pt-2">
                     <Link to={`/app/surat/${surat.id}/cetak`}>
                       <Button>
-                        <Printer aria-hidden="true" className="size-4" />
+                        <AppIcon name="printer" aria-hidden="true" className="size-4" />
                         Cetak / Simpan PDF
                       </Button>
                     </Link>
                     <Link to={`/verifikasi/${surat.kode_verifikasi}`}>
                       <Button variant="outline">
-                        <ExternalLink aria-hidden="true" className="size-4" />
+                        <AppIcon name="external-link" aria-hidden="true" className="size-4" />
                         Halaman Verifikasi
                       </Button>
                     </Link>

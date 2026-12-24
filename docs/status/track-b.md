@@ -1,8 +1,8 @@
 # Status Track B
-- Task terakhir: B10 — poles detail UI lintas peran di cabang `b/10-polish-detail`
-- Selesai: perataan/kepadatan kartu layanan, rail horizontal berfungsi, pemolesan ikon dan status bantuan sosial/empty state/timeline/profil, serta tombol pemindai QR kamera pada halaman verifikasi
-- QR: pemindaian memakai `@zxing/browser` yang dimuat saat diminta; input manual tetap tersedia dan kondisi tanpa kamera/izin menampilkan petunjuk. Uji browser tanpa perangkat kamera hanya memvalidasi fallback, bukan pembacaan QR aktual
-- Cek: typecheck lulus; lint 0 error (4 warning Fast Refresh lama); build lulus; test 20/20 lulus
-- QA responsif: beranda diuji 1440 dan 360 px; rail panah menggeser kartu; tidak ada overflow horizontal. Halaman verifikasi diuji pada browser tanpa kamera dan fallback terlihat
-- Kontrak berubah: tidak
-- Blocker: perlu uji kamera/QR fisik dan review manusia untuk perubahan `src/app/NotFoundPage.tsx` sebelum merge; PR belum dibuat
+- Task terakhir: B11 - set ikon LADESA, font hero, mockup surat, dan lifecycle pemindai QR (`b/11-icon-hero-scanner`)
+- Selesai: ikon UI diganti SVG lokal (74 ikon; tidak ada import lucide di `src`); Archivo dipakai sebagai display, hero lebih restrained, mockup surat diperbesar
+- QR: start-up punya timeout 7 detik, fallback izin/kamera, cleanup idempoten tertunda, dan stop/reset aman saat gagal; input manual tetap tersedia
+- Cek: typecheck lulus; lint 0 error (4 warning Fast Refresh); build lulus (warning chunk besar dan annotation Zod); test 20/20 lulus
+- QA visual/responsif dan uji klik tutup setelah kegagalan kamera belum dilakukan pada browser; QR fisik belum diuji
+- Kontrak berubah: tidak (type `NavigationItem.icon` sekarang mengacu ke `IconName` lokal)
+- Blocker: belum ada; belum commit/push/PR

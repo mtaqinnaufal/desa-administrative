@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { AppIcon } from '@/components/icons'
 import { useAuth } from '@/lib/auth'
 import { homePathUntukRole } from '@/lib/status'
 
@@ -16,7 +16,7 @@ export function NotFoundPage() {
         className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-700 px-5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
         to={home}
       >
-        <ArrowLeft aria-hidden="true" className="size-4" />
+        <AppIcon name="arrow-left" aria-hidden="true" className="size-4" />
         Kembali ke beranda
       </Link>
     </main>

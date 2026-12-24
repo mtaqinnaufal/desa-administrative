@@ -1,4 +1,3 @@
-@import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/archivo';
 @import 'tailwindcss';
 
@@ -10,7 +9,7 @@
  */
 @theme {
   --font-sans: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
 
   --color-plum-50: #fdf5f8;
   --color-plum-100: #f9e4ee;

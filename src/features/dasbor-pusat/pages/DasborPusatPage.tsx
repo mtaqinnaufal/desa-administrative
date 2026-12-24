@@ -1,19 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import {
-  AlertTriangle,
-  ArrowRight,
-  CheckCircle2,
-  ClipboardCheck,
-  Clock,
-  FileText,
-  HandHeart,
-  Hourglass,
-  Layers,
-  MessageSquareWarning,
-  Package,
-  Percent,
-  RefreshCw,
-} from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button, Card } from '@/components/ui'
 import { ErrorState, PageHeader, StatCard } from '@/components/workflow'
@@ -27,13 +12,14 @@ import { DistribusiChart } from '../components/DistribusiChart'
 import { TerlambatList } from '../components/TerlambatList'
 import { TrenChart } from '../components/TrenChart'
 import { LAYANAN_LABEL, LAYANAN_ORDER, LAYANAN_SINGKAT } from '../utils'
+import { AppIcon } from '@/components/icons'
 
 const PINTASAN = [
-  { to: '/pusat/antrean', label: 'Antrean Pusat', desc: 'Semua pengajuan menunggu keputusan', icon: ClipboardCheck },
-  { to: '/pusat/surat', label: 'Kelola Surat', desc: 'Daftar & filter pengajuan surat', icon: FileText },
-  { to: '/pusat/pengaduan', label: 'Pengaduan', desc: 'Daftar aduan & tindak lanjut', icon: MessageSquareWarning },
-  { to: '/pusat/bansos', label: 'Program Bansos', desc: 'Kelola program & pendaftar', icon: HandHeart },
-  { to: '/pusat/aset', label: 'Katalog Aset', desc: 'Stok aset & peminjaman', icon: Package },
+  { to: '/pusat/antrean', label: 'Antrean Pusat', desc: 'Semua pengajuan menunggu keputusan', icon: 'clipboard-check' },
+  { to: '/pusat/surat', label: 'Kelola Surat', desc: 'Daftar & filter pengajuan surat', icon: 'document' },
+  { to: '/pusat/pengaduan', label: 'Pengaduan', desc: 'Daftar aduan & tindak lanjut', icon: 'megaphone' },
+  { to: '/pusat/bansos', label: 'Program Bansos', desc: 'Kelola program & pendaftar', icon: 'heart-hands' },
+  { to: '/pusat/aset', label: 'Katalog Aset', desc: 'Stok aset & peminjaman', icon: 'package' },
 ] as const
 
 export function DasborPusatPage() {
@@ -55,7 +41,7 @@ export function DasborPusatPage() {
             loading={isFetching && !isLoading}
             onClick={() => refetch()}
           >
-            <RefreshCw aria-hidden="true" className="size-4" />
+            <AppIcon name="refresh" aria-hidden="true" className="size-4" />
             Muat ulang
           </Button>
         }
@@ -65,7 +51,6 @@ export function DasborPusatPage() {
       <nav aria-label="Pintasan kelola layanan Admin Pusat">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {PINTASAN.map((item) => {
-            const Icon = item.icon
             return (
               <Link
                 key={item.to}
@@ -76,7 +61,7 @@ export function DasborPusatPage() {
                   aria-hidden="true"
                   className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-800 group-hover:bg-teal-100"
                 >
-                  <Icon className="size-4" />
+                  <AppIcon name={item.icon} className="size-4" />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-sm font-bold text-slate-900 group-hover:text-teal-900">
@@ -129,21 +114,21 @@ export function DasborPusatPage() {
                 label="Terlambat Aktif"
                 value={formatAngka(data.kpi.terlambat_aktif)}
                 hint="Pengajuan aktif melewati batas SLA tahap"
-                icon={<AlertTriangle className="size-5" />}
+                icon={<AppIcon name="alert" className="size-5" />}
                 tone={data.kpi.terlambat_aktif > 0 ? 'red' : 'green'}
               />
               <StatCard
                 label="Selesai (Final Sukses)"
                 value={formatAngka(data.kpi.selesai)}
                 hint="Disetujui, selesai, tersalurkan, atau siklus aset aktif/kembali"
-                icon={<CheckCircle2 className="size-5" />}
+                icon={<AppIcon name="check-circle" className="size-5" />}
                 tone="green"
               />
               <StatCard
                 label="Rata-rata Waktu Proses"
                 value={formatJam(data.kpi.rata_rata_jam)}
                 hint="Dari diajukan hingga keputusan akhir"
-                icon={<Clock className="size-5" />}
+                icon={<AppIcon name="clock" className="size-5" />}
                 tone="neutral"
               />
               <StatCard
@@ -178,7 +163,7 @@ export function DasborPusatPage() {
                         className="inline-flex items-center gap-1 text-xs font-semibold text-teal-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700"
                       >
                         Buka
-                        <ArrowRight aria-hidden="true" className="size-3.5" />
+                        <AppIcon name="arrow-right" aria-hidden="true" className="size-3.5" />
                       </Link>
                     </div>
                     <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">

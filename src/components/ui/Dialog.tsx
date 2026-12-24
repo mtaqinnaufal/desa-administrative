@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
+import { AppIcon } from '@/components/icons'
 import type { ReactNode } from 'react'
-import { X } from 'lucide-react'
 import { cn } from './utils'
 
 export interface DialogProps {
@@ -84,7 +84,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
             {description && <p id={descriptionId} className="mt-1.5 text-sm leading-6 text-slate-600">{description}</p>}
           </div>
           <button type="button" aria-label="Tutup dialog" onClick={() => onOpenChange(false)} className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-plum-50 hover:text-plum-900 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800">
-            <X aria-hidden="true" className="size-5" />
+            <AppIcon name="close" aria-hidden="true" className="size-5" />
           </button>
         </div>
         {children && <div className="mt-5">{children}</div>}

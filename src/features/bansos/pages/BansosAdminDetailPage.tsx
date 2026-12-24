@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
+import { AppIcon } from '@/components/icons'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { CheckCircle2, Users } from 'lucide-react'
 import { Controller, useForm } from 'react-hook-form'
 import { Link, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -256,7 +256,7 @@ export function BansosAdminDetailPage() {
           {item.status === 'tersalurkan' && (
             <Card className="border-teal-200 bg-teal-50/40 p-5 sm:p-6">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
+                <AppIcon name="check-circle" className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
                 <div className="space-y-1">
                   <p className="text-xs font-bold uppercase tracking-wider text-teal-800">
                     Bantuan Tersalurkan
@@ -295,7 +295,7 @@ export function BansosAdminDetailPage() {
                 {profile?.role === 'admin_pusat' && (
                   <Link to={`/pusat/bansos/${item.program_id}`}>
                     <Button variant="outline" size="sm">
-                      <Users className="h-4 w-4" aria-hidden="true" />
+                      <AppIcon name="users" className="h-4 w-4" aria-hidden="true" />
                       Daftar Pendaftar Program
                     </Button>
                   </Link>

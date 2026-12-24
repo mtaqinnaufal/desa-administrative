@@ -1,23 +1,23 @@
-import { Check, CircleHelp, Clock3, FileCheck2, FileWarning, X } from 'lucide-react'
 import type { JenisLayanan, StatusLayanan } from '@/types/domain'
 import { statusLabel, statusTone } from '@/lib/status'
 import { Badge } from '@/components/ui'
+import { AppIcon, type IconName } from '@/components/icons'
 
-const ICONS: Record<StatusLayanan, typeof Check> = {
-  menunggu_rt: Clock3,
-  menunggu_rw: Clock3,
-  menunggu_pusat: Clock3,
-  revisi: FileWarning,
-  ditolak: X,
-  dibatalkan: X,
-  disetujui: FileCheck2,
-  selesai: Check,
-  tersalurkan: Check,
-  dipinjam: Clock3,
-  dikembalikan: Check,
+const ICONS: Record<StatusLayanan, IconName> = {
+  menunggu_rt: 'clock',
+  menunggu_rw: 'clock',
+  menunggu_pusat: 'clock',
+  revisi: 'file-warning',
+  ditolak: 'close',
+  dibatalkan: 'close',
+  disetujui: 'file-check',
+  selesai: 'check',
+  tersalurkan: 'check',
+  dipinjam: 'clock',
+  dikembalikan: 'check',
 }
 
 export function StatusBadge({ status, jenis, className }: { status: StatusLayanan; jenis?: JenisLayanan; className?: string }) {
-  const Icon = ICONS[status] ?? CircleHelp
-  return <Badge tone={statusTone(status)} className={className}><Icon aria-hidden="true" className="size-3.5" />{statusLabel(status, jenis)}</Badge>
+  const icon = ICONS[status] ?? 'info'
+  return <Badge tone={statusTone(status)} className={className}><AppIcon name={icon} className="size-3.5" />{statusLabel(status, jenis)}</Badge>
 }

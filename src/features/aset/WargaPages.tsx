@@ -1,7 +1,7 @@
 import { useState } from 'react'
+import { AppIcon } from '@/components/icons'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { Package } from 'lucide-react'
 import { toast } from 'sonner'
 import { z } from 'zod'
 import type { Aset, KetersediaanAset, PeminjamanAset } from '@/types/domain'
@@ -42,7 +42,7 @@ export function AsetKatalogPage() {
     <PageHeader title="Katalog aset desa" description="Lihat aset yang dapat dipinjam dan kondisi terakhirnya." actions={<Link className="inline-flex min-h-11 items-center justify-center rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800" to="/app/aset/baru">Ajukan peminjaman</Link>} />
     {query.isPending ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Memuat katalog aset" aria-busy="true"><Skeleton className="h-56" /><Skeleton className="h-56" /></div>
       : query.isError ? <ErrorState title="Katalog aset belum dapat dimuat" message={extractErrorMessage(query.error)} onRetry={() => void query.refetch()} />
-        : query.data.length === 0 ? <EmptyState icon={<Package aria-hidden="true" className="size-6" />} title="Belum ada aset aktif" description="Aset yang tersedia untuk dipinjam akan muncul di sini." />
+        : query.data.length === 0 ? <EmptyState icon={<AppIcon name="package" aria-hidden="true" className="size-6" />} title="Belum ada aset aktif" description="Aset yang tersedia untuk dipinjam akan muncul di sini." />
           : <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{query.data.map((aset) => <AsetCard key={aset.id} aset={aset} />)}</div>}
   </div>
 }
