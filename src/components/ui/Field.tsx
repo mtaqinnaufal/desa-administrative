@@ -26,8 +26,8 @@ export function Field({ label, htmlFor, error, hint, required, children, classNa
       })
     : children
   return (
-    <div className={cn('grid gap-1.5', className)}>
-      <label htmlFor={controlId} className="text-sm font-semibold text-slate-800">
+    <div className={cn('grid min-w-0 gap-1.5', className)}>
+      <label htmlFor={controlId} className="text-sm font-semibold text-plum-900">
         {label}{required && <span aria-hidden="true" className="ml-1 text-red-700">*</span>}
         {required && <span className="sr-only"> (wajib)</span>}
       </label>

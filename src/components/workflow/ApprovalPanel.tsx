@@ -99,7 +99,7 @@ export function ApprovalPanel({ jenis, id, status, onSuccess, className }: Appro
           <Button onClick={() => confirm ? setConfirmReady(true) : void submit()} loading={busy} disabled={!valid}>{confirm ? 'Lanjutkan' : ACTIONS[action ?? 'setujui'].label}</Button>
         </>}
       >
-        <label htmlFor={`approval-note-${id}`} className="mb-2 block text-sm font-semibold text-slate-800">Catatan{noteRequired ? ' (wajib)' : ' (opsional)'}</label>
+        <label htmlFor={`approval-note-${id}`} className="mb-2 block text-sm font-semibold text-plum-900">Catatan{noteRequired ? ' (wajib)' : ' (opsional)'}</label>
         <Textarea id={`approval-note-${id}`} value={catatan} onChange={(event) => setCatatan(event.target.value)} maxLength={500} rows={4} invalid={tooShort || tooLong} aria-describedby={`approval-note-help-${id}`} placeholder={jenis === 'pengaduan' ? 'Tuliskan tanggapan untuk warga…' : 'Tambahkan catatan bila diperlukan…'} />
         <div id={`approval-note-help-${id}`} className="mt-1 flex justify-between text-xs text-slate-600"><span>{tooShort ? 'Minimal 10 karakter.' : tooLong ? 'Maksimal 500 karakter.' : ' '}</span><span>{trimmed.length}/500</span></div>
         {errorMessage && <Alert tone="error" className="mt-3">{errorMessage}</Alert>}
@@ -115,7 +115,7 @@ export function ApprovalPanel({ jenis, id, status, onSuccess, className }: Appro
         </>}
       >
         {action === 'tolak' && <p className="text-sm text-slate-700">Pastikan alasan penolakan jelas untuk pemohon.</p>}
-        {noteRequired && <div className="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">Catatan: {trimmed || 'Belum diisi'}{tooShort && <span className="mt-1 block text-red-700">Minimal 10 karakter.</span>}</div>}
+        {noteRequired && <div className="mt-3 rounded-xl border border-plum-100 bg-plum-50/70 p-3 text-sm text-slate-700">Catatan: {trimmed || 'Belum diisi'}{tooShort && <span className="mt-1 block text-red-700">Minimal 10 karakter.</span>}</div>}
         {errorMessage && <Alert tone="error" className="mt-3">{errorMessage}</Alert>}
       </Dialog>
     </section>

@@ -17,7 +17,8 @@
     "db:types": "supabase gen types typescript --linked > src/types/database.types.ts"
   },
   "dependencies": {
-    "@fontsource-variable/plus-jakarta-sans": "^5.2.6",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-checkbox": "^1.3.3",
     "@radix-ui/react-dialog": "^1.1.15",

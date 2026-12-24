@@ -1,10 +1,12 @@
 import { useMemo } from 'react'
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import type { RouteObject } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, FileText, HandCoins, MessageSquareWarning, PackageCheck } from 'lucide-react'
+import { AlertTriangle, ArrowRight, ArrowUpRight, FileText, HandCoins, MessageSquareWarning, PackageCheck, Plus } from 'lucide-react'
 import type { BansosPendaftaran, PeminjamanAset, Pengaduan, SuratPengajuan } from '@/types/domain'
 import { Card, Skeleton } from '@/components/ui'
+import { cn } from '@/components/ui/utils'
 import { EmptyState, ErrorState, PageHeader } from '@/components/workflow'
 import { withShell } from '@/app/guards'
 import { useAuth } from '@/lib/auth'
@@ -18,10 +20,10 @@ interface DashboardData {
 }
 
 const modul = [
-  { key: 'surat', label: 'Surat', path: '/app/surat', icon: FileText },
-  { key: 'pengaduan', label: 'Pengaduan', path: '/app/pengaduan', icon: MessageSquareWarning },
-  { key: 'bansos', label: 'Bansos', path: '/app/bansos', icon: HandCoins },
-  { key: 'aset', label: 'Peminjaman aset', path: '/app/aset', icon: PackageCheck },
+  { key: 'surat', label: 'Surat', path: '/app/surat', icon: FileText, tint: 'bg-plum-50 text-plum-700' },
+  { key: 'pengaduan', label: 'Pengaduan', path: '/app/pengaduan', icon: MessageSquareWarning, tint: 'bg-amber-50 text-amber-800' },
+  { key: 'bansos', label: 'Bansos', path: '/app/bansos', icon: HandCoins, tint: 'bg-hibiscus-50 text-hibiscus-700' },
+  { key: 'aset', label: 'Peminjaman aset', path: '/app/aset', icon: PackageCheck, tint: 'bg-sky-50 text-sky-800' },
 ] as const
 
 async function loadDashboard(): Promise<DashboardData> {
@@ -61,24 +63,114 @@ export function WargaDashboard() {
     if (!query.data) return []
     return modul.flatMap((item) => query.data[item.key].filter((row) => row.status === 'revisi').map((row) => ({ key: item.key, label: item.label, id: row.id, kode: row.kode_resi })))
   }, [query.data])
-  return <div className="grid gap-6">
-    <PageHeader title={`Selamat datang, ${profile?.nama_lengkap ?? 'Warga'}`} description={`Ringkasan layanan Anda${profile?.rt?.kode ? ` · ${profile.rt.kode}` : ''}${profile?.rw?.kode ? ` / ${profile.rw.kode}` : ''}.`} />
-    {query.isPending ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Memuat ringkasan" aria-busy="true">{modul.map((item) => <Skeleton key={item.key} className="h-32" />)}</div> : query.isError ? <ErrorState title="Ringkasan belum dapat dimuat" message="Pengajuan Anda tetap aman. Coba muat kembali." onRetry={() => void query.refetch()} /> : <>
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan pengajuan">
-        {modul.map((item) => {
-          const rows = query.data[item.key]
-          const menunggu = rows.filter((row) => row.status.startsWith('menunggu_')).length
-          const butuhRevisi = rows.filter((row) => row.status === 'revisi').length
-          const selesai = rows.filter((row) => statusSelesai(item.key, row.status)).length
-          const Icon = item.icon
-          return <Card key={item.key} className="grid gap-3 p-5"><div className="flex items-center justify-between"><h2 className="font-bold text-slate-950">{item.label}</h2><Icon aria-hidden="true" className="size-5 text-teal-800" /></div><p className="text-3xl font-bold tabular-nums">{rows.length}</p><p className="text-sm text-slate-600">{menunggu} menunggu · {butuhRevisi} revisi · {selesai} selesai</p><Link className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-teal-900 hover:underline" to={item.path}>Lihat pengajuan <ArrowRight aria-hidden="true" className="size-4" /></Link></Card>
-        })}
-      </section>
-      {revisi.length > 0 && <section className="grid gap-3"><div><h2 className="text-xl font-bold text-slate-950">Perlu Revisi</h2><p className="mt-1 text-sm text-slate-600">Lengkapi perbaikan yang diminta petugas agar proses dapat dilanjutkan.</p></div><div className="grid gap-3 sm:grid-cols-2">{revisi.map((item) => <Card key={`${item.key}-${item.id}`} className="flex min-w-0 flex-wrap items-center justify-between gap-3 p-4"><div className="min-w-0"><p className="font-semibold">{item.label}</p><p className="break-all text-sm text-slate-600">{item.kode}</p></div><Link className="inline-flex min-h-11 items-center justify-center rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800" to={revisiPath(item.key, item.id)}>Perbaiki</Link></Card>)}</div></section>}
-      <section className="grid gap-3"><h2 className="text-xl font-bold text-slate-950">Buat pengajuan baru</h2><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{modul.map((item) => <Link key={item.key} className="inline-flex min-h-11 items-center justify-start gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800" to={item.key === 'surat' ? '/app/surat/baru' : item.key === 'pengaduan' ? '/app/pengaduan/baru' : item.path}><item.icon aria-hidden="true" className="size-4" />{item.label}</Link>)}</div></section>
-      {query.data.surat.length + query.data.pengaduan.length + query.data.bansos.length + query.data.aset.length === 0 && <EmptyState title="Selamat datang di layanan warga" description="Anda belum memiliki pengajuan. Pilih pintasan di atas untuk memulai." />}
-    </>}
-  </div>
+  return (
+    <div className="grid gap-8">
+      <PageHeader
+        title={`Selamat datang, ${profile?.nama_lengkap ?? 'Warga'}`}
+        description={`Ringkasan layanan Anda${profile?.rt?.kode ? ` · ${profile.rt.kode}` : ''}${profile?.rw?.kode ? ` / ${profile.rw.kode}` : ''}.`}
+      />
+
+      {query.isPending ? (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Memuat ringkasan" aria-busy="true">
+          {modul.map((item) => <Skeleton key={item.key} className="h-44" />)}
+        </div>
+      ) : query.isError ? (
+        <ErrorState title="Ringkasan belum dapat dimuat" message="Pengajuan Anda tetap aman. Coba muat kembali." onRetry={() => void query.refetch()} />
+      ) : (
+        <>
+          <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan pengajuan">
+            {modul.map((item, index) => {
+              const rows = query.data[item.key]
+              const menunggu = rows.filter((row) => row.status.startsWith('menunggu_')).length
+              const butuhRevisi = rows.filter((row) => row.status === 'revisi').length
+              const selesai = rows.filter((row) => statusSelesai(item.key, row.status)).length
+              const Icon = item.icon
+              return (
+                <Card
+                  key={item.key}
+                  style={{ '--delay': `${index * 60}ms` } as CSSProperties}
+                  className="animate-rise group flex flex-col gap-4 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-plum-200"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-base font-bold text-plum-950">{item.label}</h2>
+                    <span className={cn('inline-flex size-10 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:-rotate-6', item.tint)}>
+                      <Icon aria-hidden="true" className="size-5" />
+                    </span>
+                  </div>
+                  <p className="font-display text-4xl font-extrabold leading-none tabular-nums tracking-tight text-plum-950">{rows.length}</p>
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
+                    <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-amber-500" />{menunggu} menunggu</span>
+                    <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-hibiscus-500" />{butuhRevisi} revisi</span>
+                    <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-600" />{selesai} selesai</span>
+                  </div>
+                  <Link
+                    className="mt-auto inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-plum-800 transition-colors hover:text-plum-950 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+                    to={item.path}
+                  >
+                    Lihat pengajuan <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </Link>
+                </Card>
+              )
+            })}
+          </section>
+
+          {revisi.length > 0 && (
+            <section className="grid gap-3" aria-labelledby="revisi-title">
+              <div>
+                <h2 id="revisi-title" className="flex items-center gap-2 text-2xl font-bold text-plum-950">
+                  <AlertTriangle aria-hidden="true" className="size-5 text-amber-600" />
+                  Perlu Revisi
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">Lengkapi perbaikan yang diminta petugas agar proses dapat dilanjutkan.</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {revisi.map((item) => (
+                  <Card key={`${item.key}-${item.id}`} className="flex min-w-0 flex-wrap items-center justify-between gap-3 border-amber-200 bg-amber-50/50 p-4">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-plum-950">{item.label}</p>
+                      <p className="break-all font-mono text-xs text-slate-600">{item.kode}</p>
+                    </div>
+                    <Link
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-teal-700 px-4 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-teal-800 active:scale-[0.97] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+                      to={revisiPath(item.key, item.id)}
+                    >
+                      Perbaiki
+                      <ArrowRight aria-hidden="true" className="size-4" />
+                    </Link>
+                  </Card>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section className="grid gap-3" aria-labelledby="buat-baru-title">
+            <h2 id="buat-baru-title" className="text-2xl font-bold text-plum-950">Buat pengajuan baru</h2>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {modul.map((item) => (
+                <Link
+                  key={item.key}
+                  className="group inline-flex min-h-14 items-center gap-3 rounded-2xl border border-plum-200 bg-white px-4 text-sm font-semibold text-plum-900 transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-plum-300 hover:bg-plum-50/50 hover:shadow-[var(--shadow-float)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+                  to={item.key === 'surat' ? '/app/surat/baru' : item.key === 'pengaduan' ? '/app/pengaduan/baru' : item.path}
+                >
+                  <span className={cn('inline-flex size-9 items-center justify-center rounded-xl', item.tint)}>
+                    <item.icon aria-hidden="true" className="size-4" />
+                  </span>
+                  <span className="flex-1">{item.label}</span>
+                  <span className="inline-flex size-8 items-center justify-center rounded-full border border-plum-200 text-plum-700 transition-colors group-hover:border-plum-700 group-hover:bg-plum-700 group-hover:text-white">
+                    {item.key === 'surat' || item.key === 'pengaduan' ? <Plus aria-hidden="true" className="size-4" /> : <ArrowUpRight aria-hidden="true" className="size-4" />}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {query.data.surat.length + query.data.pengaduan.length + query.data.bansos.length + query.data.aset.length === 0 && (
+            <EmptyState title="Selamat datang di layanan warga" description="Anda belum memiliki pengajuan. Pilih pintasan di atas untuk memulai." />
+          )}
+        </>
+      )}
+    </div>
+  )
 }
 
 export const routes: RouteObject[] = [
