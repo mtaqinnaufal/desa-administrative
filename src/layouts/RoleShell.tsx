@@ -90,16 +90,10 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex min-h-16 max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:px-8">
           <Link
             to={home}
-            aria-label="LADESA — portal layanan"
-            className="group flex min-h-11 shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+            aria-label="ladesa — portal layanan"
+            className="flex min-h-12 shrink-0 items-center rounded-xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
           >
-            <BrandMark className="transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-105" />
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-[1.35rem] font-extrabold tracking-[-0.03em] text-plum-900">LADESA</span>
-              <span className="mt-1 hidden text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-slate-500 sm:block">
-                Desa Sumbermakmur
-              </span>
-            </span>
+            <BrandMark />
           </Link>
 
           <nav aria-label="Navigasi utama" className="ml-auto hidden items-center gap-0.5 lg:flex">

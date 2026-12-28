@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
   <rect width="40" height="40" rx="12" fill="#0f5132"/>
-  <path d="M5 17 20 7l15 10M9 19v12h22V19M16 31V20h8v11" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="20" cy="14" r="2" fill="#fcd34d"/>
+  <!-- Lowercase l from Leckerli One, matching the site wordmark. -->
+  <path fill="#fff" transform="translate(9.8 34.8) scale(.04 -.04)"
+    d="M253-3Q110-4 58 104Q40 142 40 199.5Q40 257 50 322Q70 452 127 562Q156 618 192 658Q271 746 368 745Q411 745 435.5 721.5Q460 698 460 654Q460 610 434 565.5Q408 521 367.5 473.5Q327 426 278 374Q229 322 182 261V221Q182 165 206 139Q230 113 262 113Q348 113 414 198Q441 233 455 233Q469 233 469 199Q469 165 450.5 129.5Q432 94 402 64.5Q372 35 333 16Q294-3 253-3ZM336 647Q301 647 258.5 575Q216 503 195 386Q229 438 257.5 473Q286 508 307 534Q328 560 340 581Q352 602 352 624.5Q352 647 336 647Z"/>
 </svg>
