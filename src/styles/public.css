@@ -538,13 +538,6 @@
     gap: 4px;
     min-height: 64px;
   }
-  .portal-nav .portal-width > a:first-child span:first-child {
-    width: 32px;
-    height: 32px;
-  }
-  .portal-nav strong {
-    font-size: 1rem;
-  }
   .portal-nav .portal-cta,
   .ticket-link {
     padding-inline: 10px;

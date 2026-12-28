@@ -1,11 +1,11 @@
 # Status Track B
-- Task terakhir: B13 — redesign portal publik dan ruang kerja warga/admin (`b/13-portal-warga`).
+- Task terakhir: B14 — logo teks ladesa (`b/14-logo-ladesa`), lanjutan B13 di PR #25 yang sudah digabung.
+- Logo: Leckerli One lokal (OFL), navbar publik dan internal, footer, serta inisial l pada tab browser.
+- Cek B14: lint 0 error (4 peringatan lama), typecheck, build dan test 24/24 lulus. Chromium 360–1440 px, dasbor warga dan footer sesuai.
+- Bukti: [desktop](track-b/logo/desktop.png) dan [ponsel](track-b/logo/mobile.png). Tidak ada perubahan kontrak atau dependensi.
 - Selesai: pencarian enam surat, cek resi, akordion syarat, pengaduan, ilustrasi desa, font lokal, login ringkas, dasbor, dan linimasa.
 - Pengaduan dan peminjaman memakai tiga langkah. Pemeriksaan aset baru memakai ID pilihan yang valid. Resi dapat disalin di empat modul.
 - Login ringkas dari perubahan lokal B12 dipertahankan dan dicek kembali pada 360×640 serta desktop.
-- Cek: lint 0 error (4 peringatan Fast Refresh), typecheck, build (peringatan ukuran bundel), test 24/24 lulus.
 - Chromium: beranda dan empat peran demo pada 360/768/1024/1440, navigasi keyboard, resi publik nyata dari seed, dan simulasi RPC pengiriman tanpa menulis data domain.
-- Bukti: [desktop](track-b/portal/final-home.webp), [ponsel](track-b/portal/final-mobile.webp), [formulir](track-b/portal/adu-new.webp).
-- Blocker: review manusia untuk package.json. Cek terpisah `tsc -p tsconfig.app.json --noEmit` masih mendeteksi 12 error lama pada bansos, verifikasi, dan lib/auth.tsx.
-- Integrasi Track A: alur formulir surat/bansos tetap, mewarisi tampilan bersama dan dialog resi. QR fisik belum diuji.
-- Kontrak berubah: tidak. Backend, rute, dan file Track A tetap.
+- Catatan B13: pemeriksaan tambahan tsc -p tsconfig.app.json masih mendeteksi 12 error lama pada bansos, verifikasi dan lib/auth.tsx.
+- Blocker B14: tidak ada.

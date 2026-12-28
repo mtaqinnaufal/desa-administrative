@@ -87,12 +87,8 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
       </a>
       <header className="portal-nav glass sticky top-0 z-40">
         <div className="portal-width flex min-h-18 items-center gap-3">
-          <Link to="/" aria-label="LADESA — beranda" onClick={closeMenu} className="flex items-center gap-2.5">
+          <Link to="/" aria-label="ladesa — beranda" onClick={closeMenu} className="flex min-h-12 shrink-0 items-center">
             <BrandMark />
-            <span className="grid gap-1 leading-none text-primary">
-              <strong className="text-xl leading-none font-extrabold tracking-tight">LADESA</strong>
-              <span className="hidden text-xs font-semibold sm:block">Desa Sumbermakmur</span>
-            </span>
           </Link>
           <nav aria-label="Navigasi publik" className="portal-links mx-auto hidden lg:flex">
             {navLinks(false)}
@@ -158,10 +154,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         <footer className="relative mt-10 overflow-hidden bg-plum-950 text-plum-100">
           <div className="portal-width grid gap-8 py-10 lg:grid-cols-2 lg:items-center">
             <div>
-              <div className="flex items-center gap-3">
-                <BrandMark className="bg-white/10" />
-                <span className="font-display text-2xl font-extrabold tracking-tight text-white">LADESA</span>
-              </div>
+              <BrandMark className="text-white" />
               <p className="mt-4 max-w-md text-sm leading-6 text-plum-200">
                 Portal layanan administrasi Desa Sumbermakmur — surat, pengaduan, bantuan sosial, dan peminjaman
                 aset dalam satu alur yang dapat dilacak.

@@ -1,0 +1,13 @@
+@font-face {
+  font-family: 'Leckerli One';
+  src: url('./leckerli-one-latin-400-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.ladesa-wordmark {
+  display: inline-block;
+  font: 400 clamp(1.8rem, 9vw, 2.625rem) / 1 'Leckerli One', cursive;
+  white-space: nowrap;
+}
