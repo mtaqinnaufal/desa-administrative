@@ -1,8 +1,9 @@
 # Status Track A
-- Task terakhir: A6 — QA backend, uji konkurensi, bukti RLS, & perbaikan print (`a/06-qa-backend`)
-- Selesai: perluasan `scripts/test-rls.ts` (346 PASS, 0 FAIL), laporan `docs/testing/RLS-REPORT.md`, perbaikan kop surat pada `src/features/surat/print.css`
-- Cek: `npm run seed`, `npm run test:rls` (346/346), `npm run lint` (0 error, 5 warning lama B), `npm run typecheck`, `npm run test` (20/20), `npm run build` lulus
-- Berikutnya: Selesai semua task Track A (A1–A6); siap PR & integrasi final
-- Blocker: tidak ada
-- Kontrak berubah: tidak
-- Catatan integrasi: ditemukan 5 warning lint `react-refresh/only-export-components` pada `src/app/guards.tsx` dan `routes.tsx` milik Track B (tidak diubah oleh Track A)
+- Task terakhir: A7 — pemindai QR verifikasi surat (`a/07-pemindai-surat`).
+- Selesai: kamera bertahan saat bingkai kosong, membaca URL cetak atau kode VRF, melepas kamera saat keluar, pilihan gambar lokal dan input manual.
+- Cek: lint 0 error (4 warning lama), typecheck, build dan 27 tes lulus. Cek tsc khusus aplikasi tersisa 6 error lama di bansos dan lib/auth.tsx.
+- Chromium build produksi: 360/1440, kamera virtual, QR seed, foto, izin ditolak, tutup saat izin tertunda, coba lagi dan manual lulus. Belum diuji di ponsel fisik.
+- Bukti: [halaman](../testing/pemindai/ponsel.png), [hasil](../testing/pemindai/hasil.png).
+- RLS: belum dijalankan ulang. Hanya DB hosted bersama tersedia; skrip menghapus dan menulis ulang counter nomor surat. A6 terakhir 346/346.
+- Kontrak berubah: tidak. RPC publik verifikasi_surat tetap dipanggil dengan kode saja.
+- Integrasi B: tambahkan pintasan verifikasi di navigasi desktop ke /verifikasi.
