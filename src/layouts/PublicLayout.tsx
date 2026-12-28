@@ -27,8 +27,36 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
   const menuOpen = openMenuPath === location.pathname
   const closeMenu = () => setOpenMenuPath(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+  const progressRef = useRef<HTMLSpanElement>(null)
   const cta = profile ? homePathUntukRole(profile.role) : '/masuk'
   const compact = location.pathname === '/masuk'
+
+  useEffect(() => {
+    const header = headerRef.current
+    const bar = progressRef.current
+    if (!header || !bar) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const y = window.scrollY
+      header.toggleAttribute('data-scrolled', y > 18)
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      const progress = Math.min(1, Math.max(0, y / max))
+      bar.style.transform = `scaleX(${progress.toFixed(4)})`
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [location.pathname])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -86,7 +114,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
       <a className="skip-link" href="#konten">
         Lewati ke konten
       </a>
-      <header className="portal-nav glass sticky top-0 z-40">
+      <header ref={headerRef} className="portal-nav glass sticky top-0 z-40">
         <div className="portal-width flex min-h-18 items-center gap-3">
           <Link to="/" aria-label="ladesa — beranda" onClick={closeMenu} className="flex min-h-12 shrink-0 items-center">
             <BrandMark />
@@ -133,7 +161,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           id="public-mobile-navigation"
           aria-label="Menu publik"
           hidden={!menuOpen}
-          className="portal-links absolute inset-x-0 top-full max-h-[75dvh] overflow-auto rounded-b-2xl bg-white p-4 shadow-lg lg:hidden"
+          className="portal-links mobile-nav-panel absolute inset-x-0 top-full max-h-[75dvh] overflow-auto rounded-b-2xl bg-white p-4 shadow-lg lg:hidden"
           onBlur={(event) => {
             if (
               !event.currentTarget.contains(event.relatedTarget) &&
@@ -144,6 +172,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         >
           {navLinks(true)}
         </nav>
+        <span ref={progressRef} className="scroll-progress" aria-hidden="true" />
       </header>
 
       <main
@@ -155,7 +184,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           compact && 'login-main',
         )}
       >
-        <div key={location.pathname} className={cn(compact && 'w-full')}>
+        <div key={location.pathname} className={cn(compact && 'w-full', location.pathname !== '/' && 'page-enter')}>
           {children}
         </div>
       </main>

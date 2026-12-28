@@ -15,7 +15,7 @@ export function HeroActionPanel({ search, onSearch }: SearchProps) {
   const [code, setCode] = useState('')
   return (
     <div className="glass action-panel">
-      <div className="action-switch" role="group" aria-label="Pilih tindakan">
+      <div className="action-switch" role="group" aria-label="Pilih tindakan" data-tab={tracking ? 'tiket' : 'cari'}>
         <button type="button" aria-pressed={!tracking} onClick={() => navigate('/#cari', { replace: true })}>
           <AppIcon name="document" aria-hidden="true" />
           Cari Layanan Surat
@@ -25,37 +25,39 @@ export function HeroActionPanel({ search, onSearch }: SearchProps) {
           Lacak Nomor Tiket
         </button>
       </div>
-      {tracking ? (
-        <ReceiptForm value={code} setValue={setCode} compact />
-      ) : (
-        <form
-          role="search"
-          onSubmit={(event) => {
-            event.preventDefault()
-            navigate('/#surat')
-          }}
-        >
-          <label htmlFor="cari" className="sr-only">
-            Cari layanan surat
-          </label>
-          <div className="action-row">
-            <AppIcon name="search" aria-hidden="true" />
-            <input
-              type="search"
-              id="cari"
-              name="surat"
-              placeholder="Cari surat, misalnya domisili…"
-              autoComplete="off"
-              value={search}
-              onChange={(event) => onSearch(event.target.value)}
-            />
-            <button className="portal-cta" type="submit">
-              Cari
-              <AppIcon name="arrow-right" aria-hidden="true" />
-            </button>
-          </div>
-        </form>
-      )}
+      <div key={tracking ? 'tiket' : 'cari'} className="action-panel-body">
+        {tracking ? (
+          <ReceiptForm value={code} setValue={setCode} compact />
+        ) : (
+          <form
+            role="search"
+            onSubmit={(event) => {
+              event.preventDefault()
+              navigate('/#surat')
+            }}
+          >
+            <label htmlFor="cari" className="sr-only">
+              Cari layanan surat
+            </label>
+            <div className="action-row">
+              <AppIcon name="search" aria-hidden="true" />
+              <input
+                type="search"
+                id="cari"
+                name="surat"
+                placeholder="Cari surat, misalnya domisili…"
+                autoComplete="off"
+                value={search}
+                onChange={(event) => onSearch(event.target.value)}
+              />
+              <button className="portal-cta" type="submit">
+                Cari
+                <AppIcon name="arrow-right" aria-hidden="true" />
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
     </div>
   )
 }

@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { AppIcon } from '@/components/icons'
+import { Reveal } from '@/components/ui'
 import type { LayananPublik } from '../data'
 
 export function RequirementsAccordion({ data, loading }: { data?: LayananPublik; loading?: boolean }) {
   return (
     <section id="syarat" tabIndex={-1} aria-labelledby="requirements-heading" className="requirements">
-      <div>
+      <Reveal>
         <h2 id="requirements-heading">Syarat Berkas</h2>
         <p>Pilih jenis surat untuk melihat berkas yang perlu disiapkan.</p>
         {data && <p>Target waktu pemeriksaan per tahap</p>}
@@ -19,8 +20,8 @@ export function RequirementsAccordion({ data, loading }: { data?: LayananPublik;
             ))}
           </dl>
         )}
-      </div>
-      <div>
+      </Reveal>
+      <Reveal delay={70}>
         {!data && <p role="status">{loading ? 'Memuat persyaratan…' : 'Persyaratan belum tersedia.'}</p>}
         {data?.jenis_surat.length === 0 && <p>Belum ada persyaratan yang tercatat.</p>}
         {data?.jenis_surat.map((letter) => (
@@ -30,20 +31,22 @@ export function RequirementsAccordion({ data, loading }: { data?: LayananPublik;
               {letter.nama}
               <AppIcon name="chevron-down" aria-hidden="true" />
             </summary>
-            <ul>
-              {letter.persyaratan.map((item) => (
-                <li key={item}>
-                  <AppIcon name="check-circle" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <Link className="portal-cta" to="/app/surat/baru">
-              Pilih jenis dan ajukan surat <AppIcon name="arrow-right" aria-hidden="true" />
-            </Link>
+            <div className="requirements-body">
+              <ul>
+                {letter.persyaratan.map((item) => (
+                  <li key={item}>
+                    <AppIcon name="check-circle" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link className="portal-cta" to="/app/surat/baru">
+                Pilih jenis dan ajukan surat <AppIcon name="arrow-right" aria-hidden="true" />
+              </Link>
+            </div>
           </details>
         ))}
-      </div>
+      </Reveal>
     </section>
   )
 }

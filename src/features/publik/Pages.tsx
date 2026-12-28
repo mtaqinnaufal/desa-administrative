@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { Alert, Card, Skeleton } from '@/components/ui'
+import { Alert, Card, Reveal, Skeleton } from '@/components/ui'
 import { PublicHero } from './components/PublicHero'
 import { ComplaintBanner } from './components/ComplaintBanner'
 import { ServiceGrid } from './components/ServiceGrid'
@@ -68,7 +68,8 @@ export function BerandaPublik() {
       )}
       <ComplaintBanner />
       <RequirementsAccordion data={layanan.data} loading={layanan.isPending} />
-      <section aria-labelledby="program-title">
+      <Reveal>
+        <section aria-labelledby="program-title">
         <SectionHeading
           id="program-title"
           title="Program bantuan sosial"
@@ -118,9 +119,11 @@ export function BerandaPublik() {
             ))}
           </div>
         )}
-      </section>
+        </section>
+      </Reveal>
 
-      <section aria-labelledby="aset-title">
+      <Reveal>
+        <section aria-labelledby="aset-title">
         <SectionHeading
           id="aset-title"
           title="Katalog aset desa"
@@ -173,9 +176,11 @@ export function BerandaPublik() {
             })}
           </div>
         )}
-      </section>
+        </section>
+      </Reveal>
 
-      <section aria-labelledby="statistik-title" className="overflow-hidden rounded-3xl bg-plum-900 text-white">
+      <Reveal>
+        <section aria-labelledby="statistik-title" className="overflow-hidden rounded-3xl bg-plum-900 text-white">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
           <div className="relative p-6 sm:p-8 lg:p-10">
             <div className="relative">
@@ -262,7 +267,8 @@ export function BerandaPublik() {
             )}
           </div>
         </div>
-      </section>
+        </section>
+      </Reveal>
 
       <Alert tone="info" title="Data simulasi">
         Portal ini menggunakan data fiktif untuk simulasi layanan Desa Sumbermakmur.
