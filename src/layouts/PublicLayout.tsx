@@ -16,7 +16,7 @@ const more = [
   { to: '/layanan', label: 'Semua layanan' },
   { to: '/bansos', label: 'Bansos' },
   { to: '/aset', label: 'Aset desa' },
-  { to: '/verifikasi', label: 'Verifikasi surat' },
+  { to: '/verifikasi', label: 'Pindai QR Surat' },
   { to: '/lacak', label: 'Lacak pengajuan' },
 ]
 
@@ -76,6 +76,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         onClick={closeMenu}
         aria-current={location.pathname + location.hash === to ? 'page' : undefined}
       >
+        {to === '/verifikasi' && <AppIcon name="qr-code" className="size-5" aria-hidden="true" />}
         {label}
       </Link>
     ))
@@ -93,15 +94,24 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           <nav aria-label="Navigasi publik" className="portal-links mx-auto hidden lg:flex">
             {navLinks(false)}
           </nav>
+          <Link
+            to="/verifikasi"
+            className="scan-link ml-auto lg:ml-0"
+            onClick={closeMenu}
+            aria-current={location.pathname === '/verifikasi' ? 'page' : undefined}
+          >
+            <AppIcon name="qr-code" aria-hidden="true" className="size-5" />
+            Pindai QR Surat
+          </Link>
           {!compact && (
-            <Link className="ticket-link ml-auto lg:ml-0" to="/#tiket" onClick={closeMenu}>
+            <Link className="ticket-link ml-auto md:ml-0" to="/#tiket" onClick={closeMenu}>
               <AppIcon name="search" className="hidden size-4 sm:block" aria-hidden="true" />
               Cek Tiket
             </Link>
           )}
           <Link
             to={compact ? '/lacak' : cta}
-            className={cn('portal-cta', compact && 'ml-auto')}
+            className={cn('portal-cta', compact && 'ml-auto md:ml-0')}
             onClick={closeMenu}
           >
             {compact ? 'Cek Tiket' : loading ? 'Memuat…' : profile ? 'Dasbor' : 'Masuk'}

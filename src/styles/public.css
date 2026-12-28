@@ -25,6 +25,7 @@
   justify-content: space-between;
 }
 .portal-links a,
+.scan-link,
 .ticket-link,
 .portal-cta {
   display: flex;
@@ -47,12 +48,30 @@
 }
 .portal-links a:hover,
 .portal-links a[aria-current],
+.scan-link:hover,
+.scan-link[aria-current],
 .ticket-link:hover {
   background: #e5f6ed;
   color: var(--color-primary);
 }
 .ticket-link {
   border: 1px solid #98c4aa;
+}
+.scan-link {
+  white-space: nowrap;
+}
+@media (width < 768px) {
+  .scan-link {
+    display: none;
+  }
+}
+@media (1024px <= width < 1120px) {
+  .portal-nav .portal-width {
+    gap: 6px;
+  }
+  .portal-links a, .scan-link {
+    padding-inline: 7px;
+  }
 }
 .portal-cta {
   display: inline-flex;
