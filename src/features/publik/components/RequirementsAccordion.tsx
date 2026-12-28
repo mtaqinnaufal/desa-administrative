@@ -1,11 +1,20 @@
 import { Link } from 'react-router-dom'
 import { AppIcon } from '@/components/icons'
 import { Reveal } from '@/components/ui'
+import { cn } from '@/components/ui/utils'
 import type { LayananPublik } from '../data'
 
-export function RequirementsAccordion({ data, loading }: { data?: LayananPublik; loading?: boolean }) {
+export function RequirementsAccordion({
+  data,
+  loading,
+  className,
+}: {
+  data?: LayananPublik
+  loading?: boolean
+  className?: string
+}) {
   return (
-    <section id="syarat" tabIndex={-1} aria-labelledby="requirements-heading" className="requirements">
+    <section id="syarat" tabIndex={-1} aria-labelledby="requirements-heading" className={cn('requirements', className)}>
       <Reveal>
         <h2 id="requirements-heading">Syarat Berkas</h2>
         <p>Pilih jenis surat untuk melihat berkas yang perlu disiapkan.</p>
