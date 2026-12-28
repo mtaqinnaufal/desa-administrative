@@ -70,17 +70,31 @@ function LoginPage() {
 
   return (
     <div className="login-layout mx-auto grid w-full max-w-6xl gap-3 sm:gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
-      <section className="hero-field relative hidden flex-col justify-between overflow-hidden rounded-3xl p-6 text-white sm:p-8 lg:order-1 lg:flex">
+      <section className="hero-field relative hidden flex-col justify-between overflow-hidden rounded-3xl p-8 text-white lg:order-1 lg:flex">
+        <img
+          src="/images/sumbermakmur-hero.webp"
+          alt=""
+          width="1344"
+          height="756"
+          className="absolute inset-0 size-full object-cover object-[72%_50%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-linear-to-b from-[#06241a]/82 via-[#06241a]/12 to-[#06241a]/84"
+        />
         <div className="relative">
           <h1 className="text-3xl font-extrabold leading-tight">Selamat datang di LADESA</h1>
-          <p className="mt-3 max-w-sm leading-7 text-plum-100">
+          <p className="mt-3 max-w-sm leading-7 text-emerald-50/90">
             Ajukan layanan dan pantau perkembangannya dengan akun Anda.
           </p>
         </div>
-        <img src="/illustrations/pelayanan-desa.webp" width="1536" height="1024" alt="" className="my-4 max-h-72 object-contain" />
-        <div className="relative flex items-start gap-3 border-t border-white/15 pt-4 text-xs leading-5 text-plum-100">
-          <AppIcon name="shield-check" className="mt-0.5 size-4 shrink-0 text-amber-300" />
-          <p>Semua data di aplikasi ini fiktif. Kredensial demo dibagikan melalui kanal resmi.</p>
+        <div className="relative border-t border-white/20 pt-4">
+          <p className="text-sm font-semibold text-white">Desa Sumbermakmur</p>
+          <p className="text-xs text-emerald-50/80">Kec. Sukamaju · Kab. Cendana</p>
+          <div className="mt-3 flex items-start gap-2.5 text-xs leading-5 text-emerald-50/85">
+            <AppIcon name="shield-check" className="mt-0.5 size-4 shrink-0 text-amber-300" />
+            <p>Semua data di aplikasi ini fiktif. Kredensial demo dibagikan melalui kanal resmi.</p>
+          </div>
         </div>
       </section>
 
