@@ -69,6 +69,9 @@
   --radius-3xl: 1.5rem;
   --shadow-lift: 0 14px 36px -16px rgb(15 81 50 / 22%);
   --shadow-float: 0 12px 32px rgb(15 81 50 / 8%);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Keep the login task in one viewport on compact screens. Secondary demo
@@ -306,20 +309,20 @@
 }
 
 .animate-rise {
-  animation: ladesa-rise 0.68s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+  animation: ladesa-rise 0.56s var(--ease-out) both;
   animation-delay: var(--delay, 0ms);
 }
 
 .page-enter {
-  animation: ladesa-rise 0.42s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+  animation: ladesa-rise 0.34s var(--ease-out) both;
 }
 
 .animate-fade {
-  animation: ladesa-fade 0.3s ease-out both;
+  animation: ladesa-fade 0.24s var(--ease-out) both;
 }
 
 .animate-dialog {
-  animation: ladesa-dialog-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: ladesa-dialog-in 0.26s var(--ease-out) both;
 }
 
 .animate-float {
@@ -328,23 +331,28 @@
 
 .animate-bar {
   transform-origin: left center;
-  animation: ladesa-bar-grow 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: var(--delay, 150ms);
+  animation: ladesa-bar-grow 0.85s var(--ease-out) both;
+  animation-delay: var(--delay, 120ms);
 }
 
 /* Scroll reveal: the Reveal component adds .is-visible when it enters the viewport. */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 20px, 0);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 0.8, 0.24, 1),
-    transform 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
+    opacity 0.58s var(--ease-out),
+    transform 0.62s var(--ease-out);
   transition-delay: var(--delay, 0ms);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+.reveal:not(.is-visible) .animate-bar,
+.reveal:not(.is-visible) .animate-rise {
+  animation-play-state: paused;
 }
 
 /* Horizontally draggable card rail (mouse drag + native touch scrolling). */
@@ -431,7 +439,8 @@
   .animate-dialog,
   .animate-fade,
   .animate-bar,
-  .skeleton-shimmer {
+  .skeleton-shimmer,
+  .village-hero-bg {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
