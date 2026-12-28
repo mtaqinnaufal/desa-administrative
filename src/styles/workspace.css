@@ -1,0 +1,212 @@
+.portal:has(.login-main) {
+  background:
+    radial-gradient(ellipse at 10% 5%, #10b98120, transparent 55%),
+    radial-gradient(ellipse at 95% 90%, #f59e0b24, transparent 55%), var(--color-paper);
+}
+.workspace .page-heading {
+  margin-bottom: 0;
+}
+.workspace .page-heading h1 {
+  line-height: 1.23;
+  overflow-wrap: anywhere;
+}
+.workspace :is(input:not([type='checkbox'], [type='radio'], [type='file']), select, textarea),
+.portal :is(input, select, textarea) {
+  background-color: white;
+  color: var(--color-ink);
+  font-size: 1rem;
+  min-width: 0;
+  min-height: 48px;
+  caret-color: var(--color-primary);
+}
+.workspace [aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+.workspace :is(button, summary, select):enabled {
+  cursor: pointer;
+}
+.dashboard .page-heading {
+  border-radius: 24px;
+  padding: clamp(18px, 3vw, 36px);
+  background:
+    radial-gradient(circle at 83% 160%, #fef3c7 0 16%, transparent 16.2%),
+    radial-gradient(circle at 90% -30%, #c5efd9 0 20%, transparent 20.2%),
+    linear-gradient(110deg, #e1f5e9, #f7fcf7);
+  color: var(--color-primary);
+}
+.dashboard .page-heading p {
+  color: #2d523f;
+}
+.dashboard .page-heading a {
+  min-height: 48px;
+  border-radius: 999px;
+}
+.quick-actions a {
+  box-shadow: 0 4px 12px #0f513208;
+}
+.quick-actions a:nth-child(2) {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #78350f;
+}
+.stat-item {
+  border-color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+.stat-item[data-tone='amber'] {
+  background: linear-gradient(135deg, #fffbeb, #fff);
+  border-color: #fde68a;
+}
+.stat-item[data-tone='red'] {
+  background: linear-gradient(135deg, #fff1f2, #fff);
+  border-color: #fecdd3;
+}
+.stat-item[data-tone='green'] {
+  background: linear-gradient(135deg, #ecfdf5, #fff);
+  border-color: #a7f3d0;
+}
+.stat-item[data-tone='red'] .font-display {
+  color: #9f1239;
+}
+.stat-item[data-tone='amber'] .font-display {
+  color: #92400e;
+}
+.submission {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+.submission-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 20px;
+}
+.submission-steps li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+  gap: 8px;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.submission-steps span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: #f1f5f9;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+.submission-steps [data-done='true'] span {
+  background: #d1fae5;
+  color: #0f5132;
+}
+.submission-steps [aria-current] {
+  font-weight: 800;
+  color: var(--color-primary);
+}
+.submission-steps [aria-current] span {
+  color: #fff;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 4px #d1fae5;
+}
+.submission form > div:last-child {
+  justify-content: flex-end;
+}
+.receipt.glass {
+  background-color: #fffffff5;
+}
+.receipt svg.size-14 {
+  animation: ladesa-rise 0.25s ease-out;
+}
+@media (max-width: 767px) {
+  .dashboard .page-heading {
+    background: linear-gradient(120deg, #e1f5e9, #fffbeb);
+    border: 1px solid #cce8d7;
+  }
+  .dashboard .page-heading h1 {
+    font-size: 1.5rem;
+  }
+  .dashboard .page-heading p {
+    line-height: 1.5;
+  }
+  .quick-actions a {
+    flex-direction: column;
+    align-items: start;
+    padding: 14px;
+    gap: 8px;
+  }
+  .quick-actions a > span:last-child {
+    display: none;
+  }
+  .stat-item {
+    padding: 16px;
+  }
+  .dashboard section[aria-label='Ringkasan wilayah'] .stat-item {
+    flex-direction: column-reverse;
+    justify-content: start;
+  }
+  .dashboard nav a {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .submission-steps li {
+    font-size: 0.875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace :is(a, button, .stat-item):hover {
+    translate: none;
+  }
+}
+
+.workspace :where(.letter-request, .benefit-request) {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+.workspace :where(.letter-request, .benefit-request) form h2 {
+  font-size: 1.125rem;
+  color: var(--color-primary);
+}
+.workspace :where(.letter-request, .benefit-request) form p:not([role='alert']),
+.workspace .submission form p,
+.workspace .dashboard section p.text-sm,
+.portal main p.text-sm:not(.login-card p),
+.portal main ul.text-sm {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.letter-request form button[aria-pressed] {
+  border-radius: 18px;
+}
+.letter-request form button[aria-pressed='true'] {
+  background: #ecfdf5;
+}
+.letter-request form button[aria-pressed] > span:first-child {
+  background-color: var(--color-plum-100);
+  color: var(--color-primary);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+.workspace form button[type='submit'] {
+  min-height: 48px;
+}
+.workspace .submission form [role='alert'] {
+  overflow-wrap: anywhere;
+}
+.workspace .submission form > div:last-child button {
+  min-width: 0;
+}
+@media (max-width: 639px) {
+  .workspace .dashboard nav a {
+    flex-direction: column;
+  }
+  .workspace .submission form > div:last-child button {
+    width: 100%;
+  }
+}

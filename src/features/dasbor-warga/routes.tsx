@@ -78,39 +78,25 @@ export function WargaDashboard() {
         <ErrorState title="Ringkasan belum dapat dimuat" message="Pengajuan Anda tetap aman. Coba muat kembali." onRetry={() => void query.refetch()} />
       ) : (
         <>
-          <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan pengajuan">
-            {modul.map((item, index) => {
-              const rows = query.data[item.key]
-              const menunggu = rows.filter((row) => row.status.startsWith('menunggu_')).length
-              const butuhRevisi = rows.filter((row) => row.status === 'revisi').length
-              const selesai = rows.filter((row) => statusSelesai(item.key, row.status)).length
-              return (
-                <Card
+          <section className="grid gap-3" aria-labelledby="buat-baru-title">
+            <h2 id="buat-baru-title" className="text-2xl font-bold text-plum-950">Buat pengajuan baru</h2>
+            <div className="quick-actions grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {modul.map((item) => (
+                <Link
                   key={item.key}
-                  style={{ '--delay': `${index * 60}ms` } as CSSProperties}
-                  className="animate-rise group flex flex-col gap-4 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-plum-200"
+                  className="group inline-flex min-h-20 items-center gap-3 rounded-2xl border border-plum-200 bg-white px-4 text-base font-bold text-plum-900 transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-plum-300 hover:bg-plum-50/50 hover:shadow-[var(--shadow-float)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+                  to={item.key === 'surat' ? '/app/surat/baru' : item.key === 'pengaduan' ? '/app/pengaduan/baru' : item.path}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-base font-bold text-plum-950">{item.label}</h2>
-                    <span className={cn('inline-flex size-10 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:-rotate-6', item.tint)}>
-                      <AppIcon name={item.icon} className="size-5" />
-                    </span>
-                  </div>
-                  <p className="font-display text-4xl font-extrabold leading-none tabular-nums tracking-tight text-plum-950">{rows.length}</p>
-                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
-                    <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-amber-500" />{menunggu} menunggu</span>
-                    <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-hibiscus-500" />{butuhRevisi} revisi</span>
-                    <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-600" />{selesai} selesai</span>
-                  </div>
-                  <Link
-                    className="mt-auto inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-plum-800 transition-colors hover:text-plum-950 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
-                    to={item.path}
-                  >
-                    Lihat pengajuan <AppIcon name="arrow-right" aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </Link>
-                </Card>
-              )
-            })}
+                  <span className={cn('inline-flex size-11 items-center justify-center rounded-full', item.tint)}>
+                    <AppIcon name={item.icon} aria-hidden="true" className="size-5" />
+                  </span>
+                  <span className="flex-1">{item.label}</span>
+                  <span className="inline-flex size-8 items-center justify-center rounded-lg border border-plum-200 text-plum-700 transition-colors group-hover:border-plum-700 group-hover:bg-plum-700 group-hover:text-white">
+                    {item.key === 'surat' || item.key === 'pengaduan' ? <AppIcon name="plus" aria-hidden="true" className="size-4" /> : <AppIcon name="arrow-up-right" aria-hidden="true" className="size-4" />}
+                  </span>
+                </Link>
+              ))}
+            </div>
           </section>
 
           {revisi.length > 0 && (
@@ -142,25 +128,40 @@ export function WargaDashboard() {
             </section>
           )}
 
-          <section className="grid gap-3" aria-labelledby="buat-baru-title">
-            <h2 id="buat-baru-title" className="text-2xl font-bold text-plum-950">Buat pengajuan baru</h2>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              {modul.map((item) => (
-                <Link
+          <h2 className="text-2xl font-bold text-plum-950">Pengajuan saya</h2>
+          <section className="-mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan pengajuan">
+            {modul.map((item, index) => {
+              const rows = query.data[item.key]
+              const menunggu = rows.filter((row) => row.status.startsWith('menunggu_')).length
+              const butuhRevisi = rows.filter((row) => row.status === 'revisi').length
+              const selesai = rows.filter((row) => statusSelesai(item.key, row.status)).length
+              return (
+                <Card
                   key={item.key}
-                  className="group inline-flex min-h-14 items-center gap-3 rounded-2xl border border-plum-200 bg-white px-4 text-sm font-semibold text-plum-900 transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-plum-300 hover:bg-plum-50/50 hover:shadow-[var(--shadow-float)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
-                  to={item.key === 'surat' ? '/app/surat/baru' : item.key === 'pengaduan' ? '/app/pengaduan/baru' : item.path}
+                  style={{ '--delay': `${index * 60}ms` } as CSSProperties}
+                  className="animate-rise group flex flex-col gap-4 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-plum-200"
                 >
-                  <span className={cn('inline-flex size-9 items-center justify-center rounded-xl', item.tint)}>
-                    <item.icon aria-hidden="true" className="size-4" />
-                  </span>
-                  <span className="flex-1">{item.label}</span>
-                  <span className="inline-flex size-8 items-center justify-center rounded-lg border border-plum-200 text-plum-700 transition-colors group-hover:border-plum-700 group-hover:bg-plum-700 group-hover:text-white">
-                    {item.key === 'surat' || item.key === 'pengaduan' ? <AppIcon name="plus" aria-hidden="true" className="size-4" /> : <AppIcon name="arrow-up-right" aria-hidden="true" className="size-4" />}
-                  </span>
-                </Link>
-              ))}
-            </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-base font-bold text-plum-950">{item.label}</h2>
+                    <span className={cn('inline-flex size-10 items-center justify-center rounded-full transition-transform duration-300 group-hover:-rotate-6', item.tint)}>
+                      <AppIcon name={item.icon} className="size-5" />
+                    </span>
+                  </div>
+                  <p className="font-display text-4xl font-extrabold leading-none tabular-nums tracking-tight text-plum-950">{rows.length}</p>
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-600">
+                    <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-amber-500" />{menunggu} menunggu</span>
+                    <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-hibiscus-500" />{butuhRevisi} revisi</span>
+                    <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-600" />{selesai} selesai</span>
+                  </div>
+                  <Link
+                    className="mt-auto inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-plum-800 transition-colors hover:text-plum-950 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+                    to={item.path}
+                  >
+                    Lihat pengajuan <AppIcon name="arrow-right" aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </Link>
+                </Card>
+              )
+            })}
           </section>
 
           {query.data.surat.length + query.data.pengaduan.length + query.data.bansos.length + query.data.aset.length === 0 && (

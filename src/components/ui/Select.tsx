@@ -13,7 +13,7 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 export function Select({ options, placeholder, invalid, className, ...props }: SelectProps) {
   return (
     <span className="relative block">
-      <select {...props} aria-invalid={invalid || undefined} className={cn(inputClassName, 'appearance-none pr-10', invalid && 'border-red-700 focus:border-red-700 focus:ring-red-700/20', className)}>
+      <select {...props} aria-invalid={invalid || props['aria-invalid'] || undefined} className={cn(inputClassName, 'appearance-none pr-10', invalid && 'border-red-700 focus:border-red-700 focus:ring-red-700/20', className)}>
         {placeholder && <option value="">{placeholder}</option>}
         {options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
       </select>

@@ -1,9 +1,11 @@
 # Status Track B
-- Task terakhir: B11 - set ikon LADESA, font hero, mockup surat, lifecycle pemindai QR, dan crash dashboard pusat (`b/11-icon-hero-scanner`)
-- Selesai: ikon UI diganti SVG lokal (74 ikon; tidak ada import lucide di `src`); Archivo dipakai sebagai display, hero lebih restrained, mockup surat diperbesar
-- QR: start-up punya timeout 7 detik, fallback izin/kamera, cleanup idempoten tertunda, dan stop/reset aman saat gagal; input manual tetap tersedia
-- Cek: typecheck lulus; lint 0 error (4 warning Fast Refresh); build lulus (warning chunk besar dan annotation Zod); test 20/20 lulus
-- Fix `/pusat`: tiga KPI dashboard masih merujuk ikon Lucide yang sudah dihapus saat migrasi; seluruh KPI kini memakai ikon SVG lokal.
-- Cek terakhir: typecheck lulus; lint 0 error (4 warning Fast Refresh); test 20/20. `/pusat` terproteksi dan diarahkan ke `/masuk` bila belum login; uji konten setelah login admin pusat dan QR fisik belum dilakukan
-- Kontrak berubah: tidak (type `NavigationItem.icon` sekarang mengacu ke `IconName` lokal)
-- Blocker: fix crash `/pusat` perlu commit/push ke branch PR #23; review manusia tetap diperlukan untuk `src/app/NotFoundPage.tsx`
+- Task terakhir: B13 — redesign portal publik dan ruang kerja warga/admin (`b/13-portal-warga`).
+- Selesai: pencarian enam surat, cek resi, akordion syarat, pengaduan, ilustrasi desa, font lokal, login ringkas, dasbor, dan linimasa.
+- Pengaduan dan peminjaman memakai tiga langkah. Pemeriksaan aset baru memakai ID pilihan yang valid. Resi dapat disalin di empat modul.
+- Login ringkas dari perubahan lokal B12 dipertahankan dan dicek kembali pada 360×640 serta desktop.
+- Cek: lint 0 error (4 peringatan Fast Refresh), typecheck, build (peringatan ukuran bundel), test 24/24 lulus.
+- Chromium: beranda dan empat peran demo pada 360/768/1024/1440, navigasi keyboard, resi publik nyata dari seed, dan simulasi RPC pengiriman tanpa menulis data domain.
+- Bukti: [desktop](track-b/portal/final-home.webp), [ponsel](track-b/portal/final-mobile.webp), [formulir](track-b/portal/adu-new.webp).
+- Blocker: review manusia untuk package.json. Cek terpisah `tsc -p tsconfig.app.json --noEmit` masih mendeteksi 12 error lama pada bansos, verifikasi, dan lib/auth.tsx.
+- Integrasi Track A: alur formulir surat/bansos tetap, mewarisi tampilan bersama dan dialog resi. QR fisik belum diuji.
+- Kontrak berubah: tidak. Backend, rute, dan file Track A tetap.
