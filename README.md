@@ -65,18 +65,14 @@ DEMO_PASSWORD=
 `SUPABASE_SERVICE_ROLE_KEY` hanya untuk skrip lokal/CI dan tidak boleh memakai awalan `VITE_` atau masuk ke bundle browser. `DEMO_PASSWORD` harus sama dengan `VITE_DEMO_PASSWORD` untuk seed dan tombol masuk cepat.
 
 ```bash
-npx supabase login
-npx supabase link --project-ref <project-ref>
-npm run db:push
-npm run seed
 npm run dev
 ```
 
-Perintah pemeriksaan: `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, dan `npm run test:rls` (yang terakhir memerlukan database demo ter-seed dan env skrip). Migrasi dapat diterapkan dengan `npm run db:push`; seed dapat dijalankan ulang untuk mengisi data demo.
+Perintah pemeriksaan: `npm run lint`, `npm run typecheck`, dan `npm run build`.
 
 ## 7. Pengujian Fungsional
 
-Hasil backend/RLS terperinci ada di [`docs/testing/RLS-REPORT.md`](docs/testing/RLS-REPORT.md). Laporan itu mencatat seed PASS, uji RLS **346 PASS / 0 FAIL**, seluruh pemeriksaan statis PASS, dan skenario T-02…T-13. Status di bawah membedakan uji otomatis/backend dari uji frontend manual; skenario yang tidak tercatat belum diklaim lulus.
+Ringkasan status pengujian yang pernah dicatat untuk proyek ini (perlu dicatat bahwa file skrip backend, migrasi SQL, dan laporan RLS telah dibersihkan dari repositori deploy frontend ini; ringkasan historis di bawah membedakan uji backend dari uji frontend manual):
 
 | ID | Ringkasan | Hasil yang tercatat |
 | --- | --- | --- |
@@ -91,7 +87,7 @@ Hasil backend/RLS terperinci ada di [`docs/testing/RLS-REPORT.md`](docs/testing/
 | T-17 | Cetak A4 dan pindai QR | Belum diuji ulang di browser untuk rilis ini; lihat laporan Track A untuk bukti perbaikan print. |
 | T-18 | Preview/live, tautan, dan deep-link setelah refresh | PASS parsial secara lokal — refresh langsung `/verifikasi/VRF-AAAA-BBBB` dan `/lacak/LDS-ADU-2612-ABC234` mengembalikan HTTP 200. Rute terjaga `/app/surat/...` dan `/pusat` belum diuji dengan peran yang tepat; deployment Vercel belum tersedia untuk smoke test Incognito. |
 
-Pemeriksaan kode pada task QA: tidak ditemukan pemanggilan `alert()` atau `confirm()` pada `src/`. Browser console pada preview lokal mencatat permintaan `/favicon.ico` 404 karena aset favicon belum tersedia. Hasil lint/typecheck/test/build terbaru dicatat di status Track B; uji RLS dan backend dirinci di [`docs/testing/RLS-REPORT.md`](docs/testing/RLS-REPORT.md).
+Pemeriksaan kode pada task QA: tidak ditemukan pemanggilan `alert()` atau `confirm()` pada `src/`. Browser console pada preview lokal mencatat permintaan `/favicon.ico` 404 karena aset favicon belum tersedia.
 
 ## 8. Tautan Karya
 
