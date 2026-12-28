@@ -17,22 +17,45 @@ export function HeroActionPanel({ search, onSearch }: SearchProps) {
     <div className="glass action-panel">
       <div className="action-switch" role="group" aria-label="Pilih tindakan">
         <button type="button" aria-pressed={!tracking} onClick={() => navigate('/#cari', { replace: true })}>
-          <AppIcon name="document" aria-hidden="true" />Cari Layanan Surat
+          <AppIcon name="document" aria-hidden="true" />
+          Cari Layanan Surat
         </button>
         <button type="button" aria-pressed={tracking} onClick={() => navigate('/#tiket', { replace: true })}>
-          <AppIcon name="history" aria-hidden="true" />Lacak Nomor Tiket
+          <AppIcon name="history" aria-hidden="true" />
+          Lacak Nomor Tiket
         </button>
       </div>
-      {tracking ? <ReceiptForm value={code} setValue={setCode} compact /> :
-        <form role="search" onSubmit={(event) => { event.preventDefault(); navigate('/#surat') }}>
-          <label htmlFor="cari" className="sr-only">Cari layanan surat</label>
+      {tracking ? (
+        <ReceiptForm value={code} setValue={setCode} compact />
+      ) : (
+        <form
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault()
+            navigate('/#surat')
+          }}
+        >
+          <label htmlFor="cari" className="sr-only">
+            Cari layanan surat
+          </label>
           <div className="action-row">
             <AppIcon name="search" aria-hidden="true" />
-            <input type="search" id="cari" name="surat" placeholder="Cari surat, misalnya domisili…" autoComplete="off"
-              value={search} onChange={(event) => onSearch(event.target.value)} />
-            <button className="portal-cta" type="submit">Cari<AppIcon name="arrow-right" aria-hidden="true" /></button>
+            <input
+              type="search"
+              id="cari"
+              name="surat"
+              placeholder="Cari surat, misalnya domisili…"
+              autoComplete="off"
+              value={search}
+              onChange={(event) => onSearch(event.target.value)}
+            />
+            <button className="portal-cta" type="submit">
+              Cari
+              <AppIcon name="arrow-right" aria-hidden="true" />
+            </button>
           </div>
-        </form>}
+        </form>
+      )}
     </div>
   )
 }

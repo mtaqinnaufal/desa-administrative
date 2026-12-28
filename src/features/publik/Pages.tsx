@@ -13,7 +13,6 @@ import { EmptyState, ErrorState, PageHeader, StatusBadge, Timeline } from '@/com
 import { cn } from '@/components/ui/utils'
 import { extractErrorMessage } from '@/lib/errors'
 import { formatAngka, formatJam, formatPersen, formatTanggal } from '@/lib/format'
-import { STATUS_LABEL } from '@/lib/status'
 import type { JenisLayanan } from '@/types/domain'
 import { fetchAsetPublik, fetchLayananPublik, fetchProgramPublik, fetchStatistikPublik, lacakPengajuan } from './data'
 import { AppIcon } from '@/components/icons'
@@ -68,7 +67,7 @@ export function BerandaPublik() {
         <ServiceGrid letters={layanan.data?.jenis_surat} search={search} reset={() => setSearch('')} />
       )}
       <ComplaintBanner />
-      <RequirementsAccordion data={layanan.data} />
+      <RequirementsAccordion data={layanan.data} loading={layanan.isPending} />
       <section aria-labelledby="program-title">
         <SectionHeading
           id="program-title"
@@ -176,7 +175,7 @@ export function BerandaPublik() {
         )}
       </section>
 
-        <section aria-labelledby="statistik-title" className="overflow-hidden rounded-3xl bg-plum-900 text-white">
+      <section aria-labelledby="statistik-title" className="overflow-hidden rounded-3xl bg-plum-900 text-white">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
           <div className="relative p-6 sm:p-8 lg:p-10">
             <div className="relative">
@@ -263,11 +262,11 @@ export function BerandaPublik() {
             )}
           </div>
         </div>
-        </section>
+      </section>
 
-        <Alert tone="info" title="Data simulasi">
-          Portal ini menggunakan data fiktif untuk simulasi layanan Desa Sumbermakmur.
-        </Alert>
+      <Alert tone="info" title="Data simulasi">
+        Portal ini menggunakan data fiktif untuk simulasi layanan Desa Sumbermakmur.
+      </Alert>
     </div>
   )
 }
@@ -481,8 +480,7 @@ function TrackResult({ code }: { code: string }) {
           <h2 className="mt-1 break-all font-mono text-lg font-bold tracking-wide text-plum-950 sm:text-xl">{query.data.kode_resi}</h2>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge status={query.data.status} jenis={query.data.jenis_layanan} />
-          <span className="text-sm text-slate-600">{STATUS_LABEL[query.data.status]}</span>
+          <StatusBadge status={query.data.status} jenis={query.data.jenis_layanan} className="rounded-full px-4 py-2 text-base" />
         </div>
       </div>
       <div className="p-5 sm:p-6">
@@ -508,7 +506,9 @@ export function LacakPublikPage() {
       <Card className="p-5 sm:p-7">
         <ReceiptForm value={value} setValue={setValue} />
       </Card>
-      {codeForQuery && <TrackResult key={codeForQuery} code={codeForQuery} />}
+      <div aria-live="polite" className="empty:hidden">
+        {codeForQuery && <TrackResult key={codeForQuery} code={codeForQuery} />}
+      </div>
       {normalized && !validReceipt(normalized) && (
         <Alert tone="info" title="Kode resi belum sesuai">
           Periksa format kode resi. Jika masih belum ditemukan, pastikan kode yang dimasukkan benar.
