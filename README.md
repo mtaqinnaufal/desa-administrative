@@ -5,10 +5,10 @@
 
 **Tema:** Empowering Innovation Through Technology<br>
 **Subtema:** 5 — Pelayanan Publik<br>
-**Tim:** [isi nama tim]<br>
-**Ketua tim:** [isi nama ketua tim]<br>
-**Anggota:** [isi nama anggota, 1–3 orang]<br>
-**Perguruan Tinggi:** [isi nama perguruan tinggi yang sama untuk seluruh anggota]
+**Tim:** Smoke Beef Jalapeno<br>
+**Ketua tim:** Muhammad Ziqri Farezal<br>
+**Anggota:** Naufal Muttaqin, Muh. Raihan Huda Negara<br>
+**Perguruan Tinggi:** Institut Teknologi PLN
 
 ---
 
@@ -192,18 +192,18 @@ Akun demonstrasi fiktif:
 
 Sesuai ketentuan pengumpulan IT Competition 2026 cabang Web Development:
 
-- **Proposal singkat PDF:** [isi URL] — memuat Pendahuluan (Latar Belakang dan Identifikasi Masalah), Solusi dan Nilai Inovasi, Target Pengguna dan Fitur Utama, Arsitektur Sistem dan Spesifikasi Teknologi, Petunjuk Penggunaan dan Hasil Implementasi, serta Potensi Pengembangan.
-- **Website live / demo aktif:** [isi URL] — alternatifnya tautan video demo YouTube: [isi URL]
+- **Proposal singkat PDF:** [isi URL] — berkas final `WEBDEV_SMOKEBEEFJALAPENO_INSTITUTTEKNOLOGIPLN.pdf`, memuat Pendahuluan (Latar Belakang dan Identifikasi Masalah), Solusi dan Nilai Inovasi, Target Pengguna dan Fitur Utama, Arsitektur Sistem dan Spesifikasi Teknologi, Petunjuk Penggunaan dan Hasil Implementasi, serta Potensi Pengembangan.
+- **Website live / demo aktif:** https://desa-administrative-sigma.vercel.app/
 - **Repository GitHub publik:** https://github.com/mtaqinnaufal/desa-administrative — menyertakan kode sumber, migrasi database Supabase, skrip seed, dan README ini.
 
-Nama file mengikuti format `CABANGLOMBA_NAMAKELOMPOK_ASALKAMPUS` (huruf kapital, dipisahkan underscore, tanpa spasi). Pastikan seluruh tautan dapat dibuka oleh panitia dan juri tanpa akses khusus.
+Nama file mengikuti format `CABANGLOMBA_NAMAKELOMPOK_ASALKAMPUS` (huruf kapital, dipisahkan underscore, tanpa spasi), yaitu `WEBDEV_SMOKEBEEFJALAPENO_INSTITUTTEKNOLOGIPLN.pdf`. Pastikan seluruh tautan dapat dibuka oleh panitia dan juri tanpa akses khusus.
 
 ## 10. Tim Pengembang
 
-- **Tim:** [isi nama tim]
-- **Ketua tim:** [isi nama ketua tim]
-- **Anggota (1–3 orang):** [isi nama anggota yang menyetujui publikasi]
-- **Perguruan tinggi:** [isi nama perguruan tinggi yang sama untuk seluruh anggota]
+- **Tim:** Smoke Beef Jalapeno
+- **Ketua tim:** Muhammad Ziqri Farezal
+- **Anggota (1–3 orang):** Naufal Muttaqin, Muh. Raihan Huda Negara
+- **Perguruan tinggi:** Institut Teknologi PLN
 
 Jangan mencantumkan NIM, nomor telepon, atau data identitas pribadi yang tidak diperlukan.
 
