@@ -1,11 +1,9 @@
 # Status Track B
-- Task terakhir: B14 — logo teks ladesa (`b/14-logo-ladesa`), lanjutan B13 di PR #25 yang sudah digabung.
-- Logo: Leckerli One lokal (OFL), navbar publik dan internal, footer, serta inisial l pada tab browser.
-- Cek B14: lint 0 error (4 peringatan lama), typecheck, build dan test 24/24 lulus. Chromium 360–1440 px, dasbor warga dan footer sesuai.
-- Bukti: [desktop](track-b/logo/desktop.png) dan [ponsel](track-b/logo/mobile.png). Tidak ada perubahan kontrak atau dependensi.
-- Selesai: pencarian enam surat, cek resi, akordion syarat, pengaduan, ilustrasi desa, font lokal, login ringkas, dasbor, dan linimasa.
-- Pengaduan dan peminjaman memakai tiga langkah. Pemeriksaan aset baru memakai ID pilihan yang valid. Resi dapat disalin di empat modul.
-- Login ringkas dari perubahan lokal B12 dipertahankan dan dicek kembali pada 360×640 serta desktop.
-- Chromium: beranda dan empat peran demo pada 360/768/1024/1440, navigasi keyboard, resi publik nyata dari seed, dan simulasi RPC pengiriman tanpa menulis data domain.
-- Catatan B13: pemeriksaan tambahan tsc -p tsconfig.app.json masih mendeteksi 12 error lama pada bansos, verifikasi dan lib/auth.tsx.
-- Blocker B14: tidak ada.
+- Task terakhir: B15 — akses pemindai surat di navbar publik (`b/15-akses-pemindai`), sesudah PR #27.
+- Selesai: tautan Pindai QR Surat di navbar mulai lebar 768 px, menu ponsel, dan footer. Tetap ke /verifikasi.
+- Cek: lint 0 error (4 warning lama), typecheck, build, dan test 27/27 lulus. Chromium 360–1440 px, keyboard, gambar QR dan verifikasi surat seed berhasil.
+- Bukti: [desktop](track-b/pindai/desktop.png), [ponsel](track-b/pindai/ponsel.png).
+- Integrasi: kamera dan gambar milik Track A sudah masuk melalui PR #27. Pengujian memakai kamera virtual, belum ponsel fisik.
+- Cek terpisah tsc -p tsconfig.app.json masih mendeteksi 6 error lama pada bansos dan lib/auth.tsx.
+- Kontrak berubah: tidak. Blocker: tidak ada.
+- Sebelumnya: B14 logo Leckerli One (PR #26), B13 portal dan ruang kerja (PR #25).
