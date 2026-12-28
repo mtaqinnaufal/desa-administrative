@@ -33,7 +33,7 @@ function QueryError({ error, retry }: { error: unknown; retry: () => void }) {
 
 function SectionHeading({ id, title, description, action }: { id?: string; title: string; description?: string; action?: ReactNode }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-2xl">
         <h2 id={id} className="text-2xl font-bold tracking-[-0.03em] text-plum-950 sm:text-3xl">{title}</h2>
         {description && <p className="mt-2 text-base leading-7 text-slate-600 sm:text-base">{description}</p>}
@@ -64,10 +64,10 @@ export function BerandaPublik() {
       {layanan.isError ? (
         <div tabIndex={-1} id="surat"><QueryError error={layanan.error} retry={() => void layanan.refetch()} /></div>
       ) : (
-        <ServiceGrid letters={layanan.data?.jenis_surat} search={search} reset={() => setSearch('')} />
+        <ServiceGrid letters={layanan.data?.jenis_surat} search={search} reset={() => setSearch('')} mobileCarousel />
       )}
       <ComplaintBanner />
-      <RequirementsAccordion data={layanan.data} loading={layanan.isPending} />
+      <RequirementsAccordion data={layanan.data} loading={layanan.isPending} className="home-band" />
       <Reveal>
         <section aria-labelledby="program-title">
         <SectionHeading
@@ -93,7 +93,7 @@ export function BerandaPublik() {
         ) : programs.data.length === 0 ? (
           <EmptyState title="Belum ada program" description="Informasi program bantuan akan ditampilkan di sini." />
         ) : (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2">
             {programs.data.slice(0, 4).map((p) => (
               <Card key={p.id} className="flex flex-col gap-4 p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-plum-200 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -122,7 +122,7 @@ export function BerandaPublik() {
         </section>
       </Reveal>
 
-      <Reveal>
+      <Reveal className="home-band">
         <section aria-labelledby="aset-title">
         <SectionHeading
           id="aset-title"
