@@ -1,3 +1,4 @@
+import { ReceiptDialog } from '@/components/workflow/ReceiptDialog'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { BrandMark } from '@/components/brand'
@@ -71,7 +72,7 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
 
   const profileSummary = (compact = false) => (
     <div className={cn('flex min-w-0 items-center gap-2.5', compact && 'rounded-xl bg-plum-50/70 p-3')}>
-      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-plum-100 text-xs font-bold text-plum-900" aria-hidden="true">
+      <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-bold text-plum-900" aria-hidden="true">
         {initialsOf(profile?.nama_lengkap)}
       </span>
       <div className="min-w-0">
@@ -82,11 +83,11 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
   )
 
   return (
-    <div className="paper-surface flex min-h-screen flex-col text-ink">
+    <div className="workspace paper-surface flex min-h-screen flex-col text-ink">
       <a className="skip-link" href="#konten">Lewati ke konten</a>
 
-      <header className="sticky top-0 z-40 border-b border-plum-100/80 bg-paper/90 backdrop-blur-xl">
-        <div className="mx-auto flex min-h-16 max-w-screen-2xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+      <header className="glass sticky top-0 z-40">
+        <div className="mx-auto flex min-h-16 max-w-[1280px] items-center gap-3 px-4 sm:px-6 lg:px-8">
           <Link
             to={home}
             aria-label="LADESA — portal layanan"
@@ -109,8 +110,8 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
                 end={end}
                 className={({ isActive }) =>
                   cn(
-                    'inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800 xl:px-3',
-                    isActive ? 'bg-plum-100/75 text-plum-900' : 'text-slate-700 hover:bg-plum-50 hover:text-plum-900',
+                    'inline-flex min-h-12 items-center gap-1.5 rounded-full px-2.5 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800 xl:px-3',
+                    isActive ? 'bg-primary text-white' : 'text-slate-700 hover:bg-plum-50 hover:text-plum-900',
                   )
                 }
               >
@@ -165,7 +166,7 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
             menuOpen ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-3 opacity-0',
           )}
         >
-          <div className="mx-auto grid max-w-screen-2xl gap-3">
+          <div className="mx-auto grid max-w-[1280px] gap-3">
             {profileSummary(true)}
             <div className="grid gap-1">
               {nav.map(({ to, label, icon, end }, index) => (
@@ -206,10 +207,13 @@ export function RoleShell({ children }: { children: React.ReactNode }) {
         </nav>
       </header>
 
-      <main id="konten" tabIndex={-1} className="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        <div key={location.pathname} className="page-enter">{children}</div>
+      <main id="konten" tabIndex={-1} className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <div key={location.pathname} className={cn('page-enter', ['/app', '/admin', '/pusat'].includes(location.pathname) && 'dashboard',
+          location.pathname === '/app/surat/baru' && 'letter-request',
+          location.pathname.endsWith('/daftar') && 'benefit-request')}>{children}</div>
       </main>
 
+      {profile?.role === 'warga' && <ReceiptDialog />}
       <ConfirmDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}

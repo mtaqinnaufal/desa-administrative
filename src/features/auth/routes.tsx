@@ -6,7 +6,6 @@ import { z } from 'zod'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import type { RouteObject } from 'react-router-dom'
 import { Alert, Button, Card, Field, Input } from '@/components/ui'
-import { BrandMark } from '@/components/brand'
 import { useAuth } from '@/lib/auth'
 import { env, isEnvConfigured } from '@/lib/env'
 import { extractErrorMessage } from '@/lib/errors'
@@ -70,49 +69,26 @@ function LoginPage() {
   const onSubmit = async (values: LoginValues) => performLogin(values.email.trim(), values.password)
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
+    <div className="login-layout mx-auto grid w-full max-w-6xl gap-3 sm:gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
       <section className="hero-field relative hidden flex-col justify-between overflow-hidden rounded-3xl p-6 text-white sm:p-8 lg:order-1 lg:flex">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-20 size-72 bg-hibiscus-500/20 blur-3xl" />
-
         <div className="relative">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-amber-200"
-          >
-            <BrandMark className="bg-white/10" />
-            <span className="font-display text-2xl font-extrabold tracking-tight text-white">LADESA</span>
-          </Link>
-        </div>
-
-        <div className="relative my-6 max-w-md">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-300">Portal layanan desa</p>
-          <h1 className="mt-2.5 font-display text-[2.2rem] leading-[1] font-extrabold tracking-[-0.035em] text-white sm:text-[2.7rem]">
-            Masuk ke LADESA
-          </h1>
-          <p className="mt-3 text-sm leading-6 text-plum-100 sm:text-base">
-            Gunakan akun demo untuk melihat layanan dan alur sesuai peran. Sesi Anda tersimpan dengan aman di perangkat ini.
+          <h1 className="text-3xl font-extrabold leading-tight">Selamat datang di LADESA</h1>
+          <p className="mt-3 max-w-sm leading-7 text-plum-100">
+            Ajukan layanan dan pantau perkembangannya dengan akun Anda.
           </p>
-          <ul className="mt-5 grid gap-2 text-sm font-medium text-plum-100">
-            {['4 modul layanan', 'Alur RT → RW → Pusat', 'Lacak via kode resi'].map((item) => (
-              <li key={item} className="flex items-center gap-2.5">
-                <AppIcon name="check-circle" className="size-4 shrink-0 text-amber-300" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
         </div>
-
+        <img src="/illustrations/pelayanan-desa.webp" width="1536" height="1024" alt="" className="my-4 max-h-72 object-contain" />
         <div className="relative flex items-start gap-3 border-t border-white/15 pt-4 text-xs leading-5 text-plum-100">
           <AppIcon name="shield-check" className="mt-0.5 size-4 shrink-0 text-amber-300" />
           <p>Semua data di aplikasi ini fiktif. Kredensial demo dibagikan melalui kanal resmi.</p>
         </div>
       </section>
 
-      <Card className="flex flex-col justify-center p-5 sm:p-6 lg:order-2 lg:p-7">
+      <Card className="login-card shadow-[var(--shadow-float)] flex flex-col justify-center p-4 sm:p-6 lg:order-2 lg:p-7">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-plum-600">Layanan administrasi desa</p>
-          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-plum-950 sm:text-[1.75rem]">Masuk dengan email</h2>
-          <p className="mt-1 text-sm leading-6 text-slate-600">Email dan kata sandi akun LADESA Anda.</p>
+          <p className="login-kicker text-xs font-bold uppercase tracking-[0.14em] text-plum-600">Layanan administrasi desa</p>
+          <h2 className="login-title mt-1.5 text-2xl font-bold tracking-tight text-plum-950 sm:text-[1.75rem]">Masuk dengan email</h2>
+          <p className="login-description mt-1 text-sm leading-6 text-slate-600">Email dan kata sandi akun LADESA Anda.</p>
         </div>
 
         {!isEnvConfigured && (
@@ -126,7 +102,7 @@ function LoginPage() {
           </Alert>
         )}
 
-        <form className="mt-4 grid gap-3.5" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <form className="login-form mt-3 grid gap-2.5 sm:mt-4 sm:gap-3.5" onSubmit={handleSubmit(onSubmit)} noValidate>
           <Field label="Email" required error={errors.email?.message}>
             <Input type="email" autoComplete="username" inputMode="email" placeholder="nama@ladesa.demo" {...register('email')} disabled={!isEnvConfigured || isSubmitting || Boolean(busyEmail)} />
           </Field>
@@ -138,13 +114,13 @@ function LoginPage() {
           </Button>
         </form>
 
-        <div className="my-4 flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-slate-500">
+        <div className="login-divider my-3 flex items-center gap-3 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-slate-500 sm:my-4">
           <span className="h-px flex-1 bg-plum-100" />
           atau masuk cepat
           <span className="h-px flex-1 bg-plum-100" />
         </div>
 
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="login-quick-grid grid grid-cols-2 gap-2">
           {quickAccounts.map((account, index) => {
             const busy = busyEmail === account.email
             return (
@@ -153,7 +129,7 @@ function LoginPage() {
                 type="button"
                 disabled={!isEnvConfigured || Boolean(busyEmail) || isSubmitting}
                 style={{ '--delay': `${index * 55}ms` } as CSSProperties}
-                className="animate-rise group flex min-h-14 items-start gap-2.5 rounded-xl border border-plum-200 bg-white p-3 text-left transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-plum-300 hover:bg-plum-50/50 hover:shadow-[var(--shadow-float)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+                className="animate-rise group flex min-h-12 items-center gap-2 rounded-xl border border-plum-200 bg-white p-2.5 text-left transition-[border-color,background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-plum-300 hover:bg-plum-50/50 hover:shadow-[var(--shadow-float)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-teal-800 sm:min-h-14 sm:items-start sm:gap-2.5 sm:p-3"
                 onClick={() => {
                   if (!env.demoPassword) {
                     setSubmitError('Kata sandi demo belum dikonfigurasi. Isi VITE_DEMO_PASSWORD di .env.local.')
@@ -163,12 +139,12 @@ function LoginPage() {
                   void performLogin(account.email, env.demoPassword)
                 }}
               >
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-plum-800 transition-colors group-hover:bg-amber-200">
+                <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-plum-800 transition-colors group-hover:bg-amber-200 sm:size-8">
                   {busy ? <AppIcon name="loader" className="size-4 animate-spin" /> : <AppIcon name={quickIcons[index]} className="size-4" />}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-plum-950">Masuk sebagai {account.label}</span>
-                  <span className="mt-0.5 block truncate text-xs text-slate-600">{account.detail}</span>
+                  <span className="block text-sm font-bold leading-tight text-plum-950">{account.label}</span>
+                  <span className="login-account-detail mt-0.5 hidden truncate text-xs text-slate-600 sm:block">{account.detail}</span>
                 </span>
               </button>
             )
@@ -180,8 +156,8 @@ function LoginPage() {
           </p>
         )}
 
-        <details className="group mt-3 rounded-xl border border-plum-100 bg-plum-50/40 px-3.5 py-2.5">
-          <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-plum-900">
+        <details className="login-secondary group mt-2 rounded-xl border border-plum-100 bg-plum-50/40 px-3.5 py-2 sm:mt-3 sm:py-2.5">
+          <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-xs font-semibold text-plum-900 sm:text-sm">
             Akun demo lainnya
             <span aria-hidden="true" className="text-xs text-slate-500 transition-transform group-open:rotate-180">▾</span>
           </summary>
@@ -196,12 +172,12 @@ function LoginPage() {
           </ul>
         </details>
 
-        <div className="mt-4 grid gap-1.5 border-t border-plum-100 pt-3 text-xs text-slate-600 lg:hidden">
+        <div className="login-mobile-notes mt-3 grid gap-1.5 border-t border-plum-100 pt-2.5 text-[0.68rem] leading-4 text-slate-600 lg:hidden">
           <p className="flex items-center gap-2"><AppIcon name="check-circle" className="size-3.5 shrink-0 text-plum-600" />4 modul layanan · Alur RT → RW → Pusat · Lacak via kode resi</p>
           <p className="flex items-start gap-2"><AppIcon name="shield-check" className="mt-0.5 size-3.5 shrink-0 text-plum-600" />Semua data di aplikasi ini fiktif. Kredensial demo dibagikan melalui kanal resmi.</p>
         </div>
 
-        <p className="mt-3 text-center text-xs text-slate-600">
+        <p className="login-back-link mt-2 text-center text-xs text-slate-600">
           Belum menemukan halaman?{' '}
           <Link className="font-semibold text-plum-800 underline decoration-plum-300 underline-offset-4 hover:text-plum-950" to="/">
             Kembali ke beranda publik

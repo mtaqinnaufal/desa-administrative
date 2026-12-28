@@ -31,12 +31,12 @@ export function Timeline({ items, showActor = true, showNotes = true }: Timeline
         const isLast = index === items.length - 1
         return (
           <li key={key} className="relative grid grid-cols-[1.9rem_minmax(0,1fr)] gap-3 pb-6 last:pb-0">
-            {!isLast && <span aria-hidden="true" className="absolute left-[0.93rem] top-7 h-full w-px bg-plum-200" />}
+            {!isLast && <span aria-hidden="true" className="absolute left-[.7rem] top-6 h-full w-0.5 bg-plum-200" />}
             <span
               className={
                 isLast
-                  ? 'relative z-10 inline-flex size-6 items-center justify-center rounded-md bg-plum-700 text-white ring-4 ring-white'
-                  : 'relative z-10 inline-flex size-6 items-center justify-center rounded-md border border-amber-200 bg-amber-50 text-plum-800 ring-4 ring-white'
+                  ? 'relative z-10 inline-flex size-6 items-center justify-center rounded-full bg-plum-700 text-white ring-4 ring-plum-100'
+                  : 'relative z-10 inline-flex size-6 items-center justify-center rounded-full border border-plum-200 bg-plum-50 text-plum-800 ring-4 ring-white'
               }
             >
               {isLast ? <AppIcon name="check" aria-hidden="true" className="size-4" /> : <AppIcon name="circle" aria-hidden="true" className="size-3.5" />}
@@ -52,9 +52,9 @@ export function Timeline({ items, showActor = true, showNotes = true }: Timeline
                 )}
               </div>
               <time dateTime={item.waktu} className="mt-1 block text-sm text-slate-600">{formatTanggalJam(item.waktu)}</time>
-              {item.tahap && <p className="mt-1 text-sm text-slate-700">Tahap: {TAHAP_LABEL[item.tahap]}</p>}
+              {item.tahap && <p className="mt-1 text-base text-slate-700">Tahap: {TAHAP_LABEL[item.tahap]}</p>}
               {showActor && (item.aktor || item.actorPeran) && (
-                <p className="mt-1 text-sm text-slate-700">
+                <p className="mt-1 text-base text-slate-700">
                   {item.aktor ?? 'Petugas'}
                   {item.actorPeran ? ` — ${item.actorPeran}` : ''}
                 </p>

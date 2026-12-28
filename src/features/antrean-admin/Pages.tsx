@@ -36,7 +36,7 @@ function RequestCard({ item }: { item: AntreanItem }) {
           <StatusBadge status={item.status} jenis={item.modul} />
         </div>
         <h3 className="mt-2.5 truncate text-lg font-bold text-plum-950">{item.nama_pemohon}</h3>
-        <p className="mt-0.5 break-all font-mono text-xs text-slate-600">{item.kode_resi}</p>
+        <p className="mt-0.5 break-all font-mono text-sm text-slate-600">{item.kode_resi}</p>
         {(item.judul || item.ringkasan) && <p className="mt-1.5 text-sm text-slate-600">{item.judul ?? item.ringkasan}</p>}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
@@ -82,11 +82,11 @@ export function DasborWilayahPage() {
         }
       />
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Ringkasan wilayah">
-        <StatCard label="Menunggu tindakan saya" value={formatAngka(data.menunggu.total)} hint="Rincian per modul di bawah" />
-        <StatCard label="Mendekati tenggat" value={formatAngka(data.mendekati_tenggat)} tone="amber" />
-        <StatCard label="Terlambat" value={formatAngka(data.terlambat)} tone="red" />
-        <StatCard label="Selesai 30 hari" value={formatAngka(data.selesai_30_hari)} tone="green" />
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Ringkasan wilayah">
+        <StatCard icon={<AppIcon name="inbox" className="size-5" />} label="Menunggu tindakan saya" value={formatAngka(data.menunggu.total)} hint="Rincian per modul di bawah" />
+        <StatCard icon={<AppIcon name="clock" className="size-5" />} label="Mendekati tenggat" value={formatAngka(data.mendekati_tenggat)} tone="amber" />
+        <StatCard icon={<AppIcon name="alert" className="size-5" />} label="Terlambat" value={formatAngka(data.terlambat)} tone="red" />
+        <StatCard icon={<AppIcon name="check-circle" className="size-5" />} label="Selesai 30 hari" value={formatAngka(data.selesai_30_hari)} tone="green" />
       </section>
 
       <section aria-labelledby="modul-wilayah-title">
@@ -100,12 +100,12 @@ export function DasborWilayahPage() {
             return (
               <Card key={modul} className="group flex items-center justify-between gap-4 p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-plum-200">
                 <div className="flex items-center gap-3">
-                  <span className={`inline-flex size-11 items-center justify-center rounded-2xl ${MODULE_TINTS[modul]}`}>
+                  <span className={`inline-flex size-11 items-center justify-center rounded-full ${MODULE_TINTS[modul]}`}>
                     <AppIcon name={icon} className="size-5" />
                   </span>
                   <div>
                     <p className="font-semibold text-plum-950">{MODULE_NAMES[modul]}</p>
-                    <p className="mt-0.5 text-xs text-slate-600">Menunggu tindakan</p>
+                    <p className="mt-0.5 text-sm text-slate-600">Menunggu tindakan</p>
                   </div>
                 </div>
                 <p className="font-display text-3xl font-extrabold tabular-nums text-plum-950">{formatAngka(data.menunggu[modul])}</p>
@@ -189,7 +189,7 @@ export function AntreanWilayahPage() {
                     <td className="px-4 py-4"><Badge tone="blue">{MODULE_NAMES[item.modul]}</Badge></td>
                     <td className="px-4 py-4">
                       <p className="truncate font-semibold text-plum-950">{item.nama_pemohon}</p>
-                      <p className="mt-1 truncate font-mono text-xs text-slate-600">{item.kode_resi}</p>
+                      <p className="mt-1 truncate font-mono text-sm text-slate-600">{item.kode_resi}</p>
                     </td>
                     <td className="px-4 py-4"><StatusBadge status={item.status} jenis={item.modul} /></td>
                     <td className="px-4 py-4"><SlaBadge status={item.status} stageEnteredAt={item.stage_entered_at} /></td>

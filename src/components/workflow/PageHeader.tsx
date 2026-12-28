@@ -10,7 +10,7 @@ export interface PageHeaderProps {
 
 export function PageHeader({ title, description, backTo, actions }: PageHeaderProps) {
   return (
-    <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <header className="page-heading mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         {backTo && (
           <Link
@@ -22,10 +22,12 @@ export function PageHeader({ title, description, backTo, actions }: PageHeaderPr
           </Link>
         )}
         <h1 className="text-[1.65rem] leading-[1.08] font-bold tracking-[-0.03em] text-plum-950 sm:text-4xl">
-          {title}
+          {title.split(/(LDS-(?:ASET|ADU|BNS|SRT)-\d{4}-[A-Z2-9]{6})/).map((part, i) =>
+            i % 2 ? <span key={i} translate="no" className="break-all font-mono text-[.8em]">{part}</span> : part
+          )}
         </h1>
         {description && (
-          <p className="mt-2 max-w-[65ch] text-sm leading-6 text-slate-600 sm:text-base">
+          <p className="mt-2 max-w-[65ch] text-base leading-7 text-slate-600">
             {description}
           </p>
         )}

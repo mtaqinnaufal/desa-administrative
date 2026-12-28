@@ -1,3 +1,4 @@
+import { SubmissionActions, SubmissionReview, SubmissionSteps } from '@/components/workflow/SubmissionSteps'
 import { useState } from 'react'
 import { AppIcon } from '@/components/icons'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -59,6 +60,7 @@ function AsetCard({ aset }: { aset: Aset }) {
 
 export function AsetNewPage() {
   const navigate = useNavigate()
+  const [step, setStep] = useState(0)
   const queryClient = useQueryClient()
   const [searchParams] = useSearchParams()
   const [asetId, setAsetId] = useState(searchParams.get('aset') ?? '')
@@ -69,6 +71,12 @@ export function AsetNewPage() {
   const [tanggalError, setTanggalError] = useState('')
   const [errors, setErrors] = useState<FormErrors>({})
   const [errorsLive, setErrorsLive] = useState(false)
+  const clearError = (field: keyof PengajuanValues) =>
+    setErrors((current) => {
+      const next = { ...current }
+      delete next[field]
+      return next
+    })
   const [availabilityError, setAvailabilityError] = useState('')
   const [formError, setFormError] = useState('')
   const asetQuery = useQuery({ queryKey: ['aset', 'katalog-aktif'], queryFn: fetchKatalogAktif })
@@ -88,82 +96,315 @@ export function AsetNewPage() {
 
   const mutation = useMutation({
     mutationFn: async () => {
-      const parsed = pengajuanSchema.safeParse({ aset_id: asetId, jumlah: Number(jumlah), tanggal_mulai: mulai, tanggal_selesai: selesai, keperluan })
+      const parsed = pengajuanSchema.safeParse({
+        aset_id: asetId,
+        jumlah: Number(jumlah),
+        tanggal_mulai: mulai,
+        tanggal_selesai: selesai,
+        keperluan,
+      })
       if (!parsed.success) {
         const next: FormErrors = {}
-        for (const issue of parsed.error.issues) { const key = issue.path[0] as keyof PengajuanValues; next[key] ??= issue.message }
-        const dateIssue = parsed.error.issues.find((issue) => issue.path[0] === 'tanggal_selesai' && issue.message.includes('setelah'))
+        for (const issue of parsed.error.issues) {
+          const key = issue.path[0] as keyof PengajuanValues
+          next[key] ??= issue.message
+        }
+        const dateIssue = parsed.error.issues.find(
+          (issue) => issue.path[0] === 'tanggal_selesai' && issue.message.includes('setelah'),
+        )
         setTanggalError(dateIssue?.message ?? '')
-        setErrors(next); setErrorsLive(true)
+        setErrors(next)
+        setErrorsLive(true)
         requestAnimationFrame(() => document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
         throw new Error(parsed.error.issues[0]?.message ?? 'Periksa kembali isian Anda.')
       }
-      setErrors({}); setErrorsLive(false); setFormError(''); setAvailabilityError('')
+      setErrors({})
+      setErrorsLive(false)
+      setFormError('')
+      setAvailabilityError('')
       let availability: KetersediaanAset | undefined
       try {
         availability = await refreshAvailability()
       } catch (error) {
         throw new Error(`${extractErrorMessage(error)} Ketersediaan belum terverifikasi; pengajuan tidak dikirim.`)
       }
-      if (!availability) throw new Error('Ketersediaan aset belum terverifikasi. Tunggu hingga pengecekan selesai atau coba lagi.')
+      if (!availability)
+        throw new Error('Ketersediaan aset belum terverifikasi. Tunggu hingga pengecekan selesai atau coba lagi.')
       queryClient.setQueryData(['aset', 'ketersediaan', asetId, mulai, selesai], availability)
       if (!availability.aktif) throw new Error('Aset sudah nonaktif dan tidak dapat dipinjam.')
       if (parsed.data.jumlah > availability.tersedia) {
-        const error = new Error(`STOK_TIDAK_CUKUP|Stok tersedia untuk tanggal tersebut hanya ${availability.tersedia} unit.`)
+        const error = new Error(
+          `STOK_TIDAK_CUKUP|Stok tersedia untuk tanggal tersebut hanya ${availability.tersedia} unit.`,
+        )
         setAvailabilityError(extractErrorMessage(error))
         throw error
       }
-      if (!asetQuery.data?.some((value) => value.id === item.aset_id && value.aktif)) throw new Error('Aset sudah nonaktif atau tidak dapat ditemukan. Revisi tidak bisa dikirim melalui katalog saat ini.')
+      if (!asetQuery.data?.some((value) => value.id === parsed.data.aset_id && value.aktif))
+        throw new Error('Aset sudah nonaktif atau tidak dapat ditemukan.')
       setAvailabilityError('')
       const { data, error } = await supabase.rpc('ajukan_peminjaman', {
         p_aset_id: parsed.data.aset_id,
-        p_data: { jumlah: parsed.data.jumlah, tanggal_mulai: parsed.data.tanggal_mulai, tanggal_selesai: parsed.data.tanggal_selesai, keperluan: parsed.data.keperluan },
+        p_data: {
+          jumlah: parsed.data.jumlah,
+          tanggal_mulai: parsed.data.tanggal_mulai,
+          tanggal_selesai: parsed.data.tanggal_selesai,
+          keperluan: parsed.data.keperluan,
+        },
       })
       if (error) throw error
       return data as { id: string; kode_resi: string }
     },
     onSuccess: async (data) => {
       await queryClient.invalidateQueries({ queryKey: ['aset'] })
-      toast.success(`Pengajuan terkirim. Kode resi: ${data.kode_resi}`)
       navigate(`/app/aset/${data.id}`)
     },
-    onError: (error) => { const message = extractErrorMessage(error); setFormError(message); toast.error(message) },
+    onError: (error) => {
+      const message = extractErrorMessage(error)
+      setFormError(message)
+      toast.error(message)
+    },
   })
 
   const validDateRange = Boolean(asetId && mulai && selesai && mulai >= todayWIB() && selesai >= mulai)
   const amount = Number(jumlah)
   const availability = availabilityQuery.data as KetersediaanAset | undefined
-  const stockBlocked = !availability || availabilityQuery.isError || availabilityQuery.isFetching || !availability.aktif || amount < 1 || amount > availability.tersedia
+  const stockBlocked =
+    !availability ||
+    availabilityQuery.isError ||
+    availabilityQuery.isFetching ||
+    !availability.aktif ||
+    amount < 1 ||
+    amount > availability.tersedia
 
-  return <div className="grid gap-6">
-    <PageHeader title="Ajukan peminjaman aset" description="Pilih aset dan rentang tanggal. Ketersediaan akan diperiksa langsung dari sistem." backTo="/app/aset" />
-    <Card className="p-5 sm:p-7">
-      <form className="grid gap-5" noValidate onSubmit={(event) => { event.preventDefault(); mutation.mutate() }}>
-        {errorsLive && Object.keys(errors).length > 0 && <Alert tone="error" title="Periksa isian berikut" aria-live="assertive">{Object.entries(errors).map(([field, message]) => <span key={field} className="block">{message}</span>)}</Alert>}
-        <Field label="Aset" required error={errors.aset_id}>
-          <select value={asetId} onChange={(event) => setAsetId(event.target.value)} className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800" aria-invalid={Boolean(errors.aset_id) || undefined} aria-describedby={errors.aset_id ? 'aset-id-error' : undefined}>
-            <option value="">Pilih aset</option>{(asetQuery.data ?? []).filter((item) => item.aktif && item.stok_total > 0).map((item) => <option key={item.id} value={item.id}>{item.nama} · {item.kategori} · stok total {item.stok_total}</option>)}
-          </select>
-        </Field>
-        {errors.aset_id && <p id="aset-id-error" className="-mt-4 text-sm font-medium text-red-700" role="alert">{errors.aset_id}</p>}
-        {asetQuery.isError && <ErrorState title="Pilihan aset belum dapat dimuat" message={extractErrorMessage(asetQuery.error)} onRetry={() => void asetQuery.refetch()} />}
-        {!asetQuery.isPending && !asetQuery.isError && asetQuery.data.length === 0 && <EmptyState title="Belum ada pilihan aset" description="Tidak ada aset aktif dengan stok yang dapat dipinjam." />}
-        {asetTerpilih && <p className="text-sm text-slate-600">Kondisi: {asetTerpilih.kondisi} · {asetTerpilih.deskripsi}</p>}
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Tanggal mulai" required error={errors.tanggal_mulai} hint="Tanggal hari ini atau setelahnya (WIB)."><Input type="date" min={todayWIB()} value={mulai} onChange={(event) => { setMulai(event.target.value); setTanggalError('') }} /></Field>
-          <Field label="Tanggal selesai" required error={errors.tanggal_selesai}><Input type="date" min={mulai || todayWIB()} value={selesai} onChange={(event) => { setSelesai(event.target.value); setTanggalError('') }} /></Field>
-        </div>
-        {tanggalError && <Alert tone="error">{tanggalError}</Alert>}
-        {asetId && mulai && selesai && selesai >= mulai && <AvailabilityPanel query={availabilityQuery} />}
-        {availabilityError && <Alert tone="error" title="Stok tidak mencukupi">{availabilityError}</Alert>}
-        {asetId && mulai && selesai && selesai < mulai && <Alert tone="error">Tanggal selesai harus sama atau setelah tanggal mulai.</Alert>}
-        <Field label="Jumlah unit" required error={errors.jumlah} hint={asetTerpilih ? `Pilih 1–${asetTerpilih.stok_total} unit (stok total); batas aktual mengikuti ketersediaan tanggal.` : 'Pilih aset terlebih dahulu.'}><Input type="number" min={1} max={asetTerpilih?.stok_total ?? undefined} step={1} value={jumlah} onChange={(event) => setJumlah(event.target.value)} /></Field>
-        <Field label="Keperluan" required error={errors.keperluan} hint={`${keperluan.trim().length}/500 karakter; minimal 10 karakter.`}><Textarea rows={4} maxLength={500} value={keperluan} onChange={(event) => setKeperluan(event.target.value)} placeholder="Jelaskan kegiatan atau keperluan peminjaman." /></Field>
-        {formError && <Alert tone="error" title="Pengajuan belum terkirim">{formError} Isian Anda tetap tersimpan agar bisa dicoba lagi.</Alert>}
-        <div className="flex flex-wrap gap-3"><Button type="submit" loading={mutation.isPending} disabled={!validDateRange || stockBlocked}>Kirim pengajuan</Button><Link className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800" to="/app/aset">Kembali</Link></div>
-      </form>
-    </Card>
-  </div>
+  const advance = () => {
+    if (step === 2) {
+      mutation.mutate()
+      return
+    }
+    const parsed = pengajuanSchema.safeParse({
+      aset_id: asetId,
+      jumlah: amount,
+      tanggal_mulai: mulai,
+      tanggal_selesai: selesai,
+      keperluan,
+    })
+    const next: FormErrors = {}
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const key = issue.path[0] as keyof PengajuanValues
+        if ((key === 'jumlah' || key === 'keperluan') === (step === 1)) next[key] ??= issue.message
+      }
+    }
+    if (step === 1 && availability && amount > availability.tersedia)
+      next.jumlah = `Tersedia ${availability.tersedia} unit.`
+    setErrors(next)
+    setErrorsLive(true)
+    if (Object.keys(next).length) {
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
+      return
+    }
+    if (
+      !availability ||
+      availabilityQuery.isFetching ||
+      availabilityQuery.isError ||
+      !availability.aktif ||
+      availability.tersedia < 1
+    ) {
+      document.getElementById('availability')?.focus()
+      return
+    }
+    setStep(step + 1)
+  }
+
+  return (
+    <div className="submission grid gap-6">
+      <PageHeader
+        title="Ajukan peminjaman aset"
+        description="Pilih aset dan rentang tanggal. Ketersediaan akan diperiksa langsung dari sistem."
+        backTo="/app/aset"
+      />
+      <Card className="p-5 sm:p-7">
+        <form
+          className="grid gap-5"
+          noValidate
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (!mutation.isPending) advance()
+          }}
+        >
+          <SubmissionSteps step={step} labels={['Aset & tanggal', 'Keperluan', 'Periksa']} />
+          {errorsLive && Object.keys(errors).length > 0 && (
+            <Alert tone="error" title="Periksa isian berikut" aria-live="assertive">
+              {Object.entries(errors).map(([field, message]) => (
+                <span key={field} className="block">
+                  {message}
+                </span>
+              ))}
+            </Alert>
+          )}
+          {step === 0 && (
+            <>
+              <Field label="Aset" required error={errors.aset_id}>
+                <select
+                  value={asetId}
+                  onChange={(event) => {
+                    setAsetId(event.target.value)
+                    clearError('aset_id')
+                  }}
+                  className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+                  aria-invalid={Boolean(errors.aset_id) || undefined}
+                >
+                  <option value="">Pilih aset</option>
+                  {(asetQuery.data ?? [])
+                    .filter((item) => item.aktif && item.stok_total > 0)
+                    .map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.nama} · {item.kategori} · stok total {item.stok_total}
+                      </option>
+                    ))}
+                </select>
+              </Field>
+              {asetQuery.isError && (
+                <ErrorState
+                  title="Pilihan aset belum dapat dimuat"
+                  message={extractErrorMessage(asetQuery.error)}
+                  onRetry={() => void asetQuery.refetch()}
+                />
+              )}
+              {!asetQuery.isPending && !asetQuery.isError && asetQuery.data.length === 0 && (
+                <EmptyState
+                  title="Belum ada pilihan aset"
+                  description="Tidak ada aset aktif dengan stok yang dapat dipinjam."
+                />
+              )}
+              {asetTerpilih && (
+                <p className="text-sm text-slate-600">
+                  Kondisi: {asetTerpilih.kondisi} · {asetTerpilih.deskripsi}
+                </p>
+              )}
+              <div className="grid gap-5 sm:grid-cols-2">
+                <Field
+                  label="Tanggal mulai"
+                  required
+                  error={errors.tanggal_mulai}
+                  hint="Tanggal hari ini atau setelahnya (WIB)."
+                >
+                  <Input
+                    type="date"
+                    min={todayWIB()}
+                    value={mulai}
+                    onChange={(event) => {
+                      setMulai(event.target.value)
+                      clearError('tanggal_mulai')
+                      setTanggalError('')
+                    }}
+                  />
+                </Field>
+                <Field label="Tanggal selesai" required error={errors.tanggal_selesai}>
+                  <Input
+                    type="date"
+                    min={mulai || todayWIB()}
+                    value={selesai}
+                    onChange={(event) => {
+                      setSelesai(event.target.value)
+                      clearError('tanggal_selesai')
+                      setTanggalError('')
+                    }}
+                  />
+                </Field>
+              </div>
+              {tanggalError && <Alert tone="error">{tanggalError}</Alert>}
+              {asetId && mulai && selesai && selesai < mulai && (
+                <Alert tone="error">Tanggal selesai harus sama atau setelah tanggal mulai.</Alert>
+              )}
+            </>
+          )}
+          {step === 1 && (
+            <>
+              <Field
+                label="Jumlah unit"
+                required
+                error={errors.jumlah}
+                hint={
+                  asetTerpilih
+                    ? `Pilih 1–${asetTerpilih.stok_total} unit (stok total); batas aktual mengikuti ketersediaan tanggal.`
+                    : 'Pilih aset terlebih dahulu.'
+                }
+              >
+                <Input
+                  type="number"
+                  min={1}
+                  max={asetTerpilih?.stok_total ?? undefined}
+                  step={1}
+                  value={jumlah}
+                  onChange={(event) => {
+                    setJumlah(event.target.value)
+                    clearError('jumlah')
+                  }}
+                />
+              </Field>
+              <Field
+                label="Keperluan"
+                required
+                error={errors.keperluan}
+                hint={`${keperluan.trim().length}/500 karakter; minimal 10 karakter.`}
+              >
+                <Textarea
+                  rows={4}
+                  maxLength={500}
+                  value={keperluan}
+                  onChange={(event) => {
+                    setKeperluan(event.target.value)
+                    clearError('keperluan')
+                  }}
+                  placeholder="Jelaskan kegiatan atau keperluan peminjaman."
+                />
+              </Field>
+            </>
+          )}
+          {step === 2 && (
+            <SubmissionReview
+              fields={{
+                Aset: asetTerpilih?.nama ?? '',
+                Periode: mulai + ' sampai ' + selesai,
+                'Jumlah unit': jumlah,
+                Keperluan: keperluan,
+              }}
+            />
+          )}
+          {validDateRange && (
+            <div id="availability" tabIndex={-1} aria-live="polite">
+              <AvailabilityPanel query={availabilityQuery} />
+              {availability?.aktif && availability.tersedia < 1 && (
+                <Alert tone="warning">Stok habis untuk periode tersebut. Pilih tanggal atau aset lain.</Alert>
+              )}
+            </div>
+          )}
+          {availabilityError && <Alert tone="error">{availabilityError}</Alert>}
+          {step === 2 && availability && amount > availability.tersedia && (
+            <Alert tone="warning">Stok berubah. Kembali dan sesuaikan jumlah unit.</Alert>
+          )}
+          {formError && (
+            <Alert tone="error" title="Pengajuan belum terkirim">
+              {formError} Isian Anda tetap tersimpan agar bisa dicoba lagi.
+            </Alert>
+          )}
+          <SubmissionActions
+            step={step}
+            busy={mutation.isPending}
+            label="Kirim pengajuan"
+            disabled={step === 2 && (!validDateRange || stockBlocked)}
+            back={() => {
+              setStep(step - 1)
+              setFormError('')
+              setErrors({})
+              setAvailabilityError('')
+            }}
+          />
+        </form>
+      </Card>
+    </div>
+  )
 }
 
 function AvailabilityPanel({ query }: { query: ReturnType<typeof useQuery<KetersediaanAset, Error>> }) {
